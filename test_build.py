@@ -1,0 +1,41 @@
+import unittest
+from collections import Counter
+from statistics import mean
+from build import ROOT, score, load, render
+
+
+class GuidanceTest(unittest.TestCase):
+    def test_inclusive_endpoints(self):
+        for actual, expected in [(89,'Below'), (90,'Inside'), (110,'Inside'), (111,'Above')]:
+            self.assertEqual(score(dict(low=90, high=110, actual=actual))['result'], expected)
+
+    def test_signed_error(self):
+        s = score(dict(low=90, high=110, actual=95))
+        self.assertEqual((s['error'], s['width']), (-5, 20))
+
+    def test_invalid_range(self):
+        for low in (0, -1, 100, 101):
+            with self.assertRaises(ValueError):
+                score(dict(low=low, high=100, actual=100))
+
+    def test_sample(self):
+        rows = load()
+        self.assertEqual(Counter(r['result'] for r in rows), {'Above':4,'Inside':12})
+        self.assertAlmostEqual(mean(abs(r['error']) for r in rows), 1.82, places=2)
+        self.assertAlmostEqual(mean(r['error'] for r in rows), 1.78, places=2)
+        self.assertTrue(all(max(abs(r['error']),r['width']/2)<=8 and
+                            min(r['error'],-r['width']/2)>=-4 for r in rows))
+
+    def test_release_chain(self):
+        rows = load()
+        for row in rows[2:]:
+            prev = rows[rows.index(row)-2]
+            self.assertEqual(prev['reported'], row['issued'])
+            self.assertEqual(prev['results_url'], row['guidance_url'])
+
+    def test_static_build_matches_source(self):
+        self.assertEqual((ROOT / 'index.html').read_text(encoding='utf8'), render())
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -1,2 +1,50 @@
-# ceo-credibility-index
-How accurate was Uber’s quarterly guidance? An interactive comparison of gross bookings and adjusted EBITDA forecasts against reported results, 2024–2025.
+# CEO Credibility Index
+
+How often did Uber's quarterly results land inside the range management originally gave investors?
+
+This historical study pairs 16 forecasts with actual results across FY2024 and FY2025. The dashboard lets readers check each forecast against the original release, filter by year or metric, and download the underlying observations.
+
+![Uber guidance dashboard](preview.png)
+
+## Finding
+
+| Group metric | Inside | Above | Below | Accuracy index |
+| --- | ---: | ---: | ---: | ---: |
+| Gross Bookings | 7 | 1 | 0 | 87.5 |
+| Adjusted EBITDA | 5 | 3 | 0 | 62.5 |
+| Combined | 12 | 4 | 0 | 75.0 |
+
+All 16 results cleared the low end, but only 12 fell within the stated interval. Adjusted EBITDA exceeded the upper bound in each of the first three quarters of 2024. In 2025, all four adjusted EBITDA results were inside the range. The sample supports a distinction between consistently clearing a floor and accurately forecasting an interval.
+
+## Run locally
+
+Open [index.html](index.html) directly in a browser. Everything except the external source links works offline. Python 3.10+ is sufficient to regenerate the dashboard. There are no third-party dependencies.
+
+```sh
+python build.py
+python -m unittest -v
+```
+
+To publish the dashboard on GitHub Pages, use the repository root of the main branch as the source. The included workflow checks the data and verifies that the committed HTML matches a fresh build.
+
+## Research design
+
+- **Universe.** Eight consecutive target quarters from Q1 2024 through Q4 2025. One observation per metric per quarter. Reported USD millions throughout.
+- **Evidence.** [Source ledger](data/uber.csv). Each row links to two Uber Investor Relations releases. Use the earlier release's Outlook section and the next release's quarterly financial highlights table. The releases span 7 February 2024 to 4 February 2026. Dollar ranges are converted from billions to millions. Annual totals, constant-currency growth ranges, later updates and analyst estimates are excluded.
+- **Accuracy index.** 100 times the proportion within the forecast interval, with inclusive endpoints and equal weights. Both overshoots and undershoots count as outside. The floor rate separately measures the proportion at or above the lower endpoint.
+- **Error.** For midpoint M = (low + high) / 2, compute 100 × (actual − M) / M. The chart displays deviations from M for each actual and both endpoints. The mean absolute deviation was 1.82% and the signed mean was +1.78%. These are averages of percentages, not dollar-weighted figures.
+- **Worked example.** In [November 2025](https://investor.uber.com/news-events/news/press-release-details/2025/Uber-Announces-Results-for-Third-Quarter-2025/default.aspx), Uber guided to Q4 bookings of $52,250m–$53,750m. The [February 2026 release](https://investor.uber.com/news-events/news/press-release-details/2026/Uber-Announces-Results-for-Fourth-Quarter-and-Full-Year-2025/default.aspx) reported $54,140m. That is $390m above the upper endpoint and 2.15% above the midpoint. This observation clears the floor and falls outside the range.
+
+## Interpretation and limitations
+
+The project measures company-level guidance during Dara Khosrowshahi's tenure. It cannot isolate his contribution or assess honesty. Currency movements, surprises in demand and forecast width all affect the results. The two measures can be correlated. Eight quarters are insufficient to infer persistent bias or rank executives. Adjusted EBITDA is company-defined and non-GAAP.
+
+## Repository structure
+
+- `data/uber.csv` contains the reviewed source observations.
+- `build.py` validates the fixed study window, dates, domains and numeric ranges, then calculates row-level outcomes.
+- `template.html` holds the responsive interface and JavaScript calculations for the selected rows.
+- `index.html` is the generated standalone site.
+- `test_build.py` covers boundary cases, error signs, study totals, chart bounds, release continuity and build reproducibility.
+
+For a new company, document comparable metrics and the time window first. Adapt the validation rules, chart bounds, company labels and regression tests before rebuilding. This first version uses hand-checked release figures. It does not automatically extract claims from transcripts.
