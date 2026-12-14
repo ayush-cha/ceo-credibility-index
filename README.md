@@ -4,15 +4,13 @@ How often did Uber's quarterly results land inside the range management original
 
 This historical study pairs 16 forecasts with actual results across FY2024 and FY2025. The dashboard lets readers check each forecast against the original release, filter by year or metric, and download the underlying observations.
 
-![Uber guidance dashboard](preview.png)
-
 ## Finding
 
-| Group metric | Inside | Above | Below | Accuracy index |
+| Group metric | Inside | Above | Below | Guidance hit rate |
 | --- | ---: | ---: | ---: | ---: |
-| Gross Bookings | 7 | 1 | 0 | 87.5 |
-| Adjusted EBITDA | 5 | 3 | 0 | 62.5 |
-| Combined | 12 | 4 | 0 | 75.0 |
+| Gross Bookings | 7 | 1 | 0 | 87.5% |
+| Adjusted EBITDA | 5 | 3 | 0 | 62.5% |
+| Combined | 12 | 4 | 0 | 75.0% |
 
 All 16 results cleared the low end, but only 12 fell within the stated interval. Adjusted EBITDA exceeded the upper bound in each of the first three quarters of 2024. In 2025, all four adjusted EBITDA results were inside the range. The sample supports a distinction between consistently clearing a floor and accurately forecasting an interval.
 
@@ -31,7 +29,7 @@ To publish the dashboard on GitHub Pages, use the repository root of the main br
 
 - **Universe.** Eight consecutive target quarters from Q1 2024 through Q4 2025. One observation per metric per quarter. Reported USD millions throughout.
 - **Evidence.** [Source ledger](data/uber.csv). Each row links to two Uber Investor Relations releases. Use the earlier release's Outlook section and the next release's quarterly financial highlights table. The releases span 7 February 2024 to 4 February 2026. Dollar ranges are converted from billions to millions. Annual totals, constant-currency growth ranges, later updates and analyst estimates are excluded.
-- **Accuracy index.** 100 times the proportion within the forecast interval, with inclusive endpoints and equal weights. Both overshoots and undershoots count as outside. The floor rate separately measures the proportion at or above the lower endpoint.
+- **Guidance hit rate.** The percentage of observations within the forecast interval, with inclusive endpoints and equal weights. Above-range results beat guidance, but do not count as hits. The dashboard shows the inside, above and below counts alongside this rate. The floor rate separately measures the proportion at or above the lower endpoint.
 - **Error.** For midpoint M = (low + high) / 2, compute 100 × (actual − M) / M. The chart displays deviations from M for each actual and both endpoints. The mean absolute deviation was 1.82% and the signed mean was +1.78%. These are averages of percentages, not dollar-weighted figures.
 - **Worked example.** In [November 2025](https://investor.uber.com/news-events/news/press-release-details/2025/Uber-Announces-Results-for-Third-Quarter-2025/default.aspx), Uber guided to Q4 bookings of $52,250m–$53,750m. The [February 2026 release](https://investor.uber.com/news-events/news/press-release-details/2026/Uber-Announces-Results-for-Fourth-Quarter-and-Full-Year-2025/default.aspx) reported $54,140m. That is $390m above the upper endpoint and 2.15% above the midpoint. This observation clears the floor and falls outside the range.
 
