@@ -33,6 +33,12 @@ class GuidanceTest(unittest.TestCase):
             self.assertEqual(prev['reported'], row['issued'])
             self.assertEqual(prev['results_url'], row['guidance_url'])
 
+    def test_dashboard_labels_the_hit_rate(self):
+        html = render()
+        self.assertIn('Guidance hit rate', html)
+        self.assertIn("inside+' inside / '+above+' above / '+below+' below'", html)
+        self.assertNotIn('Accuracy index', html)
+
     def test_static_build_matches_source(self):
         self.assertEqual((ROOT / 'index.html').read_text(encoding='utf8'), render())
 
