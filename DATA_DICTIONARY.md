@@ -1,0 +1,16 @@
+# Observation fields
+
+One row per target quarter and metric. The dashboard CSV includes the original columns plus calculated values.
+
+| Field | Definition |
+|---|---|
+| quarter | Target fiscal period, YYYYQn |
+| metric | Gross Bookings or Adjusted EBITDA (non-GAAP) |
+| low, high | Original guidance bounds in USD millions |
+| actual | Reported quarterly value in USD millions |
+| issued, reported | Outlook and results release dates (ISO calendar dates) |
+| guidance_url, results_url | Uber Investor Relations release links |
+| mid | Arithmetic midpoint, USD millions |
+| result | Below, Inside (inclusive) or Above |
+| error | Signed deviation from midpoint, percentage of midpoint |
+| width | Full range as percentage of midpoint, not a fraction |
