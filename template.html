@@ -19,14 +19,14 @@ header{background:var(--ink);color:white}main,.nav{max-width:1230px;margin:auto;
 <div class="chart" id="plot"></div><div class="years" id="years"></div></section>
 <aside class="panel details" id="detail" aria-live="polite"></aside></div>
 <section class="panel table"><div class="flex"><div><h2>Guidance record</h2><small>USD millions · Original quarterly outlook and reported results</small></div><button class="end" id="export">↓ Export CSV</button></div><div class="scroll"><table><thead><tr><th>Quarter</th><th>Metric</th><th>Guidance</th><th>Actual</th><th>vs. midpoint</th><th>Outcome</th><th>Sources</th></tr></thead><tbody id="ledger"></tbody></table></div></section>
-<footer>Historical study · Last result published 4 February 2026 · Source: Uber Investor Relations. The index measures company guidance accuracy. It cannot establish a CEO’s intent or personal integrity.</footer>
+<footer>Historical study · Last result published 4 February 2026 · Source: Uber Investor Relations. The hit rate measures how often company results landed inside guidance. It cannot establish a CEO’s intent or personal integrity.</footer>
 </main>
 <dialog><div class="flex"><h2>How the index works</h2><button class="end" onclick="this.closest('dialog').close()">Close</button></div>
 <p>Each observation pairs the initial next-quarter outlook in an Uber results release with the corresponding first reported result. The study covers eight quarters and two group metrics. Each pair has equal weight.</p>
-<p><b>Accuracy index</b> = 100 × observations inside the stated range ÷ total observations. Endpoints count as inside. A result above the range is a beat, but still falls outside the forecast.</p>
+<p><b>Guidance hit rate</b> is the percentage of results inside the stated range, including its endpoints. Above-range results beat guidance but do not count as hits. This measures how often the forecast band contained the actual result, not CEO credibility.</p>
 <p><b>Floor cleared</b> counts results at or above the low end. <b>Mean absolute error</b> averages absolute percentage deviations from the midpoint. <b>Directional bias</b> averages signed deviations. Positive values mean reported outcomes tended to exceed estimates.</p>
 <p>Midpoint = (low + high) / 2. The chart shows each endpoint and actual relative to this midpoint. Dollar amounts are in reported USD, including FX effects. Adjusted EBITDA is Uber’s non-GAAP measure.</p>
-<p>Wider ranges can increase the score. The two metrics in a quarter can move together. Eight quarters provide limited evidence for future performance. No personal statements, later revisions or analyst targets enter the calculation.</p></dialog>
+<p>Wider ranges can increase the hit rate. The two metrics in a quarter can move together. Eight quarters provide limited evidence for future performance. No personal statements, later revisions or analyst targets enter the calculation.</p></dialog>
 <script>
 const rows=__ROWS__;
 const $=id=>document.getElementById(id), num=n=>n.toLocaleString('en-US'), pct=n=>(n>0?'+':'')+n.toFixed(2)+'%', quarter=q=>q.slice(4)+' '+q.slice(0,4);
@@ -37,10 +37,11 @@ function links(r){
 function display(){
   filtered=rows.filter(r=>(!$('metric').value||r.metric===$('metric').value)&&r.quarter.startsWith($('year').value));
   const n=filtered.length,inside=filtered.filter(r=>r.result==='Inside').length,above=filtered.filter(r=>r.result==='Above').length;
+  const below=n-inside-above;
   const avg=f=>filtered.reduce((s,r)=>s+f(r),0)/n;
   $('stats').innerHTML=[
-    ['Accuracy index',+(100*inside/n).toFixed(1)+'/100',inside+' of '+n+' inside guidance'],
-    ['Floor cleared',+(100*(above+inside)/n).toFixed(1)+'%',above+' above range · '+(n-inside-above)+' below'],
+    ['Guidance hit rate',+(100*inside/n).toFixed(1)+'%',inside+' inside / '+above+' above / '+below+' below'],
+    ['Floor cleared',+(100*(above+inside)/n).toFixed(1)+'%',(above+inside)+' of '+n+' met or beat the low end'],
     ['Mean absolute error',avg(r=>Math.abs(r.error)).toFixed(2)+'%','Relative to midpoint'],
     ['Directional bias',pct(avg(r=>r.error)),'Actual vs. midpoint']
   ].map(([a,b,c])=>'<div><span>'+a+'</span><b>'+b+'</b><small>'+c+'</small></div>').join('');
