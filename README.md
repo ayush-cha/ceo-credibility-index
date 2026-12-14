@@ -4,13 +4,17 @@ How often did Uber's quarterly results land inside the range management original
 
 This historical study pairs 16 forecasts with actual results across FY2024 and FY2025. The dashboard lets readers check each forecast against the original release, filter by year or metric, and download the underlying observations.
 
+[Dashboard v1.1.0](https://ayush-cha.github.io/ceo-credibility-index/) · [Methodology](METHODOLOGY.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
+
 ## Finding
 
-| Group metric | Inside | Above | Below | Guidance hit rate |
-| --- | ---: | ---: | ---: | ---: |
-| Gross Bookings | 7 | 1 | 0 | 87.5% |
-| Adjusted EBITDA | 5 | 3 | 0 | 62.5% |
-| Combined | 12 | 4 | 0 | 75.0% |
+| Group metric | Inside | Above | Below | Guidance hit rate | Mean range width |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Gross Bookings | 7 | 1 | 0 | 87.5% | 3.44% |
+| Adjusted EBITDA | 5 | 3 | 0 | 62.5% | 5.24% |
+| Combined | 12 | 4 | 0 | 75.0% | 4.34% |
+
+Gross Bookings landed inside guidance more often despite narrower ranges relative to the midpoint. Wider ranges can make hits easier, but the two metrics have different underlying volatility and only eight observations each.
 
 All 16 results cleared the low end, but only 12 fell within the stated interval. Adjusted EBITDA exceeded the upper bound in each of the first three quarters of 2024. In 2025, all four adjusted EBITDA results were inside the range. The sample supports a distinction between consistently clearing a floor and accurately forecasting an interval.
 
@@ -38,6 +42,8 @@ To publish the dashboard on GitHub Pages, use the repository root of the main br
 The project measures company-level guidance during Dara Khosrowshahi's tenure. It cannot isolate his contribution or assess honesty. Currency movements, surprises in demand and forecast width all affect the results. The two measures can be correlated. Eight quarters are insufficient to infer persistent bias or rank executives. Adjusted EBITDA is company-defined and non-GAAP.
 
 ## Repository structure
+
+[Architecture](ARCHITECTURE.md) · [Data dictionary](DATA_DICTIONARY.md) · [Development log](DEVELOPMENT_LOG.md)
 
 - `data/uber.csv` contains the reviewed source observations.
 - `build.py` validates the fixed study window, dates, domains and numeric ranges, then calculates row-level outcomes.

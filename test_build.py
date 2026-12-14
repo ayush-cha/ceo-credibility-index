@@ -13,6 +13,17 @@ class GuidanceTest(unittest.TestCase):
         s = score(dict(low=90, high=110, actual=95))
         self.assertEqual((s['error'], s['width']), (-5, 20))
 
+    def test_width_is_scale_and_actual_independent(self):
+        for scale, actual in [(1, 101), (10, 1100)]:
+            self.assertEqual(score(dict(low=90*scale, high=110*scale, actual=actual))['width'], 20)
+
+    def test_width_by_metric(self):
+        rows = load()
+        for metric, expected in [(None, 4.338827), ('Gross Bookings', 3.437973),
+                                 ('Adjusted EBITDA', 5.239681)]:
+            subset = [r for r in rows if not metric or r['metric'] == metric]
+            self.assertAlmostEqual(mean(r['width'] for r in subset), expected, places=5)
+
     def test_invalid_range(self):
         for low in (0, -1, 100, 101):
             with self.assertRaises(ValueError):
