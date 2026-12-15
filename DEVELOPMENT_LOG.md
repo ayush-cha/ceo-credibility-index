@@ -1,5 +1,9 @@
 # Development log
 
+## 2026-12-15 · v1.3.0 through v1.4.2
+
+Added local multi-issuer storage, discovery, extraction and review. Tested five live Uber exhibits and replayed the same accessions twice offline. The published sample stays at 22 observations. Added browser checks for the latest quarter and the unscored outlook. See [pipeline notes](PIPELINE.md).
+
 ## 2026-12-15 · v1.2.0
 
 Validated 2026 ranges against preceding-quarter Uber releases and actuals against the next releases. Existing historical rows unchanged. Next: establish a comparable peer schema.

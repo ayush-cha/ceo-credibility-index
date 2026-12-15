@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.4.2 · 2026-12-15
+
+Validate candidates against reviewed releases, flag conflicts, retain source digests and deduplicate accessions. Add a Q3 2026 filter and an unscored Q4 outlook.
+
+## 1.4.1 · 2026-12-15
+
+Extract Uber quarterly outlooks and actuals from Exhibit 99.1, preserving translated guidance.
+
+## 1.4.0 · 2026-12-15
+
+Detect Item 2.02 filings and amendments from SEC submissions.
+
+## 1.3.0 · 2026-12-15
+
+Add company registry and SQLite storage. Uber has scored coverage. Lyft has discovery only.
+
 ## 1.2.0 · 2026-12-15
 
 Adds six source-linked Uber Q1–Q3 2026 observations and a like-for-like Q1–Q3 year comparison. Clearly labels translated EBITDA ranges and excludes Q4 from scoring.

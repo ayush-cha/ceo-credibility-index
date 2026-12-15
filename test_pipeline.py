@@ -1,0 +1,106 @@
+"""Small, synthetic filings to exercise the network boundary offline."""
+from datetime import date
+import json
+import unittest
+
+from edgar import discover
+from extract import extract, exhibit_url
+from pipeline import process, report
+from storage import connect
+
+ACC = '0001543151-26-000039'
+PRIMARY = b'<tr><td>99.1</td><td><a href="release.htm">Press release</a></td></tr>'
+RELEASE = b"""Uber Technologies, Inc.
+Outlook for Q4 2026
+Gross Bookings of $63.25 billion to $65.25 billion.
+Our outlook translates to Adjusted EBITDA of $3.13 billion to $3.23 billion.
+Financial and Operational Highlights for Third Quarter 2026
+Three Months Ended September 30, (In millions, except percentages) 2025 2026
+Gross Bookings $ 49,740 $ 59,819 20 %
+Adjusted EBITDA (1) $ 2,256 $ 2,963 31 % Free cash flow"""
+
+
+def feed(cik='0001543151', acc=ACC, form='8-K', items='2.02,9.01'):
+    recent = dict(form=[form], items=[items], accessionNumber=[acc],
+                  filingDate=['2026-11-04'], primaryDocument=['report.htm'])
+    return lambda url: json.dumps(dict(cik=cik, filings=dict(recent=recent)))
+
+
+class PipelineTests(unittest.TestCase):
+    def setUp(self):
+        self.db = connect(':memory:')
+        self.addCleanup(self.db.close)
+
+    def add(self, ticker='UBER', since=date(2026, 1, 1), **kwargs):
+        return discover(self.db, ticker, since, feed(**kwargs))
+
+    def run_extract(self, release=RELEASE):
+        process(self.db, 'UBER', lambda url: PRIMARY if url.endswith('report.htm') else release)
+        return report(self.db, 'UBER')[0]
+
+    def test_isolation(self):
+        self.add('LYFT', cik='0001759509')
+        self.add()
+        process(self.db, 'LYFT', lambda url: self.fail('unexpected download'))
+        self.assertEqual(report(self.db, 'LYFT')[0]['status'], 'review')
+        self.assertEqual(report(self.db, 'UBER')[0]['status'], 'new')
+        self.assertEqual(self.db.execute("SELECT COUNT(*) FROM observations").fetchone()[0], 22)
+
+    def test_filters(self):
+        self.assertEqual(self.add(items='12.02'), 0)
+        self.assertEqual(self.add(form='10-Q'), 0)
+        self.assertEqual(self.add(since=date(2026, 11, 5)), 0)
+        with self.assertRaises(ValueError):
+            self.add(cik='0001759509')
+
+    def test_amendment(self):
+        self.add(form='8-K/A')
+        self.assertEqual(self.run_extract()['status'], 'review')
+
+    def test_duplicate(self):
+        self.assertEqual(self.add(), 1)
+        self.assertEqual(self.add(), 0)
+        item = self.run_extract()
+        self.assertEqual(item['status'], 'pending')
+        self.assertEqual(len(item['rows']), 4)
+        self.assertEqual(item['note'], '2/4 source rows matched')
+        self.assertEqual(len(item['digest']), 64)
+        self.assertEqual(item, self.run_extract())
+        self.assertEqual(self.db.execute('SELECT COUNT(*) FROM observations').fetchone()[0], 22)
+
+    def test_overlapping_accessions(self):
+        self.add()
+        self.run_extract()
+        self.add(acc='0001543151-26-000040')
+        self.run_extract()
+        self.assertEqual(sorted(x['status'] for x in report(self.db, 'UBER')), ['pending','review'])
+
+    def test_ledger_disagreement(self):
+        self.add()
+        row = self.run_extract(RELEASE.replace(b'2,963', b'2,964'))
+        self.assertEqual(row['status'], 'review')
+        self.assertEqual(row['rows'], [])
+
+    def test_no_guessing(self):
+        for bad in [RELEASE.replace(b'Q4', b'Q1'), RELEASE.replace(b'In millions', b'In thousands'),
+                    RELEASE.replace(b'63.25', b'70'), RELEASE*2,
+                    RELEASE.replace(b'2025 2026', b'2026 2025'), b'Access denied']:
+            with self.assertRaises(ValueError):
+                extract(bad)
+        with self.assertRaises(ValueError):
+            exhibit_url('https://www.sec.gov/x', PRIMARY.replace(b'release.htm', b'../other.htm'))
+
+    def test_translation_and_units(self):
+        a,b,c,d = extract(RELEASE)
+        self.assertEqual(a[3:5], (63250,65250))
+        self.assertEqual(b[5], 59819)
+        self.assertEqual(c[6], 'outlook translation')
+        self.assertEqual(d[5], 2963)
+
+    def test_retry(self):
+        self.add()
+        def fail(url):
+            raise TimeoutError('timeout')
+        process(self.db, 'UBER', fail)
+        self.assertEqual(report(self.db, 'UBER')[0]['status'], 'retry')
+        self.assertEqual(self.run_extract()['status'], 'pending')

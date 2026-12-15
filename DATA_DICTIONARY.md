@@ -1,5 +1,13 @@
 # Observation fields
 
+## Local pipeline tables
+
+- issuers: ticker and unique zero-padded SEC CIK from data/companies.json.
+- observations: reviewed (ticker, quarter, metric) with unit and original source fields.
+- filings: (ticker, accession), filing date, form, primary URL, status, note, exhibit link and SHA-256 digest.
+- candidates: (ticker, accession, quarter, metric, kind). Guidance rows store low and high, actual rows store actual. All amounts are USD millions. Basis identifies the disclosure type and evidence records the matched text.
+- data/sec-checks.csv: verification snapshot for the five tested filings. See [status definitions](PIPELINE.md).
+
 ## Derived outlook basis
 
 The dashboard and CSV export mark 2026 Adjusted EBITDA observations as `outlook translation`. The underlying source CSV remains unchanged in schema.
