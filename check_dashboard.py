@@ -7,7 +7,7 @@ def verify(page, width):
     page.set_viewport_size({'width': width, 'height': 900})
     page.goto((ROOT / 'index.html').as_uri())
     for metric in ('', 'Gross Bookings', 'Adjusted EBITDA'):
-        for year in ('', '2024', '2025', '2026'):
+        for year in ('', '2024', '2025', '2026', '2026Q3'):
             page.select_option('#metric', metric)
             page.select_option('#year', year)
             rows = [r for r in load() if (not metric or metric == r['metric'])
@@ -21,6 +21,8 @@ def verify(page, width):
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             assert page.locator('#stats > div').evaluate_all(
                 'cards => cards.every(c => c.scrollWidth <= c.clientWidth)')
+    assert 'latest report' in page.inner_text('main').lower()
+    assert 'Excluded from scores' in page.inner_text('main') or 'EXCLUDED FROM SCORES' in page.inner_text('main')
     page.get_by_text('Methodology', exact=True).click()
     assert '2.83%' in page.locator('dialog[open]').inner_text()
     page.keyboard.press('Escape')

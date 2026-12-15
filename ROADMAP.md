@@ -1,5 +1,5 @@
 # Roadmap
 
-- Delivered: show interval width beside the hit rate and in the ledger.
-- Next: compare each metric across years with counts, width, hit rate and absolute midpoint error in one view.
-- Before expanding coverage: verify definitions, reporting dates and original release pairs for every new quarter; retain prior observations and document corrections.
+Completed through v1.4.2: 2026 Q1–Q3 comparisons, company registry, local database, Item 2.02 discovery, Uber outlook and result extraction, duplicate checks and review queue.
+
+Next for v1.5: scheduled discovery with durable state and explicit exception reporting. Keep unreviewed candidates separate from published records. Validate comparable definitions before scoring a peer.
