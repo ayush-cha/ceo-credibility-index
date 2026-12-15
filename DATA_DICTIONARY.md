@@ -1,5 +1,9 @@
 # Observation fields
 
+## Derived outlook basis
+
+The dashboard and CSV export mark 2026 Adjusted EBITDA observations as `outlook translation`. The underlying source CSV remains unchanged in schema.
+
 One row per target quarter and metric. The dashboard CSV includes the original columns plus calculated values.
 
 | Field | Definition |

@@ -18,7 +18,7 @@ class GuidanceTest(unittest.TestCase):
             self.assertEqual(score(dict(low=90*scale, high=110*scale, actual=actual))['width'], 20)
 
     def test_width_by_metric(self):
-        rows = load()
+        rows = [r for r in load() if not r['quarter'].startswith('2026')]
         for metric, expected in [(None, 4.338827), ('Gross Bookings', 3.437973),
                                  ('Adjusted EBITDA', 5.239681)]:
             subset = [r for r in rows if not metric or r['metric'] == metric]
@@ -30,12 +30,21 @@ class GuidanceTest(unittest.TestCase):
                 score(dict(low=low, high=100, actual=100))
 
     def test_sample(self):
-        rows = load()
+        rows = [r for r in load() if not r['quarter'].startswith('2026')]
         self.assertEqual(Counter(r['result'] for r in rows), {'Above':4,'Inside':12})
         self.assertAlmostEqual(mean(abs(r['error']) for r in rows), 1.82, places=2)
         self.assertAlmostEqual(mean(r['error'] for r in rows), 1.78, places=2)
         self.assertTrue(all(max(abs(r['error']),r['width']/2)<=8 and
                             min(r['error'],-r['width']/2)>=-4 for r in rows))
+
+    def test_2026_actuals_and_basis(self):
+        rows = [r for r in load() if r['quarter'].startswith('2026')]
+        self.assertEqual(len(rows), 6)
+        self.assertEqual([r['actual'] for r in rows], [2481, 53720, 2819, 58022, 2963, 59819])
+        self.assertEqual(Counter(r['result'] for r in rows), {'Above': 5, 'Inside': 1})
+        self.assertEqual(Counter(r['guidance_basis'] for r in rows),
+                         {'outlook translation': 3, 'direct range': 3})
+        self.assertIn('2026 (Q1–Q3)', render())
 
     def test_release_chain(self):
         rows = load()

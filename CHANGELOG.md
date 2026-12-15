@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0 · 2026-12-15
+
+Adds six source-linked Uber Q1–Q3 2026 observations and a like-for-like Q1–Q3 year comparison. Clearly labels translated EBITDA ranges and excludes Q4 from scoring.
+
 ## 1.1.0 · 2026-12-15
 
 - Compare guidance hit rate with average full range width at any metric and year selection.

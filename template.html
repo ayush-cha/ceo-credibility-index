@@ -11,24 +11,25 @@ header{background:var(--ink);color:white}main,.nav{max-width:1230px;margin:auto;
 </style>
 <header><div class="nav"><svg viewBox="0 0 32 32" fill="none" stroke="#9be6bf" stroke-width="3"><path d="M3 27V17M11 27V10M19 27V15M27 27V4"/><path stroke="white" d="M2 10L11 3L19 8L28 1"/></svg> CEO Credibility Index<button class="end" onclick="document.querySelector('dialog').showModal()">Methodology</button></div></header>
 <main>
-<div class="flex intro"><div><div class="label">NYSE · UBER &nbsp; / &nbsp; 2024–2025</div><h1>Uber Technologies</h1><p class="sub">Dara Khosrowshahi, CEO &nbsp; · &nbsp; Quarterly management guidance</p></div>
-<div class="controls end"><select id="metric" aria-label="Metric"><option value="">Both metrics</option><option>Gross Bookings</option><option>Adjusted EBITDA</option></select><select id="year" aria-label="Year"><option value="">All quarters</option><option>2024</option><option>2025</option></select></div></div>
+<div class="flex intro"><div><div class="label">NYSE · UBER &nbsp; / &nbsp; 2024–Q3 2026</div><h1>Uber Technologies</h1><p class="sub">Dara Khosrowshahi, CEO &nbsp; · &nbsp; Quarterly management guidance</p></div>
+<div class="controls end"><select id="metric" aria-label="Metric"><option value="">Both metrics</option><option>Gross Bookings</option><option>Adjusted EBITDA</option></select><select id="year" aria-label="Year"><option value="">All quarters</option><option>2024</option><option>2025</option><option value="2026">2026 (Q1–Q3)</option></select></div></div>
 <div class="stats" id="stats" aria-live="polite"></div>
 <p class="sub">Wider ranges make hits easier. Compare the hit rate with the average range width and the error relative to the midpoint.</p>
 <div class="grid"><section class="panel"><h2>Where did results land?</h2><p class="sub">Percentage above or below the guidance midpoint. Select a quarter to inspect it.</p>
 <div class="legend flex"><span><i style="background:#057c69"></i>Gross Bookings</span><span><i style="background:#664dba"></i>Adj. EBITDA</span><span>▥ Range &nbsp; ● Actual</span></div>
 <div class="chart" id="plot"></div><div class="years" id="years"></div></section>
 <aside class="panel details" id="detail" aria-live="polite"></aside></div>
-<section class="panel table"><div class="flex"><div><h2>Guidance record</h2><small>USD millions · Original quarterly outlook and reported results</small></div><button class="end" id="export">↓ Export CSV</button></div><div class="scroll"><table><thead><tr><th>Quarter</th><th>Metric</th><th>Guidance</th><th>Width (% of midpoint)</th><th>Actual</th><th>vs. midpoint</th><th>Outcome</th><th>Sources</th></tr></thead><tbody id="ledger"></tbody></table></div></section>
-<footer>v1.1.0 · Historical study · Last result published 4 February 2026 · Source: Uber Investor Relations. The hit rate measures how often company results landed inside guidance. It cannot establish a CEO’s intent or personal integrity.</footer>
+<section class="panel table"><div class="flex"><div><h2>Year comparison</h2><small>Q1–Q3 only in every year. Follow the metric filter above; four quarters are available for 2024 and 2025 in the main dashboard. Small samples are descriptive.</small></div></div><div class="scroll"><table><thead><tr><th>Year</th><th>Observations</th><th>Hit rate</th><th>Floor cleared</th><th>Mean absolute error</th><th>Mean width</th><th>Signed bias</th></tr></thead><tbody id="trend"></tbody></table></div></section>
+<section class="panel table"><div class="flex"><div><h2>Guidance record</h2><small>USD millions · Original outlook and reported results · 2026 EBITDA ranges are Uber’s outlook translations; Q4 has no reported actual and is excluded.</small></div><button class="end" id="export">↓ Export CSV</button></div><div class="scroll"><table><thead><tr><th>Quarter</th><th>Metric</th><th>Guidance</th><th>Width (% of midpoint)</th><th>Actual</th><th>vs. midpoint</th><th>Outcome</th><th>Sources</th></tr></thead><tbody id="ledger"></tbody></table></div></section>
+<footer>v1.2.0 · Historical study · Last result published 4 November 2026 · Source: Uber Investor Relations. The hit rate measures how often company results landed inside guidance. It cannot establish a CEO’s intent or personal integrity.</footer>
 </main>
 <dialog><div class="flex"><h2>How the index works</h2><button class="end" onclick="this.closest('dialog').close()">Close</button></div>
-<p>Each observation pairs the initial next-quarter outlook in an Uber results release with the corresponding first reported result. The study covers eight quarters and two group metrics. Each pair has equal weight.</p>
+<p>Each observation pairs the initial next-quarter outlook in an Uber results release with the corresponding first reported result. The study covers eleven quarters and two group metrics. Each pair has equal weight.</p>
 <p><b>Guidance hit rate</b> is the percentage of results inside the stated range, including its endpoints. Above-range results beat guidance but do not count as hits. This measures how often the forecast band contained the actual result, not CEO credibility.</p>
 <p><b>Floor cleared</b> counts results at or above the low end. <b>Mean absolute error</b> averages absolute percentage deviations from the midpoint. <b>Directional bias</b> averages signed deviations. Positive values mean reported outcomes tended to exceed estimates.</p>
-<p>Midpoint = (low + high) / 2. The chart shows each endpoint and actual relative to this midpoint. Dollar amounts are in reported USD, including FX effects. Adjusted EBITDA is Uber’s non-GAAP measure.</p>
+<p>Midpoint = (low + high) / 2. The chart shows each endpoint and actual relative to this midpoint. Dollar amounts are in reported USD, including FX effects. Adjusted EBITDA is Uber’s non-GAAP measure. For Q1–Q3 2026, Uber published Adjusted EBITDA ranges as translations of its outlook, not as the headline outlook metric. The dashboard matches these ranges to reported Adjusted EBITDA, never to non-GAAP EPS or operating income.</p>
 <p><b>Mean range width</b> averages 100 × (high − low) / midpoint over the selected forecasts. Each metric in each quarter counts once. For Q4 2025 Gross Bookings, the $1,500m span divided by the $53,000m midpoint gives 2.83%. Width describes the original forecast, not the error.</p>
-<p>Wider ranges can increase the hit rate. The two metrics in a quarter can move together. Eight quarters provide limited evidence for future performance. No personal statements, later revisions or analyst targets enter the calculation.</p></dialog>
+<p>Wider ranges can increase the hit rate. The two metrics in a quarter can move together. Eleven quarters provide limited evidence for future performance. No personal statements, later revisions or analyst targets enter the calculation.</p></dialog>
 <script>
 const rows=__ROWS__;
 const $=id=>document.getElementById(id), num=n=>n.toLocaleString('en-US'), pct=n=>(n>0?'+':'')+n.toFixed(2)+'%', quarter=q=>q.slice(4)+' '+q.slice(0,4);
@@ -58,7 +59,12 @@ function display(){
     }).join('')+'</button>'
   }).join('')+'</div>';
   $('years').innerHTML=[...new Set(qs.map(q=>q.slice(0,4)))].map(y=>'<span>'+y+'</span>').join('');
-  $('ledger').innerHTML=filtered.map((r,i)=>'<tr data-q="'+r.quarter+'"><td><button class="link" onclick="inspect('+i+');document.getElementById(\'detail\').scrollIntoView({block:\'nearest\'})">'+quarter(r.quarter)+'</button></td><td>'+r.metric+'</td><td>'+num(r.low)+' – '+num(r.high)+'</td><td>'+r.width.toFixed(2)+'%</td><td><b>'+num(r.actual)+'</b></td><td>'+pct(r.error)+'</td><td class="'+r.result+'">'+r.result+'</td><td>'+links(r)+'</td></tr>').reverse().join('');
+  $('ledger').innerHTML=filtered.map((r,i)=>'<tr data-q="'+r.quarter+'"><td><button class="link" onclick="inspect('+i+');document.getElementById(\'detail\').scrollIntoView({block:\'nearest\'})">'+quarter(r.quarter)+'</button></td><td>'+r.metric+'</td><td>'+num(r.low)+' – '+num(r.high)+(r.guidance_basis==='outlook translation'?' <small>(translated)</small>':'')+'</td><td>'+r.width.toFixed(2)+'%</td><td><b>'+num(r.actual)+'</b></td><td>'+pct(r.error)+'</td><td class="'+r.result+'">'+r.result+'</td><td>'+links(r)+'</td></tr>').reverse().join('');
+  $('trend').innerHTML=['2024','2025','2026'].map(y=>{
+    const list=rows.filter(r=>r.quarter.startsWith(y)&&!r.quarter.endsWith('Q4')&&(!$('metric').value||r.metric===$('metric').value));
+    const mean=f=>list.reduce((sum,r)=>sum+f(r),0)/list.length;
+    return '<tr><th scope="row">'+y+'</th><td>'+list.length+'</td><td>'+pct(100*mean(r=>r.result==='Inside')).replace('+','')+'</td><td>'+pct(100*mean(r=>r.result!=='Below')).replace('+','')+'</td><td>'+mean(r=>Math.abs(r.error)).toFixed(2)+'%</td><td>'+mean(r=>r.width).toFixed(2)+'%</td><td>'+pct(mean(r=>r.error))+'</td></tr>';
+  }).join('');
   inspect(n-1)
 }
 function inspect(i){
