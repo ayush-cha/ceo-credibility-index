@@ -1,0 +1,18 @@
+{
+  "UBER": {
+    "name": "Uber Technologies",
+    "cik": "0001543151",
+    "adapter": "uber",
+    "ledger": "uber.csv",
+    "ir_host": "investor.uber.com",
+    "first": "2024Q1",
+    "last": "2026Q3",
+    "metrics": ["Gross Bookings", "Adjusted EBITDA"]
+  },
+  "LYFT": {
+    "name": "Lyft",
+    "cik": "0001759509",
+    "adapter": null,
+    "ledger": null
+  }
+}
