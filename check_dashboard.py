@@ -7,14 +7,15 @@ def verify(page, width):
     page.set_viewport_size({'width': width, 'height': 900})
     page.goto((ROOT / 'index.html').as_uri())
     for metric in ('', 'Gross Bookings', 'Adjusted EBITDA'):
-        for year in ('', '2024', '2025'):
+        for year in ('', '2024', '2025', '2026'):
             page.select_option('#metric', metric)
             page.select_option('#year', year)
             rows = [r for r in load() if (not metric or metric == r['metric'])
                     and r['quarter'].startswith(year)]
             hits = sum(r['result'] == 'Inside' for r in rows)
             assert page.locator('#stats b').all_text_contents()[:2] == [
-                f'{100*hits/len(rows):g}%', f"{mean(r['width'] for r in rows):.2f}%"]
+                f'{round(100*hits/len(rows), 1):g}%', f"{mean(r['width'] for r in rows):.2f}%"]
+            assert page.locator('#trend tr').count() == 3
             assert page.locator('#ledger td:nth-child(4)').all_text_contents() == [
                 f"{r['width']:.2f}%" for r in reversed(rows)]
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')

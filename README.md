@@ -2,11 +2,15 @@
 
 How often did Uber's quarterly results land inside the range management originally gave investors?
 
-This historical study pairs 16 forecasts with actual results across FY2024 and FY2025. The dashboard lets readers check each forecast against the original release, filter by year or metric, and download the underlying observations.
+This historical study pairs 22 forecasts with actual results from Q1 2024 through Q3 2026. The dashboard lets readers check each forecast against the original release, filter by year or metric, and download the underlying observations.
 
-[Dashboard v1.1.0](https://ayush-cha.github.io/ceo-credibility-index/) · [Methodology](METHODOLOGY.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
+[Dashboard v1.2.0](https://ayush-cha.github.io/ceo-credibility-index/) · [Methodology](METHODOLOGY.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
 
-## Finding
+## 2026 update
+
+Through Q3 2026, five of six results exceeded their range and one fell inside. For Adjusted EBITDA, the 2026 ranges are Uber’s translations of its outlook, paired with reported Adjusted EBITDA. Q4 2026 is excluded until results are published. The year comparison aligns Q1–Q3 across all years and keeps sample counts visible.
+
+## 2024–2025 baseline
 
 | Group metric | Inside | Above | Below | Guidance hit rate | Mean range width |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -31,15 +35,15 @@ To publish the dashboard on GitHub Pages, use the repository root of the main br
 
 ## Research design
 
-- **Universe.** Eight consecutive target quarters from Q1 2024 through Q4 2025. One observation per metric per quarter. Reported USD millions throughout.
-- **Evidence.** [Source ledger](data/uber.csv). Each row links to two Uber Investor Relations releases. Use the earlier release's Outlook section and the next release's quarterly financial highlights table. The releases span 7 February 2024 to 4 February 2026. Dollar ranges are converted from billions to millions. Annual totals, constant-currency growth ranges, later updates and analyst estimates are excluded.
+- **Universe.** Eleven consecutive target quarters from Q1 2024 through Q3 2026. One observation per metric per quarter. Reported USD millions throughout.
+- **Evidence.** [Source ledger](data/uber.csv). Each row links to two Uber Investor Relations releases. Use the earlier release's Outlook section and the next release's quarterly financial highlights table. The releases span 7 February 2024 to 4 November 2026. Dollar ranges are converted from billions to millions. Annual totals, constant-currency growth ranges, later updates and analyst estimates are excluded.
 - **Guidance hit rate.** The percentage of observations within the forecast interval, with inclusive endpoints and equal weights. Above-range results beat guidance, but do not count as hits. The dashboard shows the inside, above and below counts alongside this rate. The floor rate separately measures the proportion at or above the lower endpoint.
-- **Error.** For midpoint M = (low + high) / 2, compute 100 × (actual − M) / M. The chart displays deviations from M for each actual and both endpoints. The mean absolute deviation was 1.82% and the signed mean was +1.78%. These are averages of percentages, not dollar-weighted figures.
+- **Error.** For midpoint M = (low + high) / 2, compute 100 × (actual − M) / M. The chart displays deviations from M for each actual and both endpoints. For the 2024–2025 baseline, the mean absolute deviation was 1.82% and the signed mean was +1.78%. These are averages of percentages, not dollar-weighted figures.
 - **Worked example.** In [November 2025](https://investor.uber.com/news-events/news/press-release-details/2025/Uber-Announces-Results-for-Third-Quarter-2025/default.aspx), Uber guided to Q4 bookings of $52,250m–$53,750m. The [February 2026 release](https://investor.uber.com/news-events/news/press-release-details/2026/Uber-Announces-Results-for-Fourth-Quarter-and-Full-Year-2025/default.aspx) reported $54,140m. That is $390m above the upper endpoint and 2.15% above the midpoint. This observation clears the floor and falls outside the range.
 
 ## Interpretation and limitations
 
-The project measures company-level guidance during Dara Khosrowshahi's tenure. It cannot isolate his contribution or assess honesty. Currency movements, surprises in demand and forecast width all affect the results. The two measures can be correlated. Eight quarters are insufficient to infer persistent bias or rank executives. Adjusted EBITDA is company-defined and non-GAAP.
+The project measures company-level guidance during Dara Khosrowshahi's tenure. It cannot isolate his contribution or assess honesty. Currency movements, surprises in demand and forecast width all affect the results. The two measures can be correlated. Eleven quarters are insufficient to infer persistent bias or rank executives. Adjusted EBITDA is company-defined and non-GAAP.
 
 ## Repository structure
 

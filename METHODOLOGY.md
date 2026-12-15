@@ -1,5 +1,9 @@
 # Reading hit rate and range width
 
+## 2026 coverage
+
+2026 covers Q1–Q3 only. Adjusted EBITDA ranges are Uber-published outlook translations, paired with the separately reported Adjusted EBITDA result, not EPS or operating income. The comparison table uses Q1–Q3 in every year, with a small-sample caveat.
+
 Each row compares one original Uber quarterly forecast with the next reported result. The [source ledger](data/uber.csv) pairs the outlook and results releases. The [study notes](README.md) describe inclusions, exclusions and midpoint errors.
 
 - Hit: low ≤ actual ≤ high. Hit rate = 100 × hits / selected observations.
