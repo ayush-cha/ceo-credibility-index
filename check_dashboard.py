@@ -44,7 +44,7 @@ def verify_peers(page,width):
     assert page.input_value('#first')=='UBER'
     assert page.input_value('#second')=='LYFT'
     assert page.locator('#board tr').count()==2
-    for group,count in [('Total revenue',7),('Product revenue',1),('Gross bookings',2)]:
+    for group,count in [('Total revenue',17),('Product revenue',1),('Gross bookings',2)]:
         page.select_option('#group',label=group)
         assert page.locator('#board tr').count()==count
         assert page.locator('article').count()==min(2,count)

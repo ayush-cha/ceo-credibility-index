@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.0 · 2026-12-16
+
+Expand coverage to 20 companies and validate SEC evidence URLs against the registered issuer identifier.
+
 ## 2.0.0 · 2026-12-16
 
 Add rankings by measure, side-by-side quarterly profiles, direct pair links and group CSV downloads.

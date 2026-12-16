@@ -30,7 +30,7 @@ class PeerTests(unittest.TestCase):
         from collections import Counter
         entries = [sample(t, load(t)) for t in COMPANIES]
         self.assertEqual(Counter(x['group'] for x in entries),
-                         {'Gross bookings':2,'Total revenue':7,'Product revenue':1})
+                         {'Gross bookings':2,'Total revenue':17,'Product revenue':1})
         self.assertTrue(all(x['n'] == 4 for x in entries))
         self.assertEqual(sample('UBER',load())['hits'],1)
         self.assertEqual(sample('LYFT',load('LYFT'))['hits'],3)

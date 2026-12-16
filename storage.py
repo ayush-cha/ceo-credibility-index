@@ -38,7 +38,11 @@ def ledger(ticker):
             raise ValueError("Forecast must precede release")
         for field in ("guidance_url", "results_url"):
             host = re.escape(company["ir_host"])
-            if not re.fullmatch(rf"https://{host}/[a-zA-Z0-9./-]+", row[field]):
+            sec = rf"https://www.sec.gov/Archives/edgar/data/{int(company['cik'])}/[0-9]{{18}}/[a-zA-Z0-9._-]+[.]htm"
+            ir = rf"https://{host}/[a-zA-Z0-9._/-]+"
+            if re.fullmatch(sec, row[field]):
+                continue
+            if company["ir_host"] == "www.sec.gov" or not re.fullmatch(ir, row[field]):
                 raise ValueError("Invalid source URL")
     if expected:
         raise ValueError(f"Missing observations {expected}")

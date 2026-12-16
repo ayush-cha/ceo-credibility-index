@@ -33,3 +33,11 @@ Calculate scores using unrounded inputs. Higher quality and hit rate rank first.
 Bookings include Uber's Delivery activity. This is a forecast comparison, not a ride market-share measure. Amazon net sales enter the consolidated revenue group. Snowflake product revenue is narrower and remains unranked. Revenue peers span different sectors, fiscal calendars, currency exposures and levels of business volatility. No sector or acquisition adjustment has been applied.
 
 The AMD range equals its published midpoint plus or minus USD 300 million. NVIDIA's four ranges use the contemporaneous midpoint plus or minus 2%. All figures use USD millions, including decimal conversions from USD thousands. Each company's CSV links both releases per observation. Short samples are sensitive to one miss. No attribution to an individual CEO is implied.
+
+## Coverage extension · v2.1
+
+The sample uses four consecutive reported outcomes per issuer with a 16 December 2026 research cutoff. The windows vary by issuer. Micron ends with its August 2026 fiscal year, for example. No calendar-quarter alignment is assumed.
+
+The semiconductor sample adds Texas Instruments, NXP, Analog Devices, Marvell, Micron and Qualcomm. Marvell uses the midpoint plus or minus 5%, Analog Devices uses plus or minus $100 million, and Micron uses the reported tolerances of $300m, $400m, $750m and $1bn respectively. Qualcomm uses consolidated GAAP revenue, including $10,322m in fiscal Q4 2026, rather than adjusted revenue. NXP uses the reported low and high endpoints.
+
+Cloudflare uses the release summary rounded to $0.1 million. Datadog, Pinterest and Reddit use consolidated revenue from the quarterly tables converted from thousands to USD millions. All additional ledgers are manually reviewed. Daily SEC processing is unchanged.

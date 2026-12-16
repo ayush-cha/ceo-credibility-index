@@ -33,7 +33,7 @@ tr:last-child td{border:0}.highlight{background:#eef8f6}.track{display:inline-bl
 <p>Every observation pairs the original next-quarter guidance with the initial reported result. All amounts are USD millions. Fiscal quarter labels follow each issuer. Reporting dates vary. Amazon calls total revenue net sales. Uber and Lyft use company-wide bookings with different business mixes. Snowflake only guides product revenue in this sample.</p>
 <p>For each quarter, divide the full range width by the midpoint and express it as a percentage. Charge half that width plus twice the percentage distance outside the nearest bound. Range quality equals 100 divided by (1 + average charge / 5). The weights are judgement calls. Hits include both endpoints. Bias averages signed deviations from midpoint, while absolute error averages their magnitudes.</p>
 <p>Scores describe forecast ranges. They cannot establish CEO intent or predict returns. Four quarters provide limited evidence. Compare the source releases for acquisitions, currency effects and accounting changes. Equal ranking values share a place. <a href="https://github.com/ayush-cha/ceo-credibility-index/blob/main/METHODOLOGY.md">Full methodology ↗</a></p></details>
-<footer>v2.0.0 · Reviewed historical data · Daily SEC checks cover Uber and Lyft only. All additions require review.</footer>
+<footer>v2.1.0 · Reviewed historical data · Daily SEC checks cover Uber and Lyft only. All additions require review.</footer>
 </main>
 <script>
 const data=__DATA__;

@@ -128,5 +128,135 @@
       "Product revenue"
     ],
     "basis": "direct range"
+  },
+  "TXN": {
+    "name": "Texas Instruments",
+    "cik": "0000097476",
+    "adapter": null,
+    "ledger": "txn.csv",
+    "ir_host": "investor.ti.com",
+    "first": "2025Q4",
+    "last": "2026Q3",
+    "metrics": [
+      "Revenue"
+    ],
+    "basis": "direct range"
+  },
+  "NXPI": {
+    "name": "NXP Semiconductors",
+    "cik": "0001413447",
+    "adapter": null,
+    "ledger": "nxpi.csv",
+    "ir_host": "investors.nxp.com",
+    "first": "2025Q4",
+    "last": "2026Q3",
+    "metrics": [
+      "Revenue"
+    ],
+    "basis": "direct range"
+  },
+  "MRVL": {
+    "name": "Marvell",
+    "cik": "0001835632",
+    "adapter": null,
+    "ledger": "mrvl.csv",
+    "ir_host": "investor.marvell.com",
+    "first": "2026Q4",
+    "last": "2027Q3",
+    "metrics": [
+      "Revenue"
+    ],
+    "basis": "midpoint \u00b1 5%"
+  },
+  "ADI": {
+    "name": "Analog Devices",
+    "cik": "0000006281",
+    "adapter": null,
+    "ledger": "adi.csv",
+    "ir_host": "investor.analog.com",
+    "first": "2026Q1",
+    "last": "2026Q4",
+    "metrics": [
+      "Revenue"
+    ],
+    "basis": "midpoint \u00b1 $100m"
+  },
+  "MU": {
+    "name": "Micron",
+    "cik": "0000723125",
+    "adapter": null,
+    "ledger": "mu.csv",
+    "ir_host": "investors.micron.com",
+    "first": "2026Q1",
+    "last": "2026Q4",
+    "metrics": [
+      "Revenue"
+    ],
+    "basis": "midpoint \u00b1 stated tolerance"
+  },
+  "QCOM": {
+    "name": "Qualcomm",
+    "cik": "0000804328",
+    "adapter": null,
+    "ledger": "qcom.csv",
+    "ir_host": "www.sec.gov",
+    "first": "2026Q1",
+    "last": "2026Q4",
+    "metrics": [
+      "Revenue"
+    ],
+    "basis": "consolidated GAAP"
+  },
+  "DDOG": {
+    "name": "Datadog",
+    "cik": "0001561550",
+    "adapter": null,
+    "ledger": "ddog.csv",
+    "ir_host": "investors.datadoghq.com",
+    "first": "2025Q4",
+    "last": "2026Q3",
+    "metrics": [
+      "Revenue"
+    ],
+    "basis": "direct range"
+  },
+  "NET": {
+    "name": "Cloudflare",
+    "cik": "0001477333",
+    "adapter": null,
+    "ledger": "net.csv",
+    "ir_host": "www.cloudflare.com",
+    "first": "2025Q4",
+    "last": "2026Q3",
+    "metrics": [
+      "Revenue"
+    ],
+    "basis": "actuals rounded to $0.1m"
+  },
+  "PINS": {
+    "name": "Pinterest",
+    "cik": "0001506293",
+    "adapter": null,
+    "ledger": "pins.csv",
+    "ir_host": "www.sec.gov",
+    "first": "2025Q4",
+    "last": "2026Q3",
+    "metrics": [
+      "Revenue"
+    ],
+    "basis": "direct range"
+  },
+  "RDDT": {
+    "name": "Reddit",
+    "cik": "0001713445",
+    "adapter": null,
+    "ledger": "rddt.csv",
+    "ir_host": "investor.redditinc.com",
+    "first": "2025Q4",
+    "last": "2026Q3",
+    "metrics": [
+      "Revenue"
+    ],
+    "basis": "direct range"
   }
 }
