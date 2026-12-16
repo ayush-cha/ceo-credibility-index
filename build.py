@@ -1,6 +1,7 @@
 """Validate the quarterly study and build an offline dashboard."""
 import json
 from storage import ROOT, ledger
+from scoring import quality, research
 
 
 def score(row):
@@ -18,13 +19,16 @@ def load(ticker="UBER"):
     rows = ledger(ticker)
     for row in rows:
         row.update(score(row))
+        row.update(quality(row))
         row['guidance_basis'] = ('outlook translation' if ticker == 'UBER' and row['quarter'].startswith('2026')
                                  and row['metric'] == 'Adjusted EBITDA' else 'direct range')
     return sorted(rows, key=lambda r: (r['quarter'], r['metric']))
 
 
 def render():
-    return (ROOT / 'template.html').read_text(encoding='utf8').replace('__ROWS__', json.dumps(load()))
+    rows = load()
+    template = (ROOT / 'template.html').read_text(encoding='utf8')
+    return template.replace('__ROWS__', json.dumps(rows)).replace('__RESEARCH__', json.dumps(research(rows)))
 
 
 if __name__ == '__main__':

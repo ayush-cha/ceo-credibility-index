@@ -31,11 +31,13 @@ class DailyTests(unittest.TestCase):
     def test_daily_repeat(self):
         first = run(self.folder, self.fetch)
         self.assertFalse(first['errors'])
+        self.assertEqual(len(first['changes']), 2)
         self.assertEqual(first['issuers']['UBER']['counts'], {'pending': 1})
         self.assertEqual(first['issuers']['LYFT']['counts'], {'new': 1})
         self.assertEqual(len(self.calls), 4)
         self.calls.clear()
         second = run(self.folder, self.fetch)
+        self.assertEqual(second['changes'], [])
         self.assertEqual(len(self.calls), 2)
         self.assertTrue(all('submissions' in url for url in self.calls))
         self.assertEqual([r['added'] for r in second['issuers'].values()], [0, 0])
@@ -52,7 +54,9 @@ class DailyTests(unittest.TestCase):
         for path in self.folder.iterdir():
             self.assertNotIn(b'sensitive contact', path.read_bytes())
         self.assertEqual(audit['issuers']['UBER']['counts'], {'retry': 1})
-        self.assertFalse(run(self.folder, self.fetch)['errors'])
+        recovered = run(self.folder, self.fetch)
+        self.assertFalse(recovered['errors'])
+        self.assertTrue(any('retry → pending' in c for c in recovered['changes']))
 
     def test_feed_error_preserves_history(self):
         run(self.folder, self.fetch)

@@ -4,7 +4,7 @@ How often did Uber's quarterly results land inside the range management original
 
 This historical study pairs 22 forecasts with actual results from Q1 2024 through Q3 2026. The dashboard lets readers check each forecast against the original release, filter by year or metric, and download the underlying observations.
 
-[Dashboard v1.5.0](https://ayush-cha.github.io/ceo-credibility-index/) · [Methodology](METHODOLOGY.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
+[Dashboard v1.9.0](https://ayush-cha.github.io/ceo-credibility-index/) · [Methodology](METHODOLOGY.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
 
 ## SEC pipeline
 
@@ -62,3 +62,11 @@ The project measures company-level guidance during Dara Khosrowshahi's tenure. I
 - `test_build.py` covers boundary cases, error signs, study totals, chart bounds, release continuity and build reproducibility.
 
 For a new company, document comparable metrics and the time window first. Adapt the validation rules, chart bounds, company labels and regression tests before rebuilding. This first version uses hand-checked release figures. It does not automatically extract claims from transcripts.
+
+## Research dashboard
+
+Use the metric filter to examine Gross Bookings and Adjusted EBITDA separately. Select a bar in the rolling chart to inspect the quarter ending that window. The period filter controls the summary, quarterly detail and CSV. The rolling series always shows all complete four-quarter windows.
+
+Range quality and forecast pattern are separate measures. Both use the same underlying public forecasts. See [the methodology](METHODOLOGY.md) for assumptions and limitations. [Daily checks](PIPELINE.md) flag new evidence for review. The public site contains only reviewed results.
+
+The study uses standard-library Python. The optional browser suite uses Playwright and Chromium, installed separately in CI.

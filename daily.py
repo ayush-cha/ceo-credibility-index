@@ -8,6 +8,7 @@ import os
 import re
 import sqlite3
 
+from alerts import annotations, changes, snapshot
 from edgar import discover, get
 from pipeline import process, report
 from storage import connect
@@ -23,9 +24,15 @@ def save(folder, filename, data):
 
 def run(folder, fetch=get):
     folder.mkdir(parents=True, exist_ok=True)
-    audit = dict(started=datetime.now(timezone.utc).isoformat(), issuers={}, errors=[])
+    audit = dict(started=datetime.now(timezone.utc).isoformat(), issuers={}, errors=[], changes=[])
     try:
-        with closing(connect(folder / "study.sqlite")) as db:
+        path = folder / "study.sqlite"
+        before = {}
+        if path.exists():
+            with closing(sqlite3.connect(path)) as previous:
+                if previous.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='filings'").fetchone():
+                    before = snapshot(previous)
+        with closing(connect(path)) as db:
             for ticker in ("UBER", "LYFT"):
                 mode = "extract" if ticker == "UBER" else "detect"
                 result = dict(mode=mode, added=0, checked=False)
@@ -50,6 +57,7 @@ def run(folder, fetch=get):
                 if network_failure or (mode == "extract" and result["counts"].get("retry")):
                     audit["errors"].append("Network failure. Remaining requests deferred.")
                     break
+            audit["changes"] = changes(before, snapshot(db))
     except (sqlite3.Error, OSError, ValueError, KeyError) as exc:
         audit["errors"].append(f"Workspace failure ({type(exc).__name__})")
     audit["finished"] = datetime.now(timezone.utc).isoformat()
@@ -68,6 +76,14 @@ def main():
         counts = ", ".join(f"{n} {s}" for s, n in r["counts"].items()) or "no filings"
         lines.append(f"- {ticker} ({r['mode']}, {status}) — {r['added']} added, "
                      f"{counts}. Latest filing {r['latest'] or 'unavailable'}.")
+    if audit["changes"]:
+        lines.extend(["", "### Filing changes", ""])
+        lines.extend("- " + message for message in audit["changes"])
+    if audit["errors"]:
+        lines.extend(["", "### Needs attention", ""])
+    if os.getenv("GITHUB_ACTIONS") == "true":
+        for command in annotations(audit):
+            print(command)
     lines.extend("- " + error for error in audit["errors"])
     print("\n".join(lines))
     if os.getenv("GITHUB_STEP_SUMMARY"):

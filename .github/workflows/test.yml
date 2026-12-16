@@ -11,3 +11,9 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest -v
+      - name: Install browser test tools
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install chromium --only-shell
+      - name: Verify filters, scoring and CSV on five screen sizes
+        run: python check_dashboard.py

@@ -26,3 +26,5 @@ One row per target quarter and metric. The dashboard CSV includes the original c
 | result | Below, Inside (inclusive) or Above |
 | error | Signed deviation from midpoint, percentage of midpoint |
 | width | Full range as percentage of midpoint, not a fraction |
+
+The dashboard export adds outside (non-negative distance beyond the range, in percentage points relative to midpoint) and loss (half the relative width plus twice outside). Both are calculated before rounding.

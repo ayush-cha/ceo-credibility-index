@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.9.0 · 2026-12-16
+
+Redesign the dashboard around range quality, forecast patterns and interactive rolling windows. Test the interface at five viewport widths.
+
+## 1.8.0 · 2026-12-16
+
+Add bias classifications, sample limits and dispersion.
+
+## 1.7.0 · 2026-12-16
+
+Score interval width and miss severity. Calculate trailing four-quarter windows.
+
+## 1.6.0 · 2026-12-16
+
+Add filing transition notices, recovery detection and Actions error annotations.
+
 ## 1.5.1 · 2026-12-16
 
 Check daily workflow changes on main and retain the audit from the verification run.

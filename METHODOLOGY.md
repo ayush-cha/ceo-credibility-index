@@ -13,3 +13,13 @@ Each row compares one original Uber quarterly forecast with the next reported re
 Q4 2025 Gross Bookings: 100 × (53,750 − 52,250) / 53,000 = 2.83%. The actual of $54,140m exceeded guidance. A different actual could change the hit without changing width.
 
 Holding the midpoint fixed, a wider band can admit more hits without improving midpoint accuracy. Compare within a metric first: different business risks can justify different widths. These are not confidence intervals, a volatility adjustment or a rating of personal integrity.
+
+## Range quality and forecast pattern
+
+For each forecast let e be signed percentage error relative to the midpoint and h be half the percentage width. The distance outside the range is max(0, |e| − h). The cost is h plus twice that distance. An endpoint therefore carries the same cost as a hit at the midpoint. Beating the high end and missing the low end by the same relative amount have equal cost. The hit rate, floor and direction remain visible separately.
+
+The sample score is 100 / (1 + mean cost / 5). A ±5% range containing the result scores 50. A result 3 percentage points outside that range costs 11 and scores 31.25. The scale of 5 and penalty of 2 are judgement calls. Neither is fitted to stock returns. The score rewards precision and containment and should be compared within a metric. It is neither a probability nor a measure of personal integrity.
+
+At least four distinct quarters are required for a directional classification. A mean signed error of at least +1% with at least two thirds of observations strictly above midpoint is classified as conservative guidance. A mean of −1% or lower with at least two thirds below is optimistic guidance. An absolute signed mean under 1% is low net bias, which can hide offsetting misses. Other patterns are mixed. Dispersion is the population standard deviation of selected signed errors in percentage points. These rules describe the company's forecasts during the selection. They cannot isolate the CEO's contribution or explain intent.
+
+Each rolling observation combines four consecutive quarters ending at its label. Adjacent windows overlap by three quarters. The displayed change is the latest score less the previous score. The chart uses whole points for labels and unrounded scores for changes.

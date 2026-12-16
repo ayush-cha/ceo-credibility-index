@@ -81,3 +81,8 @@ jobs:
             .local/LYFT.json
           retention-days: 30
           if-no-files-found: error
+      - name: Flag workflow failures
+        if: failure()
+        run: |
+          echo "::error title=Daily SEC review failed::Check the run summary, failed steps and retained audit before publishing."
+          echo "Review required. Inspect the first failed step and any sec-audit artifact." >> "$GITHUB_STEP_SUMMARY"

@@ -15,6 +15,11 @@ def verify(page, width):
             hits = sum(r['result'] == 'Inside' for r in rows)
             assert page.locator('#stats b').all_text_contents()[:2] == [
                 f'{round(100*hits/len(rows), 1):g}%', f"{mean(r['width'] for r in rows):.2f}%"]
+            from scoring import profile
+            record = profile(rows)
+            assert page.locator('#grade').inner_text().startswith(f"{record['score']:.1f}")
+            assert page.locator('#classify').inner_text() == record['label']
+            assert page.locator('.period').count() == 8
             assert page.locator('#trend tr').count() == 3
             assert page.locator('#ledger td:nth-child(4)').all_text_contents() == [
                 f"{r['width']:.2f}%" for r in reversed(rows)]
@@ -29,6 +34,8 @@ def verify(page, width):
     with page.expect_download() as download:
         page.click('#export')
     assert len(download.value.path().read_text().splitlines()) == len(rows)+1
+    page.locator('.period').first.click()
+    assert page.locator('#detail h2').inner_text() == 'Q4 2024'
     print(width, 'passed')
 
 if __name__ == '__main__':

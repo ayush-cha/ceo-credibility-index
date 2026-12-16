@@ -70,3 +70,9 @@ The digest covers raw Exhibit 99.1 bytes and may change if a server reformats HT
 Uber runs through extraction. Lyft remains at discovery, so a Lyft filing can stay marked new across runs. Use the added count for arrivals. An Uber review or retry, feed error or workspace failure returns a nonzero exit. Network failures defer remaining requests. Pending guidance is expected. Review the original sources before editing the CSV. The job cannot change dashboard scores.
 
 For a local pass, set the same environment variable and run `python daily.py`. Local state stays in `.local/` independently of Actions.
+
+## Notifications
+
+Daily SEC review posts GitHub Actions notices for new filings and changed statuses. It compares the retained database before refreshing the reviewed ledger. The first scan or an expired workspace can show all discovered filings. Unchanged pending records generate no repeated notices. Unresolved exceptions keep the run red until resolved.
+
+Errors appear as Actions annotations and in the run summary. Failed steps also trigger a workflow error, including failures before the scan. To receive failure notifications outside the run page, enable GitHub Actions notifications in your own GitHub preferences. Delivery depends on your GitHub settings. No external messaging integration is configured.

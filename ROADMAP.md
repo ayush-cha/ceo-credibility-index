@@ -1,9 +1,21 @@
-# Roadmap
+# Development roadmap
 
-Completed through v1.5.0
+## Phase 1 · v1.9
 
-- Reviewed Uber observations through Q3 2026, quarterly comparisons and an independent forecast review queue.
-- Daily SEC discovery, saved audit history, automatic revalidation and exception summaries.
-- Uber extraction and Lyft filing detection. See [daily setup](PIPELINE.md#daily-checks).
+- v1.1–1.2 · Guidance hit rate, width and historical fiscal comparisons.
+- v1.3–1.5 · Issuer registry, SEC discovery, extraction, validation and daily checks.
+- v1.6 · Filing change notices, error reporting and recovery alerts.
+- v1.7 · Range quality scoring and rolling four-quarter analysis.
+- v1.8 · Forecast direction, dispersion and minimum-history rules.
+- v1.9 · Responsive research dashboard and browser checks.
 
-Next, validate comparable metric definitions and source coverage before extracting and scoring Lyft.
+## Upcoming milestones
+
+Dates are targets, contingent on evidence and testing.
+
+- Phase 2 · 25 December 2026 – 9 January 2027. First five verified companies in v1.9.1, then ten, a v2.0 comparison tool, sector benchmarks, tenure, confidence intervals and multi-company automation.
+- Phase 3 · 10 January – 3 February. Validate transcript analysis and track management commitments against subsequent disclosures.
+- Phase 4 · 4–16 February. Test whether forecasting reliability predicts risk-adjusted returns using point-in-time data and controls for bias. Report null findings.
+- Phase 5 · 17 February – 15 March. Research exports, watchlists, screening, alerts and an API.
+
+Each company needs comparable initial guidance and reported results before inclusion. Uber is currently scored. Lyft supports detection only.
