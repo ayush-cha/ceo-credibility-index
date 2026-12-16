@@ -8,37 +8,12 @@ import sqlite3
 
 from edgar import discover, get
 from extract import exhibit_url, extract
-from storage import COMPANIES, connect, quarter_id
-
-
-def validate(db, ticker, accession, filed, rows):
-    matched = 0
-    for quarter, metric, kind, low, high, actual, basis, _ in rows:
-        key = ticker, quarter, metric
-        duplicate = db.execute(
-            "SELECT accession FROM candidates WHERE ticker=? AND quarter=? "
-            "AND metric=? AND kind=? AND accession<>?", (*key, kind, accession)).fetchone()
-        if duplicate:
-            raise ValueError(f"Overlapping source {duplicate[0]} for {quarter} {metric}")
-        ref = db.execute("SELECT low,high,actual,guidance_basis,issued,reported "
-                         "FROM observations WHERE ticker=? AND quarter=? AND metric=?", key).fetchone()
-        if ref:
-            if kind == "guidance":
-                same = (low, high, basis, filed) == (ref[0], ref[1], ref[3], ref[4])
-            else:
-                same = (actual, filed) == (ref[2], ref[5])
-            if not same:
-                raise ValueError(f"Ledger mismatch for {quarter} {metric} {kind}")
-            matched += 1
-        else:
-            d = date.fromisoformat(filed)
-            offset = quarter_id(quarter) - (d.year * 4 + (d.month-1)//3)
-            if offset != (0 if kind == "guidance" else -1):
-                raise ValueError("Check release date against quarter")
-    return matched
+from storage import COMPANIES, connect, revalidate, assessment
 
 
 def process(db, ticker, fetch=get):
+    with db:
+        revalidate(db, ticker)
     queue = db.execute("SELECT accession,filed,form,url FROM filings WHERE ticker=? "
                        "AND status IN ('new','retry') ORDER BY filed,accession", (ticker,)).fetchall()
     for acc, filed, form, url in queue:
@@ -50,9 +25,7 @@ def process(db, ticker, fetch=get):
             body = fetch(link)
             digest = hashlib.sha256(body).hexdigest()
             rows = extract(body)
-            matches = validate(db, ticker, acc, filed, rows)
-            status = "matched" if matches == len(rows) else "pending"
-            note = f"{matches}/{len(rows)} source rows matched"
+            status, note = assessment(db, ticker, acc, filed, rows)
             with db:
                 db.executemany("INSERT INTO candidates VALUES (?,?,?,?,?,?,?,?,?,?)",
                                [(ticker, acc, *r) for r in rows])

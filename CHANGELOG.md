@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.3 · 2026-12-16
+
+Recheck saved SEC evidence when the reviewed ledger changes. Newly covered quarters can resolve pending filings without another download. Conflicts retain their original evidence for review.
+
 ## 1.4.2 · 2026-12-15
 
 Validate candidates against reviewed releases, flag conflicts, retain source digests and deduplicate accessions. Add a Q3 2026 filter and an unscored Q4 outlook.

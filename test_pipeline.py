@@ -2,6 +2,11 @@
 from datetime import date
 import json
 import unittest
+from unittest.mock import patch
+from tempfile import TemporaryDirectory
+from pathlib import Path
+
+from build import load
 
 from edgar import discover
 from extract import extract, exhibit_url
@@ -67,6 +72,53 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(len(item['digest']), 64)
         self.assertEqual(item, self.run_extract())
         self.assertEqual(self.db.execute('SELECT COUNT(*) FROM observations').fetchone()[0], 22)
+
+    def test_refresh_saved_filing_offline(self):
+        self.add()
+        before = self.run_extract()
+        self.assertEqual(before['status'], 'pending')
+        # Synthetic next-quarter observations, never written to the reviewed CSV.
+        ledger = load()
+        for metric, low, high, basis in [
+                ('Gross Bookings', 63250, 65250, 'direct range'),
+                ('Adjusted EBITDA', 3130, 3230, 'outlook translation')]:
+            ledger.append(dict(quarter='2026Q4', metric=metric, low=low, high=high,
+                               actual=low, issued='2026-11-04', reported='2027-02-04',
+                               guidance_url='fixture', results_url='fixture', guidance_basis=basis))
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / 'audit.sqlite'
+            disk = connect(path)
+            self.db.backup(disk)
+            disk.close()
+            with patch('build.load', side_effect=lambda t: ledger if t == 'UBER' else []):
+                db = connect(path)
+            try:
+                expected = dict(before, status='matched', note='4/4 source rows matched')
+                self.assertEqual(report(db, 'UBER')[0], expected)
+                process(db, 'UBER', self.fail)
+                self.assertEqual(report(db, 'UBER')[0], expected)
+            finally:
+                db.close()
+            db = connect(path)
+            try:
+                self.assertEqual(report(db, 'UBER')[0], before)
+            finally:
+                db.close()
+
+    def test_cached_mismatch_and_recovery(self):
+        self.add()
+        before = self.run_extract()
+        for change in [1, -1]:
+            self.db.execute("UPDATE observations SET actual=actual+? WHERE ticker='UBER' "
+                            "AND quarter='2026Q3' AND metric='Adjusted EBITDA'", (change,))
+            process(self.db, 'UBER', self.fail)
+            item = report(self.db, 'UBER')[0]
+            if change == 1:
+                self.assertEqual(item['status'], 'review')
+                self.assertIn('Ledger mismatch', item['note'])
+                self.assertEqual(item['rows'], before['rows'])
+            else:
+                self.assertEqual(item, before)
 
     def test_overlapping_accessions(self):
         self.add()

@@ -21,6 +21,9 @@ error stops the current download batch. Resolve the cause before retrying.
 
 1. Read the issuer registry in data/companies.json. The reviewed CSV is authoritative.
    Every invocation refreshes the local observations table without removing filing history.
+   On refresh and before processing downloads, saved facts are checked again locally.
+   A new quarter can resolve pending guidance. A mismatch moves the filing to review
+   and keeps the evidence for a later correction. Only new or retry filings fetch exhibits.
    The dashboard continues to read the reviewed CSV directly.
 2. Discover 8-K and 8-K/A filings with Item 2.02. Store metadata by ticker and
    accession. Already-known accessions do not create new rows. --discover-only

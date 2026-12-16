@@ -45,6 +45,62 @@ def ledger(ticker):
     return rows
 
 
+def validate(db, ticker, accession, filed, rows):
+    matched = 0
+    for quarter, metric, kind, low, high, actual, basis, _ in rows:
+        key = ticker, quarter, metric
+        duplicate = db.execute(
+            "SELECT accession FROM candidates WHERE ticker=? AND quarter=? "
+            "AND metric=? AND kind=? AND accession<>?", (*key, kind, accession)).fetchone()
+        if duplicate:
+            raise ValueError(f"Overlapping source {duplicate[0]} for {quarter} {metric}")
+        ref = db.execute("SELECT low,high,actual,guidance_basis,issued,reported "
+                         "FROM observations WHERE ticker=? AND quarter=? AND metric=?", key).fetchone()
+        if ref:
+            if kind == "guidance":
+                same = (low, high, basis, filed) == (ref[0], ref[1], ref[3], ref[4])
+            else:
+                same = (actual, filed) == (ref[2], ref[5])
+            if not same:
+                raise ValueError(f"Ledger mismatch for {quarter} {metric} {kind}")
+            matched += 1
+        else:
+            d = date.fromisoformat(filed)
+            offset = quarter_id(quarter) - (d.year * 4 + (d.month-1)//3)
+            if offset != (0 if kind == "guidance" else -1):
+                raise ValueError("Check release date against quarter")
+    return matched
+
+
+def assessment(db, ticker, accession, filed, rows):
+    expected = {(metric, kind) for metric in COMPANIES[ticker].get("metrics", [])
+                for kind in ("guidance", "actual")}
+    if not rows or len(rows) != len(expected) or {(r[1], r[2]) for r in rows} != expected:
+        raise ValueError("Incomplete filing evidence")
+    matches = validate(db, ticker, accession, filed, rows)
+    return ("matched" if matches == len(rows) else "pending",
+            f"{matches}/{len(rows)} source rows matched")
+
+
+def revalidate(db, ticker):
+    """Reconcile saved evidence inside the caller's transaction without SEC requests."""
+    saved = db.execute("SELECT accession,filed,status,note FROM filings WHERE ticker=? "
+                       "AND status IN ('matched','pending','review')", (ticker,)).fetchall()
+    for acc, filed, previous, old_note in saved:
+        rows = db.execute("SELECT quarter,metric,kind,low,high,actual,basis,evidence "
+                          "FROM candidates WHERE ticker=? AND accession=? ORDER BY quarter,metric",
+                          (ticker, acc)).fetchall()
+        if not rows and previous == "review":
+            continue  # Preserve manual review reasons for filings that failed extraction.
+        try:
+            status, note = assessment(db, ticker, acc, filed, rows)
+        except ValueError as exc:
+            status, note = "review", str(exc)
+        if (status, note) != (previous, old_note):
+            db.execute("UPDATE filings SET status=?,note=? WHERE ticker=? AND accession=?",
+                       (status, note, ticker, acc))
+
+
 def connect(path):
     from build import load
     db = sqlite3.connect(path)
@@ -79,4 +135,5 @@ def connect(path):
                 :ticker,:quarter,:metric,'USD millions',:low,:high,:actual,:issued,
                 :reported,:guidance_url,:results_url,:guidance_basis)""",
                 [dict(r, ticker=ticker) for r in load(ticker)])
+            revalidate(db, ticker)
     return db
