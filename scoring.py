@@ -3,10 +3,38 @@ from statistics import mean, pstdev
 from storage import quarter_id
 
 
+WEIGHTS = dict(delivery=40, accuracy=25, consistency=20, precision=15)
+
+
+def credit(distance):
+    """A five-point error halves credit. Inputs are percentages of midpoint."""
+    return 100 / (1 + distance / 5)
+
+
 def quality(row):
     half = row["width"] / 2
-    miss = max(0, abs(row["error"]) - half)
-    return dict(outside=miss, loss=half + 2 * miss)
+    error = row["error"]
+    shortfall = max(0, -error - half)
+    beat = max(0, error - half)
+    return dict(outside=shortfall + beat, shortfall=shortfall, beat=beat,
+                delivery_credit=credit(shortfall))
+
+
+def composite(rows):
+    facts = [quality(r) for r in rows]
+    errors = [r["error"] for r in rows]
+    quarters = {r["quarter"] for r in rows}
+    parts = dict(delivery=mean(f["delivery_credit"] for f in facts),
+                 accuracy=credit(mean(abs(e) for e in errors)),
+                 consistency=credit(pstdev(errors)) if len(quarters) > 1 else None,
+                 precision=credit(mean(r["width"] / 2 for r in rows)))
+    total = None
+    if parts["consistency"] is not None:
+        total = sum(parts[k] * w for k, w in WEIGHTS.items()) / 100
+    big = {r["quarter"] for r, f in zip(rows, facts) if f["beat"] >= 5 - 1e-10}
+    return dict(score=total, components=parts, large_beats=len(big),
+                delivered=sum(f["shortfall"] < 1e-10 for f in facts),
+                beats=sum(f["beat"] > 1e-10 for f in facts))
 
 
 def profile(rows):
@@ -27,7 +55,7 @@ def profile(rows):
         label = "Optimistic guidance"
     elif abs(bias) < 1:
         label = "Low net bias"
-    return dict(score=100 / (1 + mean(quality(r)["loss"] for r in rows) / 5),
+    return dict(**composite(rows),
                 dispersion=pstdev(errors), bias=bias, label=label, n=n,
                 quarters=len(quarters), positive=above, negative=below)
 

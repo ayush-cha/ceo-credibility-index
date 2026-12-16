@@ -1,6 +1,6 @@
 # Resume at v2.4
 
-v2.3 covers 20 issuers, 101 observations and 80 comparison rows as of 16 December 2026. The dashboard is index.html and the leaderboard is compare.html. Open compare.html#NXPI-NVDA~sector~score to inspect two leadership changes.
+v2.3.1 covers 20 issuers, 101 observations and 80 comparison rows as of 16 December 2026. The dashboard is index.html and the leaderboard is compare.html. Open compare.html#NXPI-NVDA~sector~score to inspect two leadership changes.
 
 - Check the latest main commit and Validate study run. Run python build.py and python -m unittest. GitHub Actions runs check_dashboard.py across five viewport widths.
 - Next implement v2.4 historical comparisons and intervals. Most companies have only four observations. Start by extending comparable history from original releases. Show sample size and avoid implying independence across overlapping windows.

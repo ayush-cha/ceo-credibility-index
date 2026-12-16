@@ -4,7 +4,7 @@ How closely do quarterly results track the ranges companies originally gave inve
 
 [Company leaderboard](https://ayush-cha.github.io/ceo-credibility-index/compare.html) · [Uber vs Lyft](https://ayush-cha.github.io/ceo-credibility-index/compare.html#UBER-LYFT) · [Uber dashboard](https://ayush-cha.github.io/ceo-credibility-index/) · [Methodology](METHODOLOGY.md) · [Roadmap](ROADMAP.md)
 
-Version 2.3 covers 101 reviewed observations for 20 companies as of 16 December 2026. The comparison page uses four consecutive reported quarters per issuer and a single metric per company. Each record links the original outlook and its reported result. Use the group CSV for independent checks. Filter by sector or select a pair to see the current CEO term, dated sources and leadership changes between guidance and results.
+Version 2.3.1 covers 101 reviewed observations for 20 companies as of 16 December 2026. The comparison page uses four consecutive reported quarters per issuer and a single metric per company. Each record links the original outlook and its reported result. Use the group CSV for independent checks. Filter by sector or select a pair to see the current CEO term, dated sources and leadership changes between guidance and results.
 
 | Comparison | Companies | Scope |
 |---|---|---|
@@ -12,7 +12,7 @@ Version 2.3 covers 101 reviewed observations for 20 companies as of 16 December 
 | Total revenue | AMD, Amazon, Analog Devices, Cloudflare, CrowdStrike, Datadog, Intel, Marvell, Meta, Micron, NVIDIA, NXP, Pinterest, Qualcomm, Reddit, Salesforce, Texas Instruments | Amazon reports net sales. The group spans different industries. |
 | Product revenue | Snowflake | Standalone profile until another comparable issuer is available |
 
-The default Uber study includes both Gross Bookings and Adjusted EBITDA over eleven quarters. Its score and period differ from the bookings-only leaderboard. Range quality measures forecast precision. It cannot establish management honesty or predict security returns.
+The default Uber study includes both Gross Bookings and Adjusted EBITDA over eleven quarters. Its score and period differ from the bookings-only leaderboard. The score combines delivery (40%), midpoint accuracy (25%), consistency (20%) and range precision (15%). It cannot establish management honesty or predict security returns.
 
 ## SEC pipeline
 
@@ -75,6 +75,6 @@ For a new company, document comparable metrics and the time window first. Adapt 
 
 Use the metric filter to examine Gross Bookings and Adjusted EBITDA separately. Select a bar in the rolling chart to inspect the quarter ending that window. The period filter controls the summary, quarterly detail and CSV. The rolling series always shows all complete four-quarter windows.
 
-Range quality and forecast pattern are separate measures. Both use the same underlying public forecasts. See [the methodology](METHODOLOGY.md) for assumptions and limitations. [Daily checks](PIPELINE.md) flag new evidence for review. The public site contains only reviewed results.
+The guidance score and the forecast pattern are separate measures. Both use the same underlying public forecasts. See [the methodology](METHODOLOGY.md) for assumptions and limitations. [Daily checks](PIPELINE.md) flag new evidence for review. The public site contains only reviewed results.
 
 The study uses standard-library Python. The optional browser suite uses Playwright and Chromium, installed separately in CI.

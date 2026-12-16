@@ -17,7 +17,9 @@ def verify(page, width):
                 f'{round(100*hits/len(rows), 1):g}%', f"{mean(r['width'] for r in rows):.2f}%"]
             from scoring import profile
             record = profile(rows)
-            assert page.locator('#grade').inner_text().startswith(f"{record['score']:.1f}")
+            expected_score = "—" if record['score'] is None else f"{record['score']:.1f}"
+            assert page.locator('#grade').inner_text().startswith(expected_score)
+            assert page.locator('#parts b').count()==4
             assert page.locator('#classify').inner_text() == record['label']
             assert page.locator('.period').count() == 8
             assert page.locator('#trend tr').count() == 3
@@ -54,12 +56,17 @@ def verify_peers(page,width):
             assert page.locator('#other').is_hidden()
             assert page.locator('#board td').first.inner_text()=='—'
         else:
-            for key in ['hits','mae','bias','score']:
+            for key in ['delivery','hits','mae','bias','score']:
                 page.select_option('#sort',key)
                 assert page.locator('#board td').first.inner_text()=='1'
             page.locator('#board button').last.click()
             assert page.input_value('#first')!=page.input_value('#second')
             if count>2:
+                page.select_option('#first','MU')
+                assert page.locator('article .score').first.inner_text().startswith('63.4')
+                assert page.locator('article .parts b').first.inner_text()=='100.0'
+                assert '4 above range' in page.locator('article').first.inner_text()
+                assert 'Large beats in 4' in page.locator('article').first.inner_text()
                 page.select_option('#first','NVDA')
                 page.select_option('#second','AMD')
                 assert page.url.endswith('#NVDA-AMD~score')

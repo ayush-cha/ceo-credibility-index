@@ -27,17 +27,19 @@ main,.nav{max-width:1350px;padding:0 4%}.nav{height:58px;letter-spacing:-.35px}.
 button:focus-visible,select:focus-visible{outline:3px solid #459fdf;outline-offset:-2px}
 @media(max-width:1100px){.analysis{grid-template-columns:1fr 1fr}.rolling{grid-column:1/-1;border-top:1px solid var(--line)}.stats>div:last-child{border-top:1px solid var(--line)}}
 @media(max-width:650px){.analysis,.pair{grid-template-columns:1fr}.analysis>div{padding:16px}.nav{gap:6px;font-size:14px}.nav svg{width:22px}.nav button{font-size:12px}.stats>div,.stats>div:first-child{padding:12px}.period span{font-size:9px}.col .q{font-size:10px}.bar{width:7px}.dot{width:7px;height:7px;border-width:1px}.intro{gap:14px}.details{min-width:0}.legend{margin-bottom:18px}}
+.parts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.parts div{background:#edf3f7;border-radius:5px;padding:8px}.parts b{display:block;font-size:17px}.parts small{font-size:11px;display:block;color:#415670}.flag{font-size:13px;color:#78441a;background:#fff3df;padding:9px;margin:10px 0;border-left:3px solid #b47728}
+@media(max-width:560px){.parts{grid-template-columns:1fr 1fr}}
 </style>
 <header><div class="nav"><svg viewBox="0 0 32 32" fill="none" stroke="#9be6bf" stroke-width="3"><path d="M3 27V17M11 27V10M19 27V15M27 27V4"/><path stroke="white" d="M2 10L11 3L19 8L28 1"/></svg> CEO Credibility Index<button class="end" onclick="document.querySelector('dialog').showModal()">Methodology</button></div></header>
 <main>
 <div style="margin-top:18px"><a href="compare.html#UBER-LYFT" style="font-weight:bold">Compare 20 companies →</a></div><div class="flex intro"><div><div class="label">NYSE · UBER &nbsp; / &nbsp; 2024–Q3 2026</div><h1>Uber Technologies</h1><p class="sub">Dara Khosrowshahi &nbsp; / &nbsp; Quarterly guidance review</p></div>
 <div class="controls end"><select id="metric" aria-label="Metric"><option value="">Both metrics</option><option>Gross Bookings</option><option>Adjusted EBITDA</option></select><select id="year" aria-label="Period"><option value="">All quarters</option><option value="2026Q3">Latest · Q3 2026</option><option>2024</option><option>2025</option><option value="2026">2026 (Q1–Q3)</option></select></div></div>
 <section class="analysis">
-<div class="rating"><div class="eyebrow">Range quality <span id="sample"></span></div><div id="grade"></div><small>Higher scores reward tighter ranges and smaller misses.</small></div>
+<div class="rating"><div class="eyebrow">Guidance score <span id="sample"></span></div><div id="grade"></div><small>Full delivery credit at or above the low end. Two quarters required for a score.</small></div>
 <div class="bias"><div class="eyebrow">Forecast pattern</div><h2 id="classify"></h2><p id="evidence"></p><small id="scatter"></small></div>
 <div class="rolling"><div class="eyebrow">Trailing four quarters <span id="delta"></span></div><div id="spark"></div><small>Full history for the selected metric</small></div>
 </section>
-<div class="stats" id="stats" aria-live="polite"></div>
+<div id="parts"></div><div class="stats" id="stats" aria-live="polite"></div>
 <div class="grid"><section class="panel"><h2>Reported results vs. guidance</h2><p class="sub">Distance from the forecast midpoint. Select a quarter to inspect its results.</p>
 <div class="legend flex"><span><i style="background:#057c69"></i>Gross Bookings</span><span><i style="background:#664dba"></i>Adj. EBITDA</span><span>▥ Guidance range &nbsp; ● Actual</span></div>
 <div class="chart" id="plot"></div><div class="years" id="years"></div></section>
@@ -52,10 +54,11 @@ button:focus-visible,select:focus-visible{outline:3px solid #459fdf;outline-offs
 <small>Issued 4 November 2026 · <a target="_blank" rel="noopener" href="https://www.sec.gov/Archives/edgar/data/1543151/000154315126000039/uberq326earningspressrelea.htm">SEC Exhibit 99.1 ↗</a></small>
 </section></div>
 <section class="panel table"><div class="flex"><div><h2>Guidance record</h2><small>USD millions · Original outlook and reported results · 2026 EBITDA ranges are Uber’s outlook translations; Q4 has no reported actual and is excluded.</small></div><button class="end" id="export">↓ Export CSV</button></div><div class="scroll"><table><thead><tr><th>Quarter</th><th>Metric</th><th>Guidance</th><th>Width (% of midpoint)</th><th>Actual</th><th>vs. midpoint</th><th>Outcome</th><th>Sources</th></tr></thead><tbody id="ledger"></tbody></table></div></section>
-<footer>v2.3.0 · Historical study · Last result published 4 November 2026 · Source: Uber Investor Relations. The hit rate measures how often company results landed inside guidance. It cannot establish a CEO’s intent or personal integrity.</footer>
+<footer>v2.3.1 · Historical study · Last result published 4 November 2026 · Source: Uber Investor Relations. The hit rate measures how often company results landed inside guidance. It cannot establish a CEO’s intent or personal integrity.</footer>
 </main>
 <dialog><div class="flex"><h2>How the index works</h2><button class="end" onclick="this.closest('dialog').close()">Close</button></div>
-<p><b>Range quality · 0–100</b> Each forecast costs half its percentage width plus twice the distance beyond the nearest boundary if it misses. We divide 100 by (1 + average cost / 5). A cost of 5 points scores 50. The scale and penalty are research choices. This score is descriptive and has no predictive validation.</p>
+<p><b>Guidance score · 0–100</b> Delivery (40%) gives full credit at or above the low end. Only shortfalls reduce delivery credit. Accuracy (25%) measures mean absolute distance from midpoint. Consistency (20%) measures dispersion of signed midpoint errors. Precision (15%) rewards smaller average half-widths.</p>
+<p>All distances are percentages of midpoint. Each component converts distance d to 100 × 5 / (5 + d). Delivery averages the credits for individual forecasts. Other components convert the sample statistic once. The weights and scale are research choices. A score needs two distinct quarters. The flag for repeated large beats requires two distinct quarters at least five percentage points of midpoint above the upper bound. It does not imply intent.</p>
 <p><b>Forecast pattern</b> At least four quarters are required. Conservative means a mean error of +1% or more with at least two thirds of results above midpoint. Optimistic applies the reverse rule. A signed average strictly between −1% and +1% indicates low net bias. Remaining cases are mixed. Dispersion is the population standard deviation of signed percentage errors. These labels describe guidance, not motives.</p>
 <p>Each observation pairs the initial next-quarter outlook in an Uber results release with the corresponding first reported result. The study covers eleven quarters and two group metrics. Each pair has equal weight.</p>
 <p><b>Guidance hit rate</b> is the percentage of results inside the stated range, including its endpoints. Above-range results beat guidance but do not count as hits. This measures how often the forecast band contained the actual result, not CEO credibility.</p>
@@ -64,6 +67,13 @@ button:focus-visible,select:focus-visible{outline:3px solid #459fdf;outline-offs
 <p><b>Mean range width</b> averages 100 × (high − low) / midpoint over the selected forecasts. Each metric in each quarter counts once. For Q4 2025 Gross Bookings, the $1,500m span divided by the $53,000m midpoint gives 2.83%. Width describes the original forecast, not the error.</p>
 <p>Wider ranges can increase the hit rate. The two metrics in a quarter can move together. Eleven quarters provide limited evidence for future performance. No personal statements, later revisions or analyst targets enter the calculation.</p></dialog>
 <script>
+function breakdown(x){
+ const names={delivery:'Delivery',accuracy:'Accuracy',consistency:'Consistency',precision:'Precision'};
+ const weights={delivery:40,accuracy:25,consistency:20,precision:15};
+ return '<div class="parts">'+Object.entries(names).map(([k,label])=>'<div><small>'+label+' · '+weights[k]+'%</small><b>'+(x.components[k]===null?'—':x.components[k].toFixed(1))+'</b></div>').join('')+'</div>'+
+ (x.large_beats>=2?'<p class="flag">Large beats in '+x.large_beats+' quarters. Check whether guidance was consistently low.</p>':'');
+}
+
 const rows=__ROWS__, research=__RESEARCH__;
 const $=id=>document.getElementById(id), num=n=>n.toLocaleString('en-US'), pct=n=>(n>0?'+':'')+n.toFixed(2)+'%', quarter=q=>q.slice(4)+' '+q.slice(0,4);
 let filtered,selected;
@@ -73,7 +83,8 @@ function links(r){
 function summary(){
   const series=research[$('metric').value], a=series.periods[$('year').value], h=series.history;
   $('sample').textContent=a.n+' forecasts';
-  $('grade').innerHTML=a.score.toFixed(1)+'<span> / 100</span>';
+  $('parts').innerHTML=breakdown(a);
+  $('grade').innerHTML=a.score===null?'—':a.score.toFixed(1)+'<span> / 100</span>';
   $('classify').textContent=a.label;
   $('evidence').textContent=a.positive+' of '+a.n+' results above midpoint across '+a.quarters+' quarter'+(a.quarters===1?'':'s')+'.';
   $('scatter').textContent='Error dispersion  '+a.dispersion.toFixed(2)+' pp';
@@ -127,7 +138,9 @@ function inspect(i){
 }
 $('metric').onchange=$('year').onchange=display;
 $('export').onclick=()=>{
-  const keys=Object.keys(rows[0]),csv=[keys.join(','),...filtered.map(r=>keys.map(k=>r[k]).join(','))].join('\n');
+  const selection=research[$('metric').value].periods[$('year').value];
+  const output=filtered.map(r=>({...r,selection_score:selection.score,...selection.components}));
+  const keys=Object.keys(output[0]),csv=[keys.join(','),...output.map(r=>keys.map(k=>r[k]).join(','))].join('\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='uber-guidance.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 };
 display()

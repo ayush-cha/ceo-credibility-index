@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.3.1 · 2026-12-16
+
+Give full delivery credit for upside surprises. Separate accuracy, consistency and precision, flag repeated large beats, and recompute historical scores, rankings, benchmarks and exports.
+
 ## 2.3.0 · 2026-12-16
 
 Track leadership terms for 20 issuers. Flag changes between forecast and result dates, separate reinstatements, and export CEO context alongside the source records.

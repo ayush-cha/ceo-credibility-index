@@ -22,32 +22,42 @@ tr:last-child td{border:0}.highlight{background:#eef8f6}.track{display:inline-bl
 .lead summary{font-weight:normal;color:#006957}
 .lead p{margin:4px 0;font-size:12px}.lead a{display:inline-block;margin-right:10px}
 .handoff{color:#8b4610;font-size:12px;margin-top:6px}
+.parts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.parts div{background:#edf3f7;border-radius:5px;padding:8px}.parts b{display:block;font-size:17px}.parts small{font-size:11px;display:block;color:#415670}.flag{font-size:13px;color:#78441a;background:#fff3df;padding:9px;margin:10px 0;border-left:3px solid #b47728}
+@media(max-width:560px){.parts{grid-template-columns:1fr 1fr}}
 </style>
 <header><nav><span>CEO Credibility Index</span><a href="index.html">Uber research dashboard ↗</a></nav></header>
 <main>
 <div class="cap">Guidance research &nbsp; / &nbsp; 16 Dec 2026</div>
 <h1>Company leaderboard</h1>
-<p>Compare each company’s last four reported quarters. Higher scores reward narrower forecast ranges and smaller misses in either direction.</p>
+<p>Compare each company’s last four reported quarters. Meeting or beating the low end earns full delivery credit. The other 60% measures forecast accuracy, consistency and precision.</p>
 <div class="controls"><label>Measure<select id="group"><option>Total revenue</option><option>Gross bookings</option><option>Product revenue</option></select></label>
 <label>Sector<select id="sector"></select></label>
-<label>Rank by<select id="sort"><option value="score">Range quality</option><option value="hits">Hit rate</option><option value="mae">Lowest absolute error</option><option value="bias">Lowest absolute bias</option></select></label>
+<label>Rank by<select id="sort"><option value="score">Guidance score</option><option value="delivery">Delivery score</option><option value="hits">Hit rate</option><option value="mae">Lowest absolute error</option><option value="bias">Lowest absolute bias</option></select></label>
 <button class="end" id="csv">Export group CSV ↓</button></div>
-<div class="box scroll"><table aria-label="Company rankings"><thead><tr><th>Rank</th><th>Company</th><th>Quality / 100</th><th>vs. peers</th><th>Hit rate</th><th>Mean width</th><th>Abs. error</th><th>Bias</th><th>CEO</th><th>Term start</th><th>Last report</th></tr></thead><tbody id="board"></tbody></table></div>
+<div class="box scroll"><table aria-label="Company rankings"><thead><tr><th>Rank</th><th>Company</th><th>Score / 100</th><th>vs. peers</th><th>Delivery / 100</th><th>In range</th><th>Mean width</th><th>Abs. error</th><th>Bias</th><th>CEO</th><th>Term start</th><th>Last report</th></tr></thead><tbody id="board"></tbody></table></div>
 <p id="note" style="margin-top:10px"></p>
 <section id="comparison"><h2 id="heading">Compare companies</h2><div class="controls"><label>Company<select id="first"></select></label><label id="other">Compare with<select id="second"></select></label></div></section>
 <div class="pair" id="cards" aria-live="polite"></div>
 <details><summary>Scoring, sources and limitations</summary>
 <p>Every observation pairs the original next-quarter guidance with the initial reported result. All amounts are USD millions. Fiscal quarter labels follow each issuer. Reporting dates vary. Amazon calls total revenue net sales. Uber and Lyft use company-wide bookings with different business mixes. Snowflake only guides product revenue in this sample.</p>
-<p>For each quarter, divide the full range width by the midpoint and express it as a percentage. Charge half that width plus twice the percentage distance outside the nearest bound. Range quality equals 100 divided by (1 + average charge / 5). The weights are judgement calls. Hits include both endpoints. Bias averages signed deviations from midpoint, while absolute error averages their magnitudes.</p>
+<p><b>Guidance score · 0–100</b> Delivery (40%) gives full credit at or above the low end. Only shortfalls reduce delivery credit. Accuracy (25%) measures mean absolute distance from midpoint. Consistency (20%) measures dispersion of signed midpoint errors. Precision (15%) rewards smaller average half-widths.</p>
+<p>All distances are percentages of midpoint. Each component converts distance d to 100 × 5 / (5 + d). Delivery averages the credits for individual forecasts. Other components convert the sample statistic once. The weights and scale are research choices. A score needs two distinct quarters. The flag for repeated large beats requires two distinct quarters at least five percentage points of midpoint above the upper bound. It does not imply intent.</p>
 <p>CEO dates are a reviewed snapshot through 16 December 2026. The current term starts at appointment or reinstatement. Earlier terms count separately. Leadership dates preserve the precision of the source. A change identifies the officeholders on the two release dates. Forecasts belong to management collectively and remain in the company score.</p><p>Scores describe forecast ranges. They cannot establish CEO intent or predict returns. Four quarters provide limited evidence. Compare the source releases for acquisitions, currency effects and accounting changes. Peer gaps use the median quality score of other companies in the same sector and measure. One peer gives a direct comparison. Sector labels are research groupings. Equal ranking values share a place. <a href="https://github.com/ayush-cha/ceo-credibility-index/blob/main/METHODOLOGY.md">Full methodology ↗</a></p></details>
 <footer>v2.1.0 · Reviewed historical data · Daily SEC checks cover Uber and Lyft only. All additions require review.</footer>
 </main>
 <script>
+function breakdown(x){
+ const names={delivery:'Delivery',accuracy:'Accuracy',consistency:'Consistency',precision:'Precision'};
+ const weights={delivery:40,accuracy:25,consistency:20,precision:15};
+ return '<div class="parts">'+Object.entries(names).map(([k,label])=>'<div><small>'+label+' · '+weights[k]+'%</small><b>'+(x.components[k]===null?'—':x.components[k].toFixed(1))+'</b></div>').join('')+'</div>'+
+ (x.large_beats>=2?'<p class="flag">Large beats in '+x.large_beats+' quarters. Check whether guidance was consistently low.</p>':'');
+}
+
 const data=__DATA__;
 const el=id=>document.getElementById(id),pct=x=>(x>0?'+':'')+x.toFixed(2)+'%',num=x=>x.toLocaleString('en-US',{maximumFractionDigits:3});
 const sector=el('sector'),group=el('group'),sort=el('sort'),first=el('first'),second=el('second');
 let members=[];
-function rank(x){return ['mae','bias'].includes(sort.value)?Math.abs(x[sort.value]):-x[sort.value]}
+function rank(x){if(sort.value==="delivery")return -x.components.delivery;return ['mae','bias'].includes(sort.value)?Math.abs(x[sort.value]):-x[sort.value]}
 function setSectors(preferred=''){
  const options=[...new Set(data.filter(x=>x.group===group.value).map(x=>x.sector))].sort();
  sector.innerHTML='<option value="">All sectors</option>'+options.map(s=>'<option>'+s+'</option>').join('');
@@ -60,7 +70,7 @@ function draw(){
  members=data.filter(x=>x.group===group.value&&(!sector.value||sector.value===x.sector)).sort((x,y)=>rank(x)-rank(y)||x.ticker.localeCompare(y.ticker));
  const solo=members.length===1;
  el('other').hidden=solo;el('heading').textContent=solo?'Company profile':'Compare companies';sort.disabled=solo;
- el('note').textContent=solo?'One issuer in this group. No comparable peer is ranked.':members.length+' companies · 4 forecasts each · Peer gap compares quality with the median of other companies in the same sector and measure.';
+ el('note').textContent=solo?'One issuer in this group. No comparable peer is ranked.':members.length+' companies · 4 forecasts each · Peer gap compares the composite score with the median of other companies in the same sector and measure.';
  first.innerHTML=members.map(x=>'<option value="'+x.ticker+'">'+x.ticker+' · '+x.name+'</option>').join('');
  if(members.some(x=>x.ticker===a))first.value=a;
  selectPeer(b);
@@ -81,14 +91,16 @@ function render(){
  const selected=[first.value,second.value].filter(Boolean);
  el('board').innerHTML=members.map((x,i)=>{
  const pos=members.length===1?'—':members.findIndex(y=>rank(y)===rank(x))+1;
- return '<tr class="'+(selected.includes(x.ticker)?'highlight':'')+'"><td>'+pos+'</td><td><button data-id="'+x.ticker+'">'+x.ticker+'</button><small>'+x.name+'</small></td><td><span class="track"><i style="width:'+x.score+'%"></i></span><b>'+x.score.toFixed(1)+'</b></td><td>'+spread(x)+'</td><td>'+25*x.hits+'%</td><td>'+x.width.toFixed(2)+'%</td><td>'+x.mae.toFixed(2)+'%</td><td>'+pct(x.bias)+'</td><td>'+x.current.name+'</td><td>'+x.current.since+'</td><td>'+x.latest+'</td></tr>'
+ return '<tr class="'+(selected.includes(x.ticker)?'highlight':'')+'"><td>'+pos+'</td><td><button data-id="'+x.ticker+'">'+x.ticker+'</button><small>'+x.name+'</small></td><td><span class="track"><i style="width:'+x.score+'%"></i></span><b>'+x.score.toFixed(1)+'</b></td><td>'+spread(x)+'</td><td>'+x.components.delivery.toFixed(1)+'</td><td>'+25*x.hits+'%</td><td>'+x.width.toFixed(2)+'%</td><td>'+x.mae.toFixed(2)+'%</td><td>'+pct(x.bias)+'</td><td>'+x.current.name+'</td><td>'+x.current.since+'</td><td>'+x.latest+'</td></tr>'
  }).join('');
  document.querySelectorAll('[data-id]').forEach(btn=>btn.onclick=()=>{const old=first.value;first.value=btn.dataset.id;selectPeer(second.value===first.value?old:second.value);el('comparison').scrollIntoView()});
  const pair=selected.map(t=>members.find(x=>x.ticker===t));
  const max=Math.max(1,...pair.flatMap(x=>x.rows.map(r=>Math.abs(r.error))));
  el('cards').innerHTML=pair.map(x=>`<article><div class="row"><div><div class="cap">${x.ticker} · ${x.metric}</div><h3>${x.name}</h3></div><div class="score">${x.score.toFixed(1)}<small> / 100</small></div></div>
  <small>${x.sector} · ${x.peer_count?'Peer median '+x.peer_score.toFixed(1)+' ('+x.peer_count+ (x.peer_count===1?' peer) · ':' peers) · ')+spread(x):'No comparable peer'}</small>
- ${leadership(x)}<div class="two row"><b>${x.label}</b><span>${x.hits} of 4 in range</span></div>
+ ${leadership(x)}<div class="two row"><b>${x.label}</b><span>${x.delivered}/4 met or beat the floor</span></div>
+ <p>${x.beats} above range · ${x.hits} inside · ${4-x.delivered} below</p>
+ ${breakdown(x)}
  <small>Absolute distance from midpoint · signed labels · shared scale</small>
  <div class="mini">${x.rows.map(r=>`<div class="bar ${r.error<0?'negative':''}" style="height:${Math.abs(r.error)*74/max}%"><b>${pct(r.error)}</b><span>Q${r.quarter.slice(-1)} FY${r.quarter.slice(2,4)}</span></div>`).join('')}</div>
  <small>USD millions · ${x.rows[0].guidance_basis}</small>
@@ -97,8 +109,8 @@ function render(){
 }
 group.onchange=()=>setSectors();sector.onchange=sort.onchange=draw;first.onchange=()=>selectPeer(second.value);second.onchange=render;
 el('csv').onclick=()=>{
- const lines=['ticker,sector,peer_count,peer_median,gap,score,hits_of_four,quarter,metric,low_usdm,high_usdm,actual_usdm,issued,reported,guide,result,ceo_at_guidance,ceo_at_result,transition,current_ceo,current_term_start,guided_in_current_term'];
- members.forEach(x=>x.rows.forEach(r=>lines.push([x.ticker,x.sector,x.peer_count,x.peer_score,x.gap,x.score,x.hits,r.quarter,r.metric,r.low,r.high,r.actual,r.issued,r.reported,r.guidance_url,r.results_url,r.guide_ceo,r.result_ceo,r.transition,x.current.name,x.current.since,r.current_term].join(','))));
+ const lines=['ticker,sector,peer_count,peer_median,gap,score,delivery,accuracy,consistency,precision,floor_cleared_count,above_count,large_beat_quarters,hits_of_four,quarter,metric,low_usdm,high_usdm,actual_usdm,issued,reported,guide,result,ceo_at_guidance,ceo_at_result,transition,current_ceo,current_term_start,guided_in_current_term'];
+ members.forEach(x=>x.rows.forEach(r=>lines.push([x.ticker,x.sector,x.peer_count,x.peer_score,x.gap,x.score,x.components.delivery,x.components.accuracy,x.components.consistency,x.components.precision,x.delivered,x.beats,x.large_beats,x.hits,r.quarter,r.metric,r.low,r.high,r.actual,r.issued,r.reported,r.guidance_url,r.results_url,r.guide_ceo,r.result_ceo,r.transition,x.current.name,x.current.since,r.current_term].join(','))));
  const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'}));link.download='guidance-'+group.value.replace(' ','-')+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
 };
 const [pairKey,...params]=location.hash.slice(1).split('~'),[left,right]=pairKey.split('-'),initial=data.find(x=>x.ticker===left);

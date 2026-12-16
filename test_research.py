@@ -10,14 +10,35 @@ def sample(errors):
 
 
 class ResearchTests(unittest.TestCase):
-    def test_cost(self):
+    def test_asymmetric_delivery(self):
         def result(actual):
             return quality(score(dict(low=95, high=105, actual=actual)))
-        self.assertEqual(result(95), dict(outside=0, loss=5))
-        self.assertEqual(result(105), result(95))
-        self.assertEqual(result(108), result(92))
-        self.assertEqual(result(108)['loss'], 11)
-        self.assertEqual(profile([dict(quarter='2025Q1', error=0, width=10)])['score'], 50)
+        for actual in (95, 100, 105, 108, 130):
+            self.assertEqual(result(actual)['delivery_credit'], 100)
+        self.assertAlmostEqual(result(90)['delivery_credit'], 50)
+        self.assertLess(result(80)['delivery_credit'], result(90)['delivery_credit'])
+        beat, miss = profile(sample([10]*4)), profile(sample([-10]*4))
+        self.assertGreater(beat['score'], miss['score'])
+        self.assertEqual(beat['components']['accuracy'], miss['components']['accuracy'])
+        self.assertEqual(beat['large_beats'],4)
+        self.assertEqual(miss['large_beats'],0)
+
+    def test_components_and_minimum_sample(self):
+        self.assertIsNone(profile(sample([0])*2)['score'])
+        data=sample([0]*4)
+        for r in data:
+            r['width']=10
+        self.assertEqual(profile(data)['score'], 92.5)
+        self.assertLess(profile(sample([0,4,-4,0]))['components']['consistency'],100)
+        self.assertEqual(profile(sample([8,0])*2)['large_beats'],1)
+
+    def test_micron(self):
+        record=profile(load('MU'))
+        self.assertEqual(record['delivered'],4)
+        self.assertEqual(record['beats'],4)
+        self.assertEqual(record['components']['delivery'],100)
+        self.assertLess(record['components']['accuracy'],25)
+        self.assertEqual(record['large_beats'],4)
 
     def test_classification(self):
         for errors, label in [([1]*4, 'Conservative guidance'), ([-1]*4, 'Optimistic guidance'),
