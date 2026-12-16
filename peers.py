@@ -1,6 +1,7 @@
 """Build comparable four-release samples from reviewed rows only."""
 from statistics import mean, median
 from scoring import profile
+from leadership import attach
 from storage import COMPANIES, ROOT, quarter_id
 
 GROUPS = {'Revenue':'Total revenue', 'Net sales':'Total revenue',
@@ -38,6 +39,6 @@ def benchmark(records):
 def render_peers():
     import json
     from build import load
-    records = benchmark([sample(t,load(t)) for t in COMPANIES])
+    records = benchmark([attach(sample(t,load(t))) for t in COMPANIES])
     encoded = json.dumps(records, separators=(',', ':')).replace('<', r'\u003c')
     return (ROOT/'peers.html.in').read_text(encoding='utf8').replace('__DATA__',encoded)

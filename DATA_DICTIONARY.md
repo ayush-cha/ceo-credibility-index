@@ -28,3 +28,5 @@ One row per target quarter and metric. The dashboard CSV includes the original c
 | width | Full range as percentage of midpoint, not a fraction |
 
 The dashboard export adds outside (non-negative distance beyond the range, in percentage points relative to midpoint) and loss (half the relative width plus twice outside). Both are calculated before rounding.
+
+The comparison export covers the selected measure and sector. peer_count excludes the company. peer_median and gap are blank without a comparable peer. CEO fields distinguish the dates of guidance and results. transition flags a change in term between those dates. guided_in_current_term compares the term at issue with the current appointment, including reinstatements as new terms. Sources for appointments appear in the company cards and data/leadership.json.

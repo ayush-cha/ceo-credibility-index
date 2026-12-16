@@ -41,3 +41,11 @@ The sample uses four consecutive reported outcomes per issuer with a 16 December
 The semiconductor sample adds Texas Instruments, NXP, Analog Devices, Marvell, Micron and Qualcomm. Marvell uses the midpoint plus or minus 5%, Analog Devices uses plus or minus $100 million, and Micron uses the reported tolerances of $300m, $400m, $750m and $1bn respectively. Qualcomm uses consolidated GAAP revenue, including $10,322m in fiscal Q4 2026, rather than adjusted revenue. NXP uses the reported low and high endpoints.
 
 Cloudflare uses the release summary rounded to $0.1 million. Datadog, Pinterest and Reddit use consolidated revenue from the quarterly tables converted from thousands to USD millions. All additional ledgers are manually reviewed. Daily SEC processing is unchanged.
+
+## Sector benchmarks and CEO terms · v2.2–2.3
+
+Each peer gap equals the issuer's four-quarter quality score less the median score of other companies in the same sector and measure. This excludes the issuer. The comparison stays the same when sorting or filtering. One peer gives a direct comparison. With no peer there is no benchmark. Sector labels are research groupings, not formal GICS assignments. Amazon and Snowflake do not have comparable sector peers in this sample.
+
+Leadership coverage is a manually reviewed snapshot through 16 December 2026. The dates and supporting documents are in [leadership.json](data/leadership.json). Dates retain year, month or day precision. The application rejects events inside an ambiguous start period. Each appointment applies from its effective date until the next recorded start. Terms cover the observation window and do not constitute complete company histories. Co-CEO service counts as CEO service and the table tracks the named executive. An interim appointment followed by a return starts a new term.
+
+Each forecast records the CEO at issuance and at publication of the actual result. The count on a card uses the current term at issuance. All four observations still enter the company score. A management release does not establish individual authorship or personal responsibility. Recheck leadership evidence before extending the cutoff.

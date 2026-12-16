@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.3.0 · 2026-12-16
+
+Track leadership terms for 20 issuers. Flag changes between forecast and result dates, separate reinstatements, and export CEO context alongside the source records.
+
 ## 2.2.0 · 2026-12-16
 
 Add sector filters, shareable ranking selections and same-measure peer medians excluding the selected issuer.

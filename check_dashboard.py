@@ -48,7 +48,7 @@ def verify_peers(page,width):
         page.select_option('#group',label=group)
         assert page.locator('#board tr').count()==count
         assert page.locator('article').count()==min(2,count)
-        assert page.locator('#cards a').count()==min(2,count)*8
+        assert page.locator('#cards table a').count()==min(2,count)*8
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         if count==1:
             assert page.locator('#other').is_hidden()
@@ -70,6 +70,14 @@ def verify_peers(page,width):
                 page.reload()
                 assert page.input_value('#sector')=='Semiconductors'
                 assert page.locator('article h3').all_text_contents()==['NVIDIA','AMD']
+                assert 'Colette Kress' in page.locator('.handoff').first.inner_text()
+                page.select_option('#first','NXPI')
+                assert '3 of 4' in page.locator('.lead').first.inner_text()
+                page.locator('.lead summary').first.click()
+                assert page.locator('.lead').first.locator('a').count()==2
+                page.select_option('#sector',label='Commerce & cloud')
+                assert page.locator('#board tr').count()==1
+                assert page.locator('#other').is_hidden()
     with page.expect_download() as download:
         page.click('#csv')
     assert len(download.value.path().read_text().splitlines())==9

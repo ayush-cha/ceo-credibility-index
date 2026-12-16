@@ -1,0 +1,158 @@
+{
+  "UBER": [
+    {
+      "name": "Dara Khosrowshahi",
+      "since": "2017-09",
+      "source": "https://www.sec.gov/Archives/edgar/data/1543151/000130817926000303/uber_courtesypdf.pdf#page=28"
+    }
+  ],
+  "LYFT": [
+    {
+      "name": "David Risher",
+      "since": "2023-04",
+      "source": "https://www.sec.gov/Archives/edgar/data/1759509/000162828026024680/lyft-20260410.htm"
+    }
+  ],
+  "AMD": [
+    {
+      "name": "Lisa Su",
+      "since": "2014-10",
+      "source": "https://ir.amd.com/governance/board-of-directors/person-details/default.aspx"
+    }
+  ],
+  "AMZN": [
+    {
+      "name": "Andy Jassy",
+      "since": "2021-07",
+      "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872424000008/amzn-20231231.htm"
+    }
+  ],
+  "META": [
+    {
+      "name": "Mark Zuckerberg",
+      "since": "2004-07",
+      "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680115000019/facebook2015proxystatement.htm"
+    }
+  ],
+  "INTC": [
+    {
+      "name": "Lip-Bu Tan",
+      "since": "2025-03",
+      "source": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000060/intc014890-arsa.pdf#page=58"
+    }
+  ],
+  "NVDA": [
+    {
+      "name": "Jensen Huang",
+      "since": "1993",
+      "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000038/a2026-annualxreportxwebxfi.pdf#page=37"
+    },
+    {
+      "name": "Colette Kress",
+      "since": "2026-11-12",
+      "interim": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/nvidiaannouncesceotransiti.htm"
+    },
+    {
+      "name": "Jensen Huang",
+      "since": "2026-11-23",
+      "source": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Board-Reinstates-Jensen-Huang-as-President-CEO-and-Board-Director/default.aspx"
+    }
+  ],
+  "CRM": [
+    {
+      "name": "Marc Benioff",
+      "since": "2001",
+      "source": "https://www.sec.gov/Archives/edgar/data/1108524/000110852416000053/crm-2016131x10k.htm"
+    }
+  ],
+  "CRWD": [
+    {
+      "name": "George Kurtz",
+      "since": "2011-11",
+      "source": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000010/crwd-20260131.htm"
+    }
+  ],
+  "SNOW": [
+    {
+      "name": "Sridhar Ramaswamy",
+      "since": "2024-02",
+      "source": "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000023/snowflake2026ars.pdf#page=13"
+    }
+  ],
+  "TXN": [
+    {
+      "name": "Haviv Ilan",
+      "since": "2023-04-01",
+      "source": "https://www.sec.gov/Archives/edgar/data/97476/000009747624000016/tiars2023.pdf#page=111"
+    }
+  ],
+  "NXPI": [
+    {
+      "name": "Kurt Sievers",
+      "since": "2020-05",
+      "source": "https://www.sec.gov/Archives/edgar/data/1413447/000141344724000033/nxpi-20240411.htm"
+    },
+    {
+      "name": "Rafael Sotomayor",
+      "since": "2025-10-28",
+      "source": "https://investors.nxp.com/static-files/61dd1b9b-a75f-447c-8216-15469c564c42#page=2"
+    }
+  ],
+  "MRVL": [
+    {
+      "name": "Matt Murphy",
+      "since": "2016-07",
+      "source": "https://www.sec.gov/Archives/edgar/data/1835632/000110465926060265/tm261486d6_ars.pdf#page=11"
+    }
+  ],
+  "ADI": [
+    {
+      "name": "Vincent Roche",
+      "since": "2013-05",
+      "source": "https://investor.analog.com/static-files/ec9da36f-8603-4b8d-81cc-4ddfbad3d3f3#page=54"
+    }
+  ],
+  "MU": [
+    {
+      "name": "Sanjay Mehrotra",
+      "since": "2017-05",
+      "source": "https://investors.micron.com/index.php/index.php/static-files/15dc7636-3b48-4614-866b-c0acaefb4b38#page=14"
+    }
+  ],
+  "QCOM": [
+    {
+      "name": "Cristiano Amon",
+      "since": "2021-06",
+      "source": "https://www.sec.gov/Archives/edgar/data/804328/000110465925005625/tm2426137d4_ars.pdf#page=16"
+    }
+  ],
+  "DDOG": [
+    {
+      "name": "Olivier Pomel",
+      "since": "2010-06",
+      "source": "https://www.sec.gov/Archives/edgar/data/1561550/000156155025000101/ddog-20250404.htm"
+    }
+  ],
+  "NET": [
+    {
+      "name": "Matthew Prince",
+      "since": "2009-07",
+      "source": "https://www.sec.gov/Archives/edgar/data/1477333/000119312523058875/d477444d40app.htm"
+    }
+  ],
+  "PINS": [
+    {
+      "name": "Bill Ready",
+      "since": "2022-06",
+      "source": "https://www.sec.gov/Archives/edgar/data/1506293/000130817925000430/pins000000-ars.pdf#page=16"
+    }
+  ],
+  "RDDT": [
+    {
+      "name": "Steve Huffman",
+      "since": "2015-07",
+      "source": "https://www.sec.gov/Archives/edgar/data/1713445/000162828024010137/reddit-sx1a1.htm"
+    }
+  ]
+}
