@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.1 · 2026-12-16
+
+Check daily workflow changes on main and retain the audit from the verification run.
+
 ## 1.5.0 · 2026-12-16
 
 Schedule daily SEC checks for Uber and Lyft. Retain the audit database between runs and flag extraction conflicts and retries. Only Uber has an extraction adapter. The published study still uses reviewed observations exclusively.
