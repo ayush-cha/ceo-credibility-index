@@ -10,7 +10,8 @@
     "metrics": [
       "Gross Bookings",
       "Adjusted EBITDA"
-    ]
+    ],
+    "sector": "Mobility platforms"
   },
   "LYFT": {
     "name": "Lyft",
@@ -23,7 +24,8 @@
     "metrics": [
       "Gross Bookings"
     ],
-    "basis": "direct range"
+    "basis": "direct range",
+    "sector": "Mobility platforms"
   },
   "AMZN": {
     "name": "Amazon",
@@ -36,7 +38,8 @@
     "metrics": [
       "Net sales"
     ],
-    "basis": "direct range"
+    "basis": "direct range",
+    "sector": "Commerce & cloud"
   },
   "AMD": {
     "name": "AMD",
@@ -49,7 +52,8 @@
     "metrics": [
       "Revenue"
     ],
-    "basis": "midpoint \u00b1 $300m"
+    "basis": "midpoint \u00b1 $300m",
+    "sector": "Semiconductors"
   },
   "NVDA": {
     "name": "NVIDIA",
@@ -62,7 +66,8 @@
     "metrics": [
       "Revenue"
     ],
-    "basis": "midpoint \u00b1 2%"
+    "basis": "midpoint \u00b1 2%",
+    "sector": "Semiconductors"
   },
   "META": {
     "name": "Meta Platforms",
@@ -75,7 +80,8 @@
     "metrics": [
       "Revenue"
     ],
-    "basis": "direct range"
+    "basis": "direct range",
+    "sector": "Digital advertising"
   },
   "INTC": {
     "name": "Intel",
@@ -88,7 +94,8 @@
     "metrics": [
       "Revenue"
     ],
-    "basis": "direct range"
+    "basis": "direct range",
+    "sector": "Semiconductors"
   },
   "CRM": {
     "name": "Salesforce",
@@ -101,7 +108,8 @@
     "metrics": [
       "Revenue"
     ],
-    "basis": "direct range"
+    "basis": "direct range",
+    "sector": "Software"
   },
   "CRWD": {
     "name": "CrowdStrike",
@@ -114,7 +122,8 @@
     "metrics": [
       "Revenue"
     ],
-    "basis": "direct range"
+    "basis": "direct range",
+    "sector": "Software"
   },
   "SNOW": {
     "name": "Snowflake",
@@ -127,7 +136,8 @@
     "metrics": [
       "Product revenue"
     ],
-    "basis": "direct range"
+    "basis": "direct range",
+    "sector": "Software"
   },
   "TXN": {
     "name": "Texas Instruments",
@@ -140,7 +150,8 @@
     "metrics": [
       "Revenue"
     ],
-    "basis": "direct range"
+    "basis": "direct range",
+    "sector": "Semiconductors"
   },
   "NXPI": {
     "name": "NXP Semiconductors",
@@ -153,7 +164,8 @@
     "metrics": [
       "Revenue"
     ],
-    "basis": "direct range"
+    "basis": "direct range",
+    "sector": "Semiconductors"
   },
   "MRVL": {
     "name": "Marvell",
@@ -166,7 +178,8 @@
     "metrics": [
       "Revenue"
     ],
-    "basis": "midpoint \u00b1 5%"
+    "basis": "midpoint \u00b1 5%",
+    "sector": "Semiconductors"
   },
   "ADI": {
     "name": "Analog Devices",
@@ -179,7 +192,8 @@
     "metrics": [
       "Revenue"
     ],
-    "basis": "midpoint \u00b1 $100m"
+    "basis": "midpoint \u00b1 $100m",
+    "sector": "Semiconductors"
   },
   "MU": {
     "name": "Micron",
@@ -192,7 +206,8 @@
     "metrics": [
       "Revenue"
     ],
-    "basis": "midpoint \u00b1 stated tolerance"
+    "basis": "midpoint \u00b1 stated tolerance",
+    "sector": "Semiconductors"
   },
   "QCOM": {
     "name": "Qualcomm",
@@ -205,7 +220,8 @@
     "metrics": [
       "Revenue"
     ],
-    "basis": "consolidated GAAP"
+    "basis": "consolidated GAAP",
+    "sector": "Semiconductors"
   },
   "DDOG": {
     "name": "Datadog",
@@ -218,7 +234,8 @@
     "metrics": [
       "Revenue"
     ],
-    "basis": "direct range"
+    "basis": "direct range",
+    "sector": "Software"
   },
   "NET": {
     "name": "Cloudflare",
@@ -231,7 +248,8 @@
     "metrics": [
       "Revenue"
     ],
-    "basis": "actuals rounded to $0.1m"
+    "basis": "actuals rounded to $0.1m",
+    "sector": "Software"
   },
   "PINS": {
     "name": "Pinterest",
@@ -244,7 +262,8 @@
     "metrics": [
       "Revenue"
     ],
-    "basis": "direct range"
+    "basis": "direct range",
+    "sector": "Digital advertising"
   },
   "RDDT": {
     "name": "Reddit",
@@ -257,6 +276,7 @@
     "metrics": [
       "Revenue"
     ],
-    "basis": "direct range"
+    "basis": "direct range",
+    "sector": "Digital advertising"
   }
 }

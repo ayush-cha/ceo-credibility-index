@@ -48,3 +48,14 @@ class PeerTests(unittest.TestCase):
         rows[-1]['issued']='2020-01-01'
         with self.assertRaises(ValueError):
             sample('CRM', rows)
+
+    def test_sector_medians(self):
+        from peers import benchmark, sample
+        records = benchmark([sample(t,load(t)) for t in COMPANIES])
+        by_ticker = {r['ticker']:r for r in records}
+        self.assertEqual(by_ticker['UBER']['peer_score'],by_ticker['LYFT']['score'])
+        self.assertEqual(by_ticker['NVDA']['peer_count'],8)
+        self.assertEqual(by_ticker['CRM']['peer_count'],3)
+        for t in ['SNOW','AMZN']:
+            self.assertIsNone(by_ticker[t]['gap'])
+        self.assertEqual(by_ticker['META']['peer_count'],2)

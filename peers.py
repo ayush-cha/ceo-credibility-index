@@ -1,5 +1,5 @@
 """Build comparable four-release samples from reviewed rows only."""
-from statistics import mean
+from statistics import mean, median
 from scoring import profile
 from storage import COMPANIES, ROOT, quarter_id
 
@@ -17,16 +17,27 @@ def sample(ticker, rows):
         if (quarter_id(cur['quarter']) != quarter_id(prev['quarter']) + 1 or
                 prev['reported'] != cur['issued'] or prev['results_url'] != cur['guidance_url']):
             raise ValueError(f'{ticker} broken release sequence')
-    return dict(ticker=ticker, name=company['name'], metric=metric, group=GROUPS[metric],
+    return dict(sector=company["sector"], ticker=ticker, name=company['name'], metric=metric, group=GROUPS[metric],
                 latest=items[-1]['reported'], rows=items, **profile(items),
                 hits=sum(r['result']=='Inside' for r in items),
                 width=mean(r['width'] for r in items),
                 mae=mean(abs(r['error']) for r in items))
 
 
+def benchmark(records):
+    """Leave the issuer out of its own same-metric, same-sector reference set."""
+    for x in records:
+        peers = [r for r in records if r["group"] == x["group"]
+                 and r["sector"] == x["sector"] and r["ticker"] != x["ticker"]]
+        x["peer_count"] = len(peers)
+        x["peer_score"] = median(r["score"] for r in peers) if peers else None
+        x["gap"] = x["score"] - x["peer_score"] if peers else None
+    return records
+
+
 def render_peers():
     import json
     from build import load
-    records = [sample(t,load(t)) for t in COMPANIES]
+    records = benchmark([sample(t,load(t)) for t in COMPANIES])
     encoded = json.dumps(records, separators=(',', ':')).replace('<', r'\u003c')
     return (ROOT/'peers.html.in').read_text(encoding='utf8').replace('__DATA__',encoded)

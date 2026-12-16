@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.2.0 · 2026-12-16
+
+Add sector filters, shareable ranking selections and same-measure peer medians excluding the selected issuer.
+
 ## 2.1.0 · 2026-12-16
 
 Expand coverage to 20 companies and validate SEC evidence URLs against the registered issuer identifier.

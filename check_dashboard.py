@@ -62,9 +62,13 @@ def verify_peers(page,width):
             if count>2:
                 page.select_option('#first','NVDA')
                 page.select_option('#second','AMD')
-                assert page.url.endswith('#NVDA-AMD')
+                assert page.url.endswith('#NVDA-AMD~score')
                 page.reload()
                 assert page.input_value('#second')=='AMD'
+                page.select_option('#sector',label='Semiconductors')
+                assert page.locator('#board tr').count()==9
+                page.reload()
+                assert page.input_value('#sector')=='Semiconductors'
                 assert page.locator('article h3').all_text_contents()==['NVIDIA','AMD']
     with page.expect_download() as download:
         page.click('#csv')
