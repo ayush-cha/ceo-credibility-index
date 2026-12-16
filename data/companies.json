@@ -7,12 +7,61 @@
     "ir_host": "investor.uber.com",
     "first": "2024Q1",
     "last": "2026Q3",
-    "metrics": ["Gross Bookings", "Adjusted EBITDA"]
+    "metrics": [
+      "Gross Bookings",
+      "Adjusted EBITDA"
+    ]
   },
   "LYFT": {
     "name": "Lyft",
     "cik": "0001759509",
     "adapter": null,
-    "ledger": null
+    "ledger": "lyft.csv",
+    "ir_host": "investor.lyft.com",
+    "first": "2025Q1",
+    "last": "2026Q3",
+    "metrics": [
+      "Gross Bookings"
+    ],
+    "basis": "direct range"
+  },
+  "AMZN": {
+    "name": "Amazon",
+    "cik": "0001018724",
+    "adapter": null,
+    "ledger": "amzn.csv",
+    "ir_host": "ir.aboutamazon.com",
+    "first": "2025Q4",
+    "last": "2026Q3",
+    "metrics": [
+      "Net sales"
+    ],
+    "basis": "direct range"
+  },
+  "AMD": {
+    "name": "AMD",
+    "cik": "0000002488",
+    "adapter": null,
+    "ledger": "amd.csv",
+    "ir_host": "ir.amd.com",
+    "first": "2025Q4",
+    "last": "2026Q3",
+    "metrics": [
+      "Revenue"
+    ],
+    "basis": "midpoint \u00b1 $300m"
+  },
+  "NVDA": {
+    "name": "NVIDIA",
+    "cik": "0001045810",
+    "adapter": null,
+    "ledger": "nvda.csv",
+    "ir_host": "nvidianews.nvidia.com",
+    "first": "2026Q4",
+    "last": "2027Q3",
+    "metrics": [
+      "Revenue"
+    ],
+    "basis": "midpoint \u00b1 2%"
   }
 }

@@ -49,7 +49,7 @@ class PipelineTests(unittest.TestCase):
         process(self.db, 'LYFT', lambda url: self.fail('unexpected download'))
         self.assertEqual(report(self.db, 'LYFT')[0]['status'], 'review')
         self.assertEqual(report(self.db, 'UBER')[0]['status'], 'new')
-        self.assertEqual(self.db.execute("SELECT COUNT(*) FROM observations").fetchone()[0], 22)
+        self.assertEqual(self.db.execute("SELECT COUNT(*) FROM observations WHERE ticker='UBER'").fetchone()[0], 22)
 
     def test_filters(self):
         self.assertEqual(self.add(items='12.02'), 0)
@@ -71,7 +71,7 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(item['note'], '2/4 source rows matched')
         self.assertEqual(len(item['digest']), 64)
         self.assertEqual(item, self.run_extract())
-        self.assertEqual(self.db.execute('SELECT COUNT(*) FROM observations').fetchone()[0], 22)
+        self.assertEqual(self.db.execute('SELECT COUNT(*) FROM observations WHERE ticker="UBER"').fetchone()[0], 22)
 
     def test_refresh_saved_filing_offline(self):
         self.add()

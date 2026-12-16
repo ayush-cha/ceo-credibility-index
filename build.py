@@ -1,11 +1,11 @@
 """Validate the quarterly study and build an offline dashboard."""
 import json
-from storage import ROOT, ledger
+from storage import ROOT, ledger, COMPANIES
 from scoring import quality, research
 
 
 def score(row):
-    low, high, actual = [int(row[k]) for k in ('low', 'high', 'actual')]
+    low, high, actual = [float(row[k]) if "." in str(row[k]) else int(row[k]) for k in ('low', 'high', 'actual')]
     if low <= 0 or high <= low or actual < 0:
         raise ValueError('Invalid range or actual')
     mid = (low + high) / 2
@@ -21,7 +21,7 @@ def load(ticker="UBER"):
         row.update(score(row))
         row.update(quality(row))
         row['guidance_basis'] = ('outlook translation' if ticker == 'UBER' and row['quarter'].startswith('2026')
-                                 and row['metric'] == 'Adjusted EBITDA' else 'direct range')
+                                 and row['metric'] == 'Adjusted EBITDA' else COMPANIES[ticker].get("basis", "direct range"))
     return sorted(rows, key=lambda r: (r['quarter'], r['metric']))
 
 
