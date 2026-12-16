@@ -1,5 +1,5 @@
-# Phase 2 checkpoint · v1.9.1
+# Phase 2 checkpoint · v1.9.2
 
-Five issuer ledgers are available with build.load(ticker). Each CSV links guidance and actuals. Lyft uses decimal USD millions. NVIDIA uses fiscal labels. The existing dashboard remains focused on Uber. Daily scope remains Uber extraction and Lyft discovery.
+Ten issuer ledgers are available through build.load(ticker). Every observation links the original guidance with the results release. USD millions preserve source precision. NVIDIA, Salesforce, CrowdStrike and Snowflake use their own fiscal labels. Daily scope remains Uber extraction and Lyft discovery.
 
-Next, extend reviewed coverage and add the four-quarter comparison page. Keep revenue and bookings separate. Run python -m unittest before publication.
+Next, build the comparison view using the latest four reports per ticker. Keep group bookings separate from revenue. Snowflake product revenue has no matching peer. Use filing dates to make fiscal calendar differences visible. Run python -m unittest before publication.

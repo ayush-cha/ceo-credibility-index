@@ -63,5 +63,70 @@
       "Revenue"
     ],
     "basis": "midpoint \u00b1 2%"
+  },
+  "META": {
+    "name": "Meta Platforms",
+    "cik": "0001326801",
+    "adapter": null,
+    "ledger": "meta.csv",
+    "ir_host": "investor.atmeta.com",
+    "first": "2025Q4",
+    "last": "2026Q3",
+    "metrics": [
+      "Revenue"
+    ],
+    "basis": "direct range"
+  },
+  "INTC": {
+    "name": "Intel",
+    "cik": "0000050863",
+    "adapter": null,
+    "ledger": "intc.csv",
+    "ir_host": "www.sec.gov",
+    "first": "2025Q4",
+    "last": "2026Q3",
+    "metrics": [
+      "Revenue"
+    ],
+    "basis": "direct range"
+  },
+  "CRM": {
+    "name": "Salesforce",
+    "cik": "0001108524",
+    "adapter": null,
+    "ledger": "crm.csv",
+    "ir_host": "investor.salesforce.com",
+    "first": "2026Q4",
+    "last": "2027Q3",
+    "metrics": [
+      "Revenue"
+    ],
+    "basis": "direct range"
+  },
+  "CRWD": {
+    "name": "CrowdStrike",
+    "cik": "0001535527",
+    "adapter": null,
+    "ledger": "crwd.csv",
+    "ir_host": "www.sec.gov",
+    "first": "2026Q4",
+    "last": "2027Q3",
+    "metrics": [
+      "Revenue"
+    ],
+    "basis": "direct range"
+  },
+  "SNOW": {
+    "name": "Snowflake",
+    "cik": "0001640147",
+    "adapter": null,
+    "ledger": "snow.csv",
+    "ir_host": "www.sec.gov",
+    "first": "2026Q4",
+    "last": "2027Q3",
+    "metrics": [
+      "Product revenue"
+    ],
+    "basis": "direct range"
   }
 }
