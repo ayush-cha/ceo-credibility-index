@@ -1,0 +1,67 @@
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+from unittest.mock import patch
+from daily import main, run
+from test_pipeline import feed, PRIMARY, RELEASE
+
+
+class DailyTests(unittest.TestCase):
+    def setUp(self):
+        folder = TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.folder = Path(folder.name)
+        self.calls = []
+
+    def fetch(self, url):
+        self.calls.append(url)
+        if 'submissions' in url:
+            return feed(cik=url.split('CIK')[1][:10])(url)
+        self.assertIn('/1543151/', url)
+        return PRIMARY if url.endswith('report.htm') else RELEASE
+
+    def test_missing_contact_stops_before_scan(self):
+        with patch.dict('os.environ', {'SEC_USER_AGENT': ''}), patch('daily.run') as scan:
+            with self.assertRaises(SystemExit):
+                main()
+            scan.assert_not_called()
+
+    def test_daily_repeat(self):
+        first = run(self.folder, self.fetch)
+        self.assertFalse(first['errors'])
+        self.assertEqual(first['issuers']['UBER']['counts'], {'pending': 1})
+        self.assertEqual(first['issuers']['LYFT']['counts'], {'new': 1})
+        self.assertEqual(len(self.calls), 4)
+        self.calls.clear()
+        second = run(self.folder, self.fetch)
+        self.assertEqual(len(self.calls), 2)
+        self.assertTrue(all('submissions' in url for url in self.calls))
+        self.assertEqual([r['added'] for r in second['issuers'].values()], [0, 0])
+        self.assertEqual(json.loads((self.folder/'daily.json').read_text()), second)
+
+    def test_retry_after_timeout(self):
+        def timeout(url):
+            if url.endswith('report.htm'):
+                raise TimeoutError('sensitive contact')
+            return self.fetch(url)
+        audit = run(self.folder, timeout)
+        self.assertTrue(audit['errors'])
+        self.assertNotIn('LYFT', audit['issuers'])
+        for path in self.folder.iterdir():
+            self.assertNotIn(b'sensitive contact', path.read_bytes())
+        self.assertEqual(audit['issuers']['UBER']['counts'], {'retry': 1})
+        self.assertFalse(run(self.folder, self.fetch)['errors'])
+
+    def test_feed_error_preserves_history(self):
+        run(self.folder, self.fetch)
+        audit = run(self.folder, lambda url: b'{}')
+        self.assertEqual(len(audit['errors']), 2)
+        self.assertEqual(audit['issuers']['UBER']['counts'], {'pending': 1})
+        self.assertFalse(audit['issuers']['LYFT']['checked'])
+
+    def test_review_report(self):
+        audit = run(self.folder, lambda url: b'bad' if url.endswith('release.htm') else self.fetch(url))
+        self.assertIn('review', audit['errors'][0])
+        self.assertTrue(audit['issuers']['LYFT']['checked'])

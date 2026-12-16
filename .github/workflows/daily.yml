@@ -1,0 +1,80 @@
+name: Daily SEC review
+on:
+  schedule:
+    - cron: '37 0 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: daily-sec-main
+  cancel-in-progress: false
+jobs:
+  review:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check SEC contact
+        id: config
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: |
+          if [[ -z "$SEC_USER_AGENT" ]]; then
+            echo "::warning::Daily checks paused. Add SEC_USER_AGENT in Actions secrets."
+            echo "Daily checks paused. Configure SEC_USER_AGENT in Actions secrets." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.config.outputs.enabled == 'true'
+        with:
+          persist-credentials: false
+      - name: Find previous daily workspace on main
+        if: steps.config.outputs.enabled == 'true'
+        id: previous
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY/actions"
+          runs=$(gh api "$repo/workflows/daily.yml/runs?branch=main&status=completed&per_page=100" \
+            --jq '.workflow_runs[] | select(.event == "schedule" or .event == "workflow_dispatch") | .id')
+          for id in $runs; do
+            found=$(gh api "$repo/runs/$id/artifacts" --jq '.artifacts[] | select(.name=="sec-audit" and .expired==false) | .id')
+            if [[ -n "$found" ]]; then
+              echo "run=$id" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          done
+          echo "::notice::No retained workspace. Rebuilding from SEC recent filings."
+      - uses: actions/download-artifact@v4
+        if: steps.previous.outputs.run != ''
+        with:
+          name: sec-audit
+          path: .local
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.previous.outputs.run }}
+      - name: Discover filings and validate Uber
+        id: scan
+        if: steps.config.outputs.enabled == 'true'
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: |
+          if [[ -n "${{ steps.previous.outputs.run }}" ]]; then
+            test -s .local/study.sqlite
+          fi
+          python3 daily.py
+      - name: Preserve evidence and retry queue
+        if: always() && steps.scan.outcome != 'skipped' && hashFiles('.local/study.sqlite') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: sec-audit
+          include-hidden-files: true
+          path: |
+            .local/study.sqlite
+            .local/daily.json
+            .local/UBER.json
+            .local/LYFT.json
+          retention-days: 30
+          if-no-files-found: error

@@ -33,10 +33,11 @@ def process(db, ticker, fetch=get):
                            "WHERE ticker=? AND accession=?", (status, note, link, digest, ticker, acc))
         except (OSError, ValueError, ArithmeticError, sqlite3.IntegrityError) as exc:
             status = "retry" if isinstance(exc, OSError) else "review"
+            note = type(exc).__name__ if status == "retry" else str(exc)
             with db:
                 db.execute("UPDATE filings SET status=?,note=?,exhibit=?,digest=? "
                            "WHERE ticker=? AND accession=?",
-                           (status, str(exc), link, digest, ticker, acc))
+                           (status, note, link, digest, ticker, acc))
             if status == "retry":
                 break  # Do not keep requesting after an SEC refusal.
 

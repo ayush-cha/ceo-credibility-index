@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.0 · 2026-12-16
+
+Schedule daily SEC checks for Uber and Lyft. Retain the audit database between runs and flag extraction conflicts and retries. Only Uber has an extraction adapter. The published study still uses reviewed observations exclusively.
+
 ## 1.4.3 · 2026-12-16
 
 Recheck saved SEC evidence when the reviewed ledger changes. Newly covered quarters can resolve pending filings without another download. Conflicts retain their original evidence for review.

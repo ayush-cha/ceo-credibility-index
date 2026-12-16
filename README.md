@@ -4,11 +4,11 @@ How often did Uber's quarterly results land inside the range management original
 
 This historical study pairs 22 forecasts with actual results from Q1 2024 through Q3 2026. The dashboard lets readers check each forecast against the original release, filter by year or metric, and download the underlying observations.
 
-[Dashboard v1.4.3](https://ayush-cha.github.io/ceo-credibility-index/) · [Methodology](METHODOLOGY.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
+[Dashboard v1.5.0](https://ayush-cha.github.io/ceo-credibility-index/) · [Methodology](METHODOLOGY.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
 
 ## SEC pipeline
 
-[Run the on-demand pipeline](PIPELINE.md) · [Verification snapshot](data/sec-checks.csv)
+[Set up daily checks or run locally](PIPELINE.md) · [Verification snapshot](data/sec-checks.csv)
 
 Only Uber is scored. Lyft is registered for filing discovery. Select **Latest · Q3 2026** to see how Gross Bookings fell inside guidance while adjusted EBITDA exceeded the translated upper bound by $3 million.
 

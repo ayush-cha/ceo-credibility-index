@@ -1,5 +1,9 @@
 # Roadmap
 
-Completed through v1.4.3: 2026 Q1–Q3 comparisons, company registry, local database, Item 2.02 discovery, Uber outlook and result extraction, duplicate checks and review queue.
+Completed through v1.5.0
 
-Next for v1.5: scheduled discovery with durable state and explicit exception reporting. Keep unreviewed candidates separate from published records. Validate comparable definitions before scoring a peer.
+- Reviewed Uber observations through Q3 2026, quarterly comparisons and an independent forecast review queue.
+- Daily SEC discovery, saved audit history, automatic revalidation and exception summaries.
+- Uber extraction and Lyft filing detection. See [daily setup](PIPELINE.md#daily-checks).
+
+Next, validate comparable metric definitions and source coverage before extracting and scoring Lyft.

@@ -60,3 +60,13 @@ Eighteen matched reviewed ledger fields, including all six 2026 outcomes and
 their six forecast ranges. Two were guidance for Q4 2026. A second offline
 replay added zero filings. See [the audit list](data/sec-checks.csv).
 The digest covers raw Exhibit 99.1 bytes and may change if a server reformats HTML.
+
+## Daily checks
+
+1. In [Actions secrets](https://github.com/ayush-cha/ceo-credibility-index/settings/secrets/actions/new), add a repository secret named `SEC_USER_AGENT`. Use a project or organisation name followed by a real contact email. Use plain ASCII on one line. The SEC receives this header with each request. Never commit it.
+2. Open [Daily SEC review](https://github.com/ayush-cha/ceo-credibility-index/actions/workflows/daily.yml) and select **Run workflow** on main, or wait for the daily schedule at 00:37 UTC (06:07 India time). A missing secret pauses the scan and writes a warning in the run summary.
+3. Read the summary and download the `sec-audit` artifact for details. Treat artifacts as public. They contain the SQLite workspace and JSON reports, never the contact configuration. Each upload lasts up to 30 days. The next run restores the latest retained workspace, including failed scans with retry entries. If no artifact survives, discovery restarts from the SEC recent feed with a 1 November 2025 lower bound. Archive separately for permanent history.
+
+Uber runs through extraction. Lyft remains at discovery, so a Lyft filing can stay marked new across runs. Use the added count for arrivals. An Uber review or retry, feed error or workspace failure returns a nonzero exit. Network failures defer remaining requests. Pending guidance is expected. Review the original sources before editing the CSV. The job cannot change dashboard scores.
+
+For a local pass, set the same environment variable and run `python daily.py`. Local state stays in `.local/` independently of Actions.
