@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.0.0 · 2026-12-16
+
+Add rankings by measure, side-by-side quarterly profiles, direct pair links and group CSV downloads.
+
+## 1.9.2 · 2026-12-16
+
+Add Meta, Intel, Salesforce, CrowdStrike and Snowflake with four reviewed quarters each.
+
+## 1.9.1 · 2026-12-16
+
+Add Lyft, AMD, Amazon and NVIDIA alongside Uber. Preserve fractional USD millions.
+
 ## 1.9.0 · 2026-12-16
 
 Redesign the dashboard around range quality, forecast patterns and interactive rolling windows. Test the interface at five viewport widths.

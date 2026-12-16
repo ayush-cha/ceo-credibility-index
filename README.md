@@ -1,16 +1,24 @@
 # CEO Credibility Index
 
-How often did Uber's quarterly results land inside the range management originally gave investors?
+How closely do quarterly results track the ranges companies originally gave investors?
 
-This historical study pairs 22 forecasts with actual results from Q1 2024 through Q3 2026. The dashboard lets readers check each forecast against the original release, filter by year or metric, and download the underlying observations.
+[Company leaderboard](https://ayush-cha.github.io/ceo-credibility-index/compare.html) · [Uber vs Lyft](https://ayush-cha.github.io/ceo-credibility-index/compare.html#UBER-LYFT) · [Uber dashboard](https://ayush-cha.github.io/ceo-credibility-index/) · [Methodology](METHODOLOGY.md) · [Roadmap](ROADMAP.md)
 
-[Dashboard v1.9.0](https://ayush-cha.github.io/ceo-credibility-index/) · [Methodology](METHODOLOGY.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
+Version 2.0 covers 61 reviewed observations for ten companies as of 16 December 2026. The comparison page uses four consecutive reported quarters per issuer and a single metric per company. Each record links the original outlook and its reported result. Use the group CSV for independent checks.
+
+| Comparison | Companies | Scope |
+|---|---|---|
+| Gross bookings | Uber, Lyft | Company-wide bookings with different business mixes |
+| Total revenue | AMD, Amazon, CrowdStrike, Intel, Meta, NVIDIA, Salesforce | Amazon reports net sales. The group spans different industries. |
+| Product revenue | Snowflake | Standalone profile until another comparable issuer is available |
+
+The default Uber study includes both Gross Bookings and Adjusted EBITDA over eleven quarters. Its score and period differ from the bookings-only leaderboard. Range quality measures forecast precision. It cannot establish management honesty or predict security returns.
 
 ## SEC pipeline
 
 [Set up daily checks or run locally](PIPELINE.md) · [Verification snapshot](data/sec-checks.csv)
 
-Only Uber is scored. Lyft is registered for filing discovery. Select **Latest · Q3 2026** to see how Gross Bookings fell inside guidance while adjusted EBITDA exceeded the translated upper bound by $3 million.
+Daily checks extract Uber releases and detect Lyft filings. The remaining eight companies are reviewed manually. Select **Latest · Q3 2026** to see how Gross Bookings fell inside guidance while adjusted EBITDA exceeded the translated upper bound by $3 million.
 
 ## 2026 update
 
@@ -30,7 +38,7 @@ All 16 results cleared the low end, but only 12 fell within the stated interval.
 
 ## Run locally
 
-Open [index.html](index.html) directly in a browser. Everything except the external source links works offline. Python 3.10+ is sufficient to regenerate the dashboard. There are no third-party dependencies.
+Open [compare.html](compare.html) or [index.html](index.html) directly in a browser. Everything except the external source links works offline. Python 3.10+ is sufficient to regenerate the dashboard. There are no third-party dependencies.
 
 ```sh
 python build.py

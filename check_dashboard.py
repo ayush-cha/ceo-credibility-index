@@ -38,6 +38,38 @@ def verify(page, width):
     assert page.locator('#detail h2').inner_text() == 'Q4 2024'
     print(width, 'passed')
 
+def verify_peers(page,width):
+    page.set_viewport_size({'width':width,'height':900})
+    page.goto((ROOT/'compare.html').as_uri()+'#UBER-LYFT')
+    assert page.input_value('#first')=='UBER'
+    assert page.input_value('#second')=='LYFT'
+    assert page.locator('#board tr').count()==2
+    for group,count in [('Total revenue',7),('Product revenue',1),('Gross bookings',2)]:
+        page.select_option('#group',label=group)
+        assert page.locator('#board tr').count()==count
+        assert page.locator('article').count()==min(2,count)
+        assert page.locator('#cards a').count()==min(2,count)*8
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        if count==1:
+            assert page.locator('#other').is_hidden()
+            assert page.locator('#board td').first.inner_text()=='—'
+        else:
+            for key in ['hits','mae','bias','score']:
+                page.select_option('#sort',key)
+                assert page.locator('#board td').first.inner_text()=='1'
+            page.locator('#board button').last.click()
+            assert page.input_value('#first')!=page.input_value('#second')
+            if count>2:
+                page.select_option('#first','NVDA')
+                page.select_option('#second','AMD')
+                assert page.url.endswith('#NVDA-AMD')
+                page.reload()
+                assert page.input_value('#second')=='AMD'
+                assert page.locator('article h3').all_text_contents()==['NVIDIA','AMD']
+    with page.expect_download() as download:
+        page.click('#csv')
+    assert len(download.value.path().read_text().splitlines())==9
+
 if __name__ == '__main__':
     with sync_playwright() as p:
         browser = p.chromium.launch()
@@ -46,5 +78,6 @@ if __name__ == '__main__':
         page.on('pageerror', lambda e: errors.append(str(e)))
         for width in (1440, 1101, 768, 390, 320):
             verify(page, width)
+            verify_peers(page, width)
         assert not errors, errors
         browser.close()

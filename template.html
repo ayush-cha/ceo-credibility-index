@@ -30,7 +30,7 @@ button:focus-visible,select:focus-visible{outline:3px solid #459fdf;outline-offs
 </style>
 <header><div class="nav"><svg viewBox="0 0 32 32" fill="none" stroke="#9be6bf" stroke-width="3"><path d="M3 27V17M11 27V10M19 27V15M27 27V4"/><path stroke="white" d="M2 10L11 3L19 8L28 1"/></svg> CEO Credibility Index<button class="end" onclick="document.querySelector('dialog').showModal()">Methodology</button></div></header>
 <main>
-<div class="flex intro"><div><div class="label">NYSE · UBER &nbsp; / &nbsp; 2024–Q3 2026</div><h1>Uber Technologies</h1><p class="sub">Dara Khosrowshahi &nbsp; / &nbsp; Quarterly guidance review</p></div>
+<div style="margin-top:18px"><a href="compare.html#UBER-LYFT" style="font-weight:bold">Compare 10 companies →</a></div><div class="flex intro"><div><div class="label">NYSE · UBER &nbsp; / &nbsp; 2024–Q3 2026</div><h1>Uber Technologies</h1><p class="sub">Dara Khosrowshahi &nbsp; / &nbsp; Quarterly guidance review</p></div>
 <div class="controls end"><select id="metric" aria-label="Metric"><option value="">Both metrics</option><option>Gross Bookings</option><option>Adjusted EBITDA</option></select><select id="year" aria-label="Period"><option value="">All quarters</option><option value="2026Q3">Latest · Q3 2026</option><option>2024</option><option>2025</option><option value="2026">2026 (Q1–Q3)</option></select></div></div>
 <section class="analysis">
 <div class="rating"><div class="eyebrow">Range quality <span id="sample"></span></div><div id="grade"></div><small>Higher scores reward tighter ranges and smaller misses.</small></div>
@@ -52,7 +52,7 @@ button:focus-visible,select:focus-visible{outline:3px solid #459fdf;outline-offs
 <small>Issued 4 November 2026 · <a target="_blank" rel="noopener" href="https://www.sec.gov/Archives/edgar/data/1543151/000154315126000039/uberq326earningspressrelea.htm">SEC Exhibit 99.1 ↗</a></small>
 </section></div>
 <section class="panel table"><div class="flex"><div><h2>Guidance record</h2><small>USD millions · Original outlook and reported results · 2026 EBITDA ranges are Uber’s outlook translations; Q4 has no reported actual and is excluded.</small></div><button class="end" id="export">↓ Export CSV</button></div><div class="scroll"><table><thead><tr><th>Quarter</th><th>Metric</th><th>Guidance</th><th>Width (% of midpoint)</th><th>Actual</th><th>vs. midpoint</th><th>Outcome</th><th>Sources</th></tr></thead><tbody id="ledger"></tbody></table></div></section>
-<footer>v1.9.0 · Historical study · Last result published 4 November 2026 · Source: Uber Investor Relations. The hit rate measures how often company results landed inside guidance. It cannot establish a CEO’s intent or personal integrity.</footer>
+<footer>v2.0.0 · Historical study · Last result published 4 November 2026 · Source: Uber Investor Relations. The hit rate measures how often company results landed inside guidance. It cannot establish a CEO’s intent or personal integrity.</footer>
 </main>
 <dialog><div class="flex"><h2>How the index works</h2><button class="end" onclick="this.closest('dialog').close()">Close</button></div>
 <p><b>Range quality · 0–100</b> Each forecast costs half its percentage width plus twice the distance beyond the nearest boundary if it misses. We divide 100 by (1 + average cost / 5). A cost of 5 points scores 50. The scale and penalty are research choices. This score is descriptive and has no predictive validation.</p>

@@ -1,5 +1,11 @@
-# Phase 2 checkpoint · v1.9.2
+# Resume at v2.1
 
-Ten issuer ledgers are available through build.load(ticker). Every observation links the original guidance with the results release. USD millions preserve source precision. NVIDIA, Salesforce, CrowdStrike and Snowflake use their own fiscal labels. Daily scope remains Uber extraction and Lyft discovery.
+v2.0 includes 10 companies, 61 observations and 40 four-quarter comparison rows. The original dashboard lives at index.html. Open compare.html#UBER-LYFT for the peer view.
 
-Next, build the comparison view using the latest four reports per ticker. Keep group bookings separate from revenue. Snowflake product revenue has no matching peer. Use filing dates to make fiscal calendar differences visible. Run python -m unittest before publication.
+1. Check main and the Validate study run. Run python build.py and python -m unittest. Browser coverage is in check_dashboard.py and GitHub Actions.
+2. For v2.1, expand toward 20 verified issuers. Prioritise companies in the target list with comparable original next-quarter ranges. Source five consecutive releases for four outcomes. Avoid point estimates, annual guidance and consensus proxies.
+3. Add reviewed CSVs under data and register the issuer, CIK, fiscal years, metric and source domain in data/companies.json. Keep adapter null until tested. The first metric is the ranking metric. Review peers.GROUPS before combining any new definition. Adjust coverage tests and UI labels with the sample.
+4. Edit peers.html.in or template.html and regenerate both HTML files via python build.py. Keep the source URLs and decimal precision. Confirm comparisons across all screen widths before release.
+5. Daily extraction remains Uber only. Lyft is discovery only. No new adapter, daily publishing of unreviewed data, or investment performance claim is part of v2.0.
+
+The project roadmap continues with sector filters, CEO tenure, confidence intervals and wider automation. No work beyond v2.0 is required for this checkpoint.

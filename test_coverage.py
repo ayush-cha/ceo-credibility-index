@@ -23,3 +23,28 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(value,5616.9)
         self.assertEqual(load('NVDA')[-1]['quarter'],'2027Q3')
         self.assertEqual(load('AMZN')[-1]['actual'],201944)
+
+class PeerTests(unittest.TestCase):
+    def test_groups(self):
+        from peers import sample
+        from collections import Counter
+        entries = [sample(t, load(t)) for t in COMPANIES]
+        self.assertEqual(Counter(x['group'] for x in entries),
+                         {'Gross bookings':2,'Total revenue':7,'Product revenue':1})
+        self.assertTrue(all(x['n'] == 4 for x in entries))
+        self.assertEqual(sample('UBER',load())['hits'],1)
+        self.assertEqual(sample('LYFT',load('LYFT'))['hits'],3)
+        self.assertEqual(sample('NVDA',load('NVDA'))['latest'],'2026-11-17')
+
+    def test_compare_file(self):
+        from peers import ROOT,render_peers
+        self.assertEqual((ROOT/'compare.html').read_text(encoding='utf8'),render_peers())
+
+    def test_reject_partial_or_broken_history(self):
+        from peers import sample
+        rows=load('CRM')
+        with self.assertRaises(ValueError):
+            sample('CRM', rows[:-1])
+        rows[-1]['issued']='2020-01-01'
+        with self.assertRaises(ValueError):
+            sample('CRM', rows)

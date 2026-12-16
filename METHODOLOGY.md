@@ -23,3 +23,13 @@ The sample score is 100 / (1 + mean cost / 5). A ±5% range containing the resul
 At least four distinct quarters are required for a directional classification. A mean signed error of at least +1% with at least two thirds of observations strictly above midpoint is classified as conservative guidance. A mean of −1% or lower with at least two thirds below is optimistic guidance. An absolute signed mean under 1% is low net bias, which can hide offsetting misses. Other patterns are mixed. Dispersion is the population standard deviation of selected signed errors in percentage points. These rules describe the company's forecasts during the selection. They cannot isolate the CEO's contribution or explain intent.
 
 Each rolling observation combines four consecutive quarters ending at its label. Adjacent windows overlap by three quarters. The displayed change is the latest score less the previous score. The chart uses whole points for labels and unrounded scores for changes.
+
+## Peer comparisons · 16 December 2026
+
+Select the last four consecutive fiscal quarters in the reviewed ledger for each issuer's primary metric. The initial forecast and first reported result must link to consecutive releases. Dates in the cards refer to results publication. NVIDIA, CrowdStrike, Salesforce and Snowflake end this sample at fiscal Q3 2027, reported in calendar 2026. No forecast for an unreported quarter enters a rank.
+
+Calculate scores using unrounded inputs. Higher quality and hit rate rank first. Lower mean absolute error or lower absolute signed bias rank first when selected. Equal underlying values share the same rank. Rounding can hide differences. The bars compare the magnitude of quarterly midpoint errors using a common scale within the selected pair. The labels retain the sign.
+
+Bookings include Uber's Delivery activity. This is a forecast comparison, not a ride market-share measure. Amazon net sales enter the consolidated revenue group. Snowflake product revenue is narrower and remains unranked. Revenue peers span different sectors, fiscal calendars, currency exposures and levels of business volatility. No sector or acquisition adjustment has been applied.
+
+The AMD range equals its published midpoint plus or minus USD 300 million. NVIDIA's four ranges use the contemporaneous midpoint plus or minus 2%. All figures use USD millions, including decimal conversions from USD thousands. Each company's CSV links both releases per observation. Short samples are sensitive to one miss. No attribution to an individual CEO is implied.

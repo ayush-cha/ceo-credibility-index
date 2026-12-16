@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Company comparison · CEO Credibility Index</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 Arial,sans-serif;font-variant-numeric:tabular-nums;background:#f3f6f9;color:#10263d;--edge:#d9e1e9;--green:#007361}
+header{background:#10263d;color:white}nav,main{width:min(1180px,92%);margin:auto}nav,section,.row,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav{min-height:60px;padding:12px 0;font-weight:bold;font-size:16px}nav a{color:#abede0;font-size:13px}
+a{color:#006957;text-underline-offset:3px}main{padding:32px 0}h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,4vw,43px);letter-spacing:-1.6px;line-height:1.2;margin:5px 0 9px}h2{font-size:21px;letter-spacing:-.6px}h3{font-size:17px}
+p,small,footer{color:#506275}small{font-size:12px}.cap,label{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--green);font-weight:bold}
+button,select{font:inherit;letter-spacing:normal;text-transform:none;cursor:pointer;color:#10263d;border:1px solid #cbd6e0;background:white;border-radius:5px;padding:9px 12px}select{display:block;margin-top:4px;font-size:14px;font-weight:400;max-width:100%}
+button:hover,select:hover{border-color:var(--green)}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #2788cc}
+.controls{justify-content:start;margin:22px 0 15px}.end{margin-left:auto;align-self:end}.box,article,details{background:white;border:1px solid var(--edge);border-radius:8px;overflow:hidden}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{font-size:13px;text-align:right;padding:12px 16px;border-bottom:1px solid var(--edge)}th{background:#eaf0f5;font-size:12px;color:#42586e}th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}td:first-child{width:44px}td button{border:0;background:transparent;padding:0;font-weight:bold;text-decoration:underline;text-underline-offset:3px;color:#006957}td small{margin-left:9px}
+tr:last-child td{border:0}.highlight{background:#eef8f6}.track{display:inline-block;height:7px;width:90px;background:#e0e7ec;margin-right:10px;border-radius:2px;overflow:hidden}.track i{display:block;background:var(--green);height:100%}
+#comparison{margin:27px 0 14px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}article{min-width:0;padding:20px;border-top:3px solid var(--green)}article+article{border-top-color:#456b9e}
+.score{font-size:34px;font-weight:bold;letter-spacing:-1px}.score small{letter-spacing:0;font-weight:normal}.mini{height:90px;display:flex;align-items:end;gap:10px;margin:6px 0 29px}
+.bar{background:#cae5df;position:relative;flex:1;border-bottom:2px solid #007361}article+article .bar{background:#d4e1f2;border-color:#456b9e}.bar span,.bar b{position:absolute;left:0;text-align:center;width:100%;top:calc(100% + 5px);font-size:11px;white-space:nowrap}.bar b{top:-19px;font-size:12px}.negative{background:#f6dbc4!important;border-color:#924622!important}
+.two{margin:11px 0;padding:12px 0;border-top:1px solid var(--edge);border-bottom:1px solid var(--edge)}article td,article th{padding:9px 6px;font-size:12px}details{padding:15px 18px;margin:18px 0}summary{cursor:pointer;font-weight:bold}details p{margin-top:10px}footer{font-size:12px}
+@media(max-width:850px){.pair{grid-template-columns:1fr}.end{margin-left:0}article{padding:14px}nav{font-size:14px}main{padding:22px 0}td,th{padding:10px}td small{display:block;margin:0}#comparison .controls{margin:2px 0}label{max-width:100%}.track{width:40px}}
+</style>
+<header><nav><span>CEO Credibility Index</span><a href="index.html">Uber research dashboard ↗</a></nav></header>
+<main>
+<div class="cap">Guidance research &nbsp; / &nbsp; 16 Dec 2026</div>
+<h1>Company leaderboard</h1>
+<p>Compare each company’s last four reported quarters. Higher scores reward narrower forecast ranges and smaller misses in either direction.</p>
+<div class="controls"><label>Measure<select id="group"><option>Total revenue</option><option>Gross bookings</option><option>Product revenue</option></select></label>
+<label>Rank by<select id="sort"><option value="score">Range quality</option><option value="hits">Hit rate</option><option value="mae">Lowest absolute error</option><option value="bias">Lowest absolute bias</option></select></label>
+<button class="end" id="csv">Export group CSV ↓</button></div>
+<div class="box scroll"><table aria-label="Company rankings"><thead><tr><th>Rank</th><th>Company</th><th>Quality / 100</th><th>Hit rate</th><th>Mean width</th><th>Abs. error</th><th>Bias</th><th>Last report</th></tr></thead><tbody id="board"></tbody></table></div>
+<p id="note" style="margin-top:10px"></p>
+<section id="comparison"><h2 id="heading">Compare companies</h2><div class="controls"><label>Company<select id="first"></select></label><label id="other">Compare with<select id="second"></select></label></div></section>
+<div class="pair" id="cards" aria-live="polite"></div>
+<details><summary>Scoring, sources and limitations</summary>
+<p>Every observation pairs the original next-quarter guidance with the initial reported result. All amounts are USD millions. Fiscal quarter labels follow each issuer. Reporting dates vary. Amazon calls total revenue net sales. Uber and Lyft use company-wide bookings with different business mixes. Snowflake only guides product revenue in this sample.</p>
+<p>For each quarter, divide the full range width by the midpoint and express it as a percentage. Charge half that width plus twice the percentage distance outside the nearest bound. Range quality equals 100 divided by (1 + average charge / 5). The weights are judgement calls. Hits include both endpoints. Bias averages signed deviations from midpoint, while absolute error averages their magnitudes.</p>
+<p>Scores describe forecast ranges. They cannot establish CEO intent or predict returns. Four quarters provide limited evidence. Compare the source releases for acquisitions, currency effects and accounting changes. Equal ranking values share a place. <a href="https://github.com/ayush-cha/ceo-credibility-index/blob/main/METHODOLOGY.md">Full methodology ↗</a></p></details>
+<footer>v2.0.0 · Reviewed historical data · Daily SEC checks cover Uber and Lyft only. All additions require review.</footer>
+</main>
+<script>
+const data=__DATA__;
+const el=id=>document.getElementById(id),pct=x=>(x>0?'+':'')+x.toFixed(2)+'%',num=x=>x.toLocaleString('en-US',{maximumFractionDigits:3});
+const group=el('group'),sort=el('sort'),first=el('first'),second=el('second');
+let members=[];
+function rank(x){return ['mae','bias'].includes(sort.value)?Math.abs(x[sort.value]):-x[sort.value]}
+function draw(){
+ const a=first.value,b=second.value;
+ members=data.filter(x=>x.group===group.value).sort((x,y)=>rank(x)-rank(y)||x.ticker.localeCompare(y.ticker));
+ const solo=members.length===1;
+ el('other').hidden=solo;el('heading').textContent=solo?'Company profile':'Compare companies';sort.disabled=solo;
+ el('note').textContent=solo?'Snowflake reports product revenue separately. No comparable peer is ranked.':members.length+' companies · 4 forecasts each · Select a ticker to inspect the source releases.';
+ first.innerHTML=members.map(x=>'<option value="'+x.ticker+'">'+x.ticker+' · '+x.name+'</option>').join('');
+ if(members.some(x=>x.ticker===a))first.value=a;
+ selectPeer(b);
+}
+function selectPeer(previous){
+ second.innerHTML=Array.from(first.options).filter(o=>o.value!==first.value).map(o=>o.outerHTML).join('');
+ if([...second.options].some(o=>o.value===previous))second.value=previous;
+ render()
+}
+function render(){
+ const selected=[first.value,second.value].filter(Boolean);
+ el('board').innerHTML=members.map((x,i)=>{
+ const pos=members.length===1?'—':members.findIndex(y=>rank(y)===rank(x))+1;
+ return '<tr class="'+(selected.includes(x.ticker)?'highlight':'')+'"><td>'+pos+'</td><td><button data-id="'+x.ticker+'">'+x.ticker+'</button><small>'+x.name+'</small></td><td><span class="track"><i style="width:'+x.score+'%"></i></span><b>'+x.score.toFixed(1)+'</b></td><td>'+25*x.hits+'%</td><td>'+x.width.toFixed(2)+'%</td><td>'+x.mae.toFixed(2)+'%</td><td>'+pct(x.bias)+'</td><td>'+x.latest+'</td></tr>'
+ }).join('');
+ document.querySelectorAll('[data-id]').forEach(btn=>btn.onclick=()=>{const old=first.value;first.value=btn.dataset.id;selectPeer(second.value===first.value?old:second.value);el('comparison').scrollIntoView()});
+ const pair=selected.map(t=>members.find(x=>x.ticker===t));
+ const max=Math.max(1,...pair.flatMap(x=>x.rows.map(r=>Math.abs(r.error))));
+ el('cards').innerHTML=pair.map(x=>`<article><div class="row"><div><div class="cap">${x.ticker} · ${x.metric}</div><h3>${x.name}</h3></div><div class="score">${x.score.toFixed(1)}<small> / 100</small></div></div>
+ <div class="two row"><b>${x.label}</b><span>${x.hits} of 4 in range</span></div>
+ <small>Absolute distance from midpoint · signed labels · shared scale</small>
+ <div class="mini">${x.rows.map(r=>`<div class="bar ${r.error<0?'negative':''}" style="height:${Math.abs(r.error)*74/max}%"><b>${pct(r.error)}</b><span>Q${r.quarter.slice(-1)} FY${r.quarter.slice(2,4)}</span></div>`).join('')}</div>
+ <small>USD millions · ${x.rows[0].guidance_basis}</small>
+ <div class="scroll"><table><thead><tr><th>Reported</th><th>Range</th><th>Actual</th><th>Evidence</th></tr></thead><tbody>${x.rows.map(r=>`<tr><td>${r.reported}</td><td>${num(r.low)}–${num(r.high)}</td><td>${num(r.actual)}</td><td><a href="${r.guidance_url}" target="_blank" rel="noopener">Guide</a> · <a href="${r.results_url}" target="_blank" rel="noopener">Result</a></td></tr>`).join('')}</tbody></table></div></article>`).join('');
+ history.replaceState(null,'','#'+selected.join('-'))
+}
+group.onchange=sort.onchange=draw;first.onchange=()=>selectPeer(second.value);second.onchange=render;
+el('csv').onclick=()=>{
+ const lines=['ticker,score,hits_of_four,quarter,metric,low_usdm,high_usdm,actual_usdm,issued,reported,guide,result'];
+ members.forEach(x=>x.rows.forEach(r=>lines.push([x.ticker,x.score,x.hits,r.quarter,r.metric,r.low,r.high,r.actual,r.issued,r.reported,r.guidance_url,r.results_url].join(','))));
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'}));link.download='guidance-'+group.value.replace(' ','-')+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+};
+const [left,right]=location.hash.slice(1).split('-'),initial=data.find(x=>x.ticker===left);
+if(initial)group.value=initial.group;draw();if(initial){first.value=left;selectPeer(right)}
+</script></html>
