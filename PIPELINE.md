@@ -12,7 +12,7 @@ python pipeline.py LYFT --since 2026-01-01 --discover-only
 python -m unittest -v
 ```
 
-Replace the example contact before requesting data. The command runs on demand.
+Replace the example contact before requesting data. The local command runs on demand.
 It uses filings.recent only, so the start date is a lower bound, not a guarantee of
 historical coverage. It fetches one request at a time with a delay. A network
 error stops the current download batch. Resolve the cause before retrying.
@@ -51,7 +51,9 @@ an amendment as a new independent forecast. Before adding a completed quarter,
 verify both releases, definitions and dates, append both observations to the CSV,
 extend registry coverage, check the dashboard's fixed period labels, outlook card,
 year comparisons and chart bounds, regenerate with python build.py and run tests.
-No automatic promotion, scheduled job, historical backfill or Lyft scoring is included.
+Daily checks flag filings for review. They extract Uber results and detect Lyft filings.
+The workflow does not publish scores or backfill historical filings. Both companies’
+published scores use the reviewed CSVs.
 
 ## Reproduction check
 

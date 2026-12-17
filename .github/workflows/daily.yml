@@ -29,7 +29,7 @@ jobs:
           else
             echo "enabled=true" >> "$GITHUB_OUTPUT"
           fi
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         if: steps.config.outputs.enabled == 'true'
         with:
           persist-credentials: false
@@ -51,7 +51,7 @@ jobs:
             fi
           done
           echo "::notice::No retained workspace. Rebuilding from SEC recent filings."
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         if: steps.previous.outputs.run != ''
         with:
           name: sec-audit
@@ -70,7 +70,7 @@ jobs:
           python3 daily.py
       - name: Preserve evidence and retry queue
         if: always() && steps.scan.outcome != 'skipped' && hashFiles('.local/study.sqlite') != ''
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: sec-audit
           include-hidden-files: true
