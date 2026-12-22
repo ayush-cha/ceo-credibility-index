@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.4.0 · 2026-12-22
+
+Comparison cards show rolling four-quarter scores and 95% Wilson intervals for the latest floor attainment rate. CSV exports include both bounds.
+
 ## 2.3.1 · 2026-12-16
 
 Give full delivery credit for upside surprises. Separate accuracy, consistency and precision, flag repeated large beats, and recompute historical scores, rankings, benchmarks and exports.

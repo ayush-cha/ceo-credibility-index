@@ -1,6 +1,7 @@
 """Build comparable four-release samples from reviewed rows only."""
 from statistics import mean, median
-from scoring import profile
+from scoring import profile, windows
+from math import sqrt
 from leadership import attach
 from storage import COMPANIES, ROOT, quarter_id
 
@@ -8,17 +9,30 @@ GROUPS = {'Revenue':'Total revenue', 'Net sales':'Total revenue',
           'Gross Bookings':'Gross bookings','Product revenue':'Product revenue'}
 
 
+def wilson(k, n):
+    """95% Wilson bounds in percentage points."""
+    if not 0 <= k <= n or not n:
+        raise ValueError("Invalid counts")
+    z = 1.95996398454
+    center = k + z*z/2
+    radius = z*sqrt(k*(1-k/n) + z*z/4)
+    return [max(0, min(100, 100*(center+d)/(n+z*z))) for d in (-radius, radius)]
+
+
 def sample(ticker, rows):
     company = COMPANIES[ticker]
     metric = company['metrics'][0]
-    items = [r for r in rows if r['metric'] == metric][-4:]
+    series = [r for r in rows if r['metric'] == metric]
+    items = series[-4:]
     if len(items) != 4 or len({r['reported'] for r in items}) != 4:
         raise ValueError(f'{ticker} needs four separate reports')
-    for prev, cur in zip(items, items[1:]):
+    for prev, cur in zip(series, series[1:]):
         if (quarter_id(cur['quarter']) != quarter_id(prev['quarter']) + 1 or
                 prev['reported'] != cur['issued'] or prev['results_url'] != cur['guidance_url']):
             raise ValueError(f'{ticker} broken release sequence')
-    return dict(sector=company["sector"], ticker=ticker, name=company['name'], metric=metric, group=GROUPS[metric],
+    trend = [dict(end=w['end'], score=w['score']) for w in windows(series)]
+    return dict(trend=trend, floor_ci=wilson(profile(items)['delivered'], len(items)),
+                sector=company["sector"], ticker=ticker, name=company['name'], metric=metric, group=GROUPS[metric],
                 latest=items[-1]['reported'], rows=items, **profile(items),
                 hits=sum(r['result']=='Inside' for r in items),
                 width=mean(r['width'] for r in items),

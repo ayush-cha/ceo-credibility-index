@@ -60,3 +60,9 @@ Each peer gap equals the issuer's four-quarter composite score less the median s
 Leadership coverage is a manually reviewed snapshot through 16 December 2026. The dates and supporting documents are in [leadership.json](data/leadership.json). Dates retain year, month or day precision. The application rejects events inside an ambiguous start period. Each appointment applies from its effective date until the next recorded start. Terms cover the observation window and do not constitute complete company histories. Co-CEO service counts as CEO service and the table tracks the named executive. An interim appointment followed by a return starts a new term.
 
 Each forecast records the CEO at issuance and at publication of the actual result. The count on a card uses the current term at issuance. All four observations still enter the company score. A management release does not establish individual authorship or personal responsibility. Recheck leadership evidence before extending the cutoff.
+
+## Comparison histories
+
+Each window uses four consecutive reviewed fiscal quarters of the primary metric. Change is the latest score minus the first available score. Adjacent windows overlap by three quarters. Company histories can span CEO changes. One window cannot show a trend.
+
+For k results at or above the guidance floor in the latest four quarters, we show the 95% Wilson score interval on k/4. This assumes independent observations with a constant success probability. Serial correlation or regime changes can undermine coverage. Even 4/4 gives a lower bound of about 51%. These bounds apply only to the floor rate, never the composite or a pooled set of metrics.

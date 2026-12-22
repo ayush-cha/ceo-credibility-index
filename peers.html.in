@@ -24,6 +24,10 @@ tr:last-child td{border:0}.highlight{background:#eef8f6}.track{display:inline-bl
 .handoff{color:#8b4610;font-size:12px;margin-top:6px}
 .parts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.parts div{background:#edf3f7;border-radius:5px;padding:8px}.parts b{display:block;font-size:17px}.parts small{font-size:11px;display:block;color:#415670}.flag{font-size:13px;color:#78441a;background:#fff3df;padding:9px;margin:10px 0;border-left:3px solid #b47728}
 @media(max-width:560px){.parts{grid-template-columns:1fr 1fr}}
+.trend{margin:14px 0;padding:12px;background:#f4f8fa;border-left:3px solid #7096aa}
+.trend summary{font-size:14px;cursor:pointer}
+.trendline{display:grid;grid-template-columns:5em 1fr 3em;gap:8px;align-items:center;font-size:12px;margin:7px 0}
+.trendline i{background:#dbe6ec}.trendline em{display:block;height:8px;background:#107869}
 </style>
 <header><nav><span>CEO Credibility Index</span><a href="index.html">Uber research dashboard ↗</a></nav></header>
 <main>
@@ -42,6 +46,7 @@ tr:last-child td{border:0}.highlight{background:#eef8f6}.track{display:inline-bl
 <p>Every observation pairs the original next-quarter guidance with the initial reported result. All amounts are USD millions. Fiscal quarter labels follow each issuer. Reporting dates vary. Amazon calls total revenue net sales. Uber and Lyft use company-wide bookings with different business mixes. Snowflake only guides product revenue in this sample.</p>
 <p><b>Guidance score · 0–100</b> Delivery (40%) gives full credit at or above the low end. Only shortfalls reduce delivery credit. Accuracy (25%) measures mean absolute distance from midpoint. Consistency (20%) measures dispersion of signed midpoint errors. Precision (15%) rewards smaller average half-widths.</p>
 <p>All distances are percentages of midpoint. Each component converts distance d to 100 × 5 / (5 + d). Delivery averages the credits for individual forecasts. Other components convert the sample statistic once. The weights and scale are research choices. A score needs two distinct quarters. The flag for repeated large beats requires two distinct quarters at least five percentage points of midpoint above the upper bound. It does not imply intent.</p>
+<p>The interval estimates how often results reach the guidance floor, assuming independent quarters with a stable success rate. Four reports give limited precision. Correlated results can widen uncertainty.</p>
 <p>CEO dates are a reviewed snapshot through 16 December 2026. The current term starts at appointment or reinstatement. Earlier terms count separately. Leadership dates preserve the precision of the source. A change identifies the officeholders on the two release dates. Forecasts belong to management collectively and remain in the company score.</p><p>Scores describe forecast ranges. They cannot establish CEO intent or predict returns. Four quarters provide limited evidence. Compare the source releases for acquisitions, currency effects and accounting changes. Peer gaps use the median quality score of other companies in the same sector and measure. One peer gives a direct comparison. Sector labels are research groupings. Equal ranking values share a place. <a href="https://github.com/ayush-cha/ceo-credibility-index/blob/main/METHODOLOGY.md">Full methodology ↗</a></p></details>
 <footer>v2.1.0 · Reviewed historical data · Daily SEC checks cover Uber and Lyft only. All additions require review.</footer>
 </main>
@@ -80,6 +85,15 @@ function selectPeer(previous){
  if([...second.options].some(o=>o.value===previous))second.value=previous;
  render()
 }
+function timeline(x){
+ const t=x.trend, delta=t.at(-1).score-t[0].score;
+ const change=t.length===1?'One window available':(delta>0?'+':'')+delta.toFixed(1)+' pts since '+t[0].end;
+ return `<details class="trend"><summary>Four-quarter scores · ${change}</summary>
+ <p>Window ending · score out of 100</p>
+ ${t.map(w=>`<div class="trendline"><span>${w.end}</span><i><em style="width:${w.score}%"></em></i><b>${w.score.toFixed(1)}</b></div>`).join('')}
+ <small>${t.length===1?'A fifth quarter is needed to measure change.':'Adjacent windows share three quarters. Scores follow the company across CEO changes.'}</small>
+ </details>`
+}
 function leadership(x){
  const terms=x.terms.map(t=>'<a target="_blank" rel="noopener" href="'+t.source+'">'+t.since+' · '+t.name+(t.interim?' (interim)':'')+' ↗</a>').join(' ');
  const flags=x.rows.filter(r=>r.transition).map(r=>'<div class="handoff">'+r.quarter+' · '+r.guide_ceo+' at guidance ('+r.issued+') → '+r.result_ceo+' at results ('+r.reported+')</div>').join('');
@@ -100,6 +114,8 @@ function render(){
  <small>${x.sector} · ${x.peer_count?'Peer median '+x.peer_score.toFixed(1)+' ('+x.peer_count+ (x.peer_count===1?' peer) · ':' peers) · ')+spread(x):'No comparable peer'}</small>
  ${leadership(x)}<div class="two row"><b>${x.label}</b><span>${x.delivered}/4 met or beat the floor</span></div>
  <p>${x.beats} above range · ${x.hits} inside · ${4-x.delivered} below</p>
+ <small>Floor attainment ${x.delivered*25}% · 95% Wilson interval ${x.floor_ci.map(n=>n.toFixed(1)+'%').join('–')} (n = 4).</small>
+ ${timeline(x)}
  ${breakdown(x)}
  <small>Absolute distance from midpoint · signed labels · shared scale</small>
  <div class="mini">${x.rows.map(r=>`<div class="bar ${r.error<0?'negative':''}" style="height:${Math.abs(r.error)*74/max}%"><b>${pct(r.error)}</b><span>Q${r.quarter.slice(-1)} FY${r.quarter.slice(2,4)}</span></div>`).join('')}</div>
@@ -109,8 +125,8 @@ function render(){
 }
 group.onchange=()=>setSectors();sector.onchange=sort.onchange=draw;first.onchange=()=>selectPeer(second.value);second.onchange=render;
 el('csv').onclick=()=>{
- const lines=['ticker,sector,peer_count,peer_median,gap,score,delivery,accuracy,consistency,precision,floor_cleared_count,above_count,large_beat_quarters,hits_of_four,quarter,metric,low_usdm,high_usdm,actual_usdm,issued,reported,guide,result,ceo_at_guidance,ceo_at_result,transition,current_ceo,current_term_start,guided_in_current_term'];
- members.forEach(x=>x.rows.forEach(r=>lines.push([x.ticker,x.sector,x.peer_count,x.peer_score,x.gap,x.score,x.components.delivery,x.components.accuracy,x.components.consistency,x.components.precision,x.delivered,x.beats,x.large_beats,x.hits,r.quarter,r.metric,r.low,r.high,r.actual,r.issued,r.reported,r.guidance_url,r.results_url,r.guide_ceo,r.result_ceo,r.transition,x.current.name,x.current.since,r.current_term].join(','))));
+ const lines=['ticker,sector,peer_count,peer_median,gap,score,delivery,accuracy,consistency,precision,floor_cleared_count,above_count,large_beat_quarters,hits_of_four,quarter,metric,low_usdm,high_usdm,actual_usdm,issued,reported,guide,result,ceo_at_guidance,ceo_at_result,transition,current_ceo,current_term_start,guided_in_current_term,floor_ci_low_pct,floor_ci_high_pct'];
+ members.forEach(x=>x.rows.forEach(r=>lines.push([x.ticker,x.sector,x.peer_count,x.peer_score,x.gap,x.score,x.components.delivery,x.components.accuracy,x.components.consistency,x.components.precision,x.delivered,x.beats,x.large_beats,x.hits,r.quarter,r.metric,r.low,r.high,r.actual,r.issued,r.reported,r.guidance_url,r.results_url,r.guide_ceo,r.result_ceo,r.transition,x.current.name,x.current.since,r.current_term,...x.floor_ci].join(','))));
  const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'}));link.download='guidance-'+group.value.replace(' ','-')+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
 };
 const [pairKey,...params]=location.hash.slice(1).split('~'),[left,right]=pairKey.split('-'),initial=data.find(x=>x.ticker===left);

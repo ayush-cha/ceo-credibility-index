@@ -59,3 +59,22 @@ class PeerTests(unittest.TestCase):
         for t in ['SNOW','AMZN']:
             self.assertIsNone(by_ticker[t]['gap'])
         self.assertEqual(by_ticker['META']['peer_count'],2)
+
+
+class TrendTests(unittest.TestCase):
+    def test_bounds(self):
+        from peers import wilson
+        self.assertAlmostEqual(wilson(4,4)[0],51.01,2)
+        self.assertAlmostEqual(wilson(0,4)[1],48.99,2)
+        for k in range(5):
+            lo, hi = wilson(k,4)
+            self.assertTrue(0 <= lo <= k*25 <= hi <= 100)
+        with self.assertRaises(ValueError):
+            wilson(0,0)
+
+    def test_rolling(self):
+        from peers import sample
+        for t,n in [('UBER',8),('LYFT',4),('MU',1)]:
+            item = sample(t,load(t))
+            self.assertEqual(len(item['trend']),n)
+            self.assertEqual(item['trend'][-1]['score'],item['score'])
