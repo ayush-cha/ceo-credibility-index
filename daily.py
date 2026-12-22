@@ -11,7 +11,7 @@ import sqlite3
 from alerts import annotations, changes, snapshot
 from edgar import discover, get
 from pipeline import process, report
-from storage import connect
+from storage import COMPANIES, connect
 
 START = date(2025, 11, 1)
 
@@ -33,8 +33,8 @@ def run(folder, fetch=get):
                 if previous.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='filings'").fetchone():
                     before = snapshot(previous)
         with closing(connect(path)) as db:
-            for ticker in ("UBER", "LYFT"):
-                mode = "extract" if ticker == "UBER" else "detect"
+            for ticker, company in COMPANIES.items():
+                mode = "extract" if company["adapter"] else "detect"
                 result = dict(mode=mode, added=0, checked=False)
                 audit["issuers"][ticker] = result
                 network_failure = False
@@ -53,7 +53,7 @@ def run(folder, fetch=get):
                 result["latest"] = records[0]["filed"] if records else None
                 for f in records:
                     if f["status"] in ("review", "retry") and mode == "extract":
-                        audit["errors"].append(f"{ticker} {f['accession']} {f['status']}")
+                        audit["errors"].append(f"{ticker} {f['accession']} {f['status']} ({f['note']})")
                 if network_failure or (mode == "extract" and result["counts"].get("retry")):
                     audit["errors"].append("Network failure. Remaining requests deferred.")
                     break

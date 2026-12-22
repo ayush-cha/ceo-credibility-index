@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.5.0 · 2026-12-22
+
+Daily Item 2.02 checks cover all 20 companies. Lyft gross bookings extraction preserves tenths of a million and validates the first quarterly column. All candidates stay separate from published scores.
+
 ## 2.4.0 · 2026-12-22
 
 Comparison cards show rolling four-quarter scores and 95% Wilson intervals for the latest floor attainment rate. CSV exports include both bounds.

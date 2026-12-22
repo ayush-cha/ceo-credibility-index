@@ -16,7 +16,7 @@
   "LYFT": {
     "name": "Lyft",
     "cik": "0001759509",
-    "adapter": null,
+    "adapter": "lyft",
     "ledger": "lyft.csv",
     "ir_host": "investor.lyft.com",
     "first": "2025Q1",

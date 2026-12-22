@@ -8,7 +8,8 @@ and [submissions API](https://www.sec.gov/search-filings/edgar-application-progr
 ```sh
 export SEC_USER_AGENT='Your organisation your-real-contact@example.org'
 python pipeline.py UBER --since 2025-11-01
-python pipeline.py LYFT --since 2026-01-01 --discover-only
+python pipeline.py LYFT --since 2025-11-01
+python pipeline.py AMD --since 2026-01-01 --discover-only
 python -m unittest -v
 ```
 
@@ -32,6 +33,7 @@ error stops the current download batch. Resolve the cause before retrying.
    USD billion outlook and the current quarter's reported USD million values.
    The parser checks issuer, periods, units, prior-year column order, range endpoints
    and uniqueness. It keeps translated EBITDA separate from direct guidance.
+   Lyft uses gross bookings only. It checks the next quarter outlook against the first quarterly column, including the year-end layout, and retains fractional USD millions.
 4. Inspect .local/UBER.json and .local/study.sqlite. The JSON includes evidence,
    exhibit URL and SHA-256 digest. The local database is ignored by Git.
    No candidate automatically affects a score.
@@ -39,7 +41,7 @@ error stops the current download batch. Resolve the cause before retrying.
 | Status | Meaning |
 |---|---|
 | new | Discovered, waiting for extraction |
-| matched | All four facts agreed with the reviewed ledger |
+| matched | All extracted facts agreed with the reviewed ledger |
 | pending | At least one fact is outside the reviewed window |
 | review | Amendment, overlap, mismatch, unsupported issuer or document format |
 | retry | Network failure, retried on the next full run |
@@ -51,8 +53,8 @@ an amendment as a new independent forecast. Before adding a completed quarter,
 verify both releases, definitions and dates, append both observations to the CSV,
 extend registry coverage, check the dashboard's fixed period labels, outlook card,
 year comparisons and chart bounds, regenerate with python build.py and run tests.
-Daily checks flag filings for review. They extract Uber results and detect Lyft filings.
-The workflow does not publish scores or backfill historical filings. Both companies’
+Daily checks flag filings for review. They scan the registry and extract Uber and Lyft results.
+The workflow does not publish scores or backfill historical filings. All companies’
 published scores use the reviewed CSVs.
 
 ## Reproduction check
@@ -69,7 +71,7 @@ The digest covers raw Exhibit 99.1 bytes and may change if a server reformats HT
 2. Open [Daily SEC review](https://github.com/ayush-cha/ceo-credibility-index/actions/workflows/daily.yml) and select **Run workflow** on main, or wait for the daily schedule at 00:37 UTC (06:07 India time). A missing secret pauses the scan and writes a warning in the run summary.
 3. Read the summary and download the `sec-audit` artifact for details. Treat artifacts as public. They contain the SQLite workspace and JSON reports, never the contact configuration. Each upload lasts up to 30 days. The next run restores the latest retained workspace, including failed scans with retry entries. If no artifact survives, discovery restarts from the SEC recent feed with a 1 November 2025 lower bound. Archive separately for permanent history.
 
-Uber runs through extraction. Lyft remains at discovery, so a Lyft filing can stay marked new across runs. Use the added count for arrivals. An Uber review or retry, feed error or workspace failure returns a nonzero exit. Network failures defer remaining requests. Pending guidance is expected. Review the original sources before editing the CSV. The job cannot change dashboard scores.
+The other 18 companies stay at discovery. Use the added count for arrivals and review .local/<ticker>.json for source links. An Uber or Lyft review or retry, feed error or workspace failure returns a nonzero exit. Network failures defer remaining requests. Pending guidance is expected. Review the original sources before editing the CSV. The job cannot change dashboard scores.
 
 For a local pass, set the same environment variable and run `python daily.py`. Local state stays in `.local/` independently of Actions.
 

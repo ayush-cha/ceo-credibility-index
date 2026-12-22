@@ -9,7 +9,7 @@
 - v1.8 · Forecast direction, dispersion and minimum-history rules.
 - v1.9 · Responsive research dashboard and browser checks.
 
-## Phase 2 · completed through v2.4
+## Phase 2 · completed through v2.5
 
 - v1.9.1 · Five reviewed company histories and decimal precision.
 - v1.9.2 · Ten companies with linked guidance and results.
@@ -18,14 +18,15 @@
 - v2.2 · Sector filters and median comparisons excluding the selected issuer.
 - v2.3 · CEO terms and changes between release dates.
 - v2.4 · Rolling issuer scores and 95% Wilson intervals on floor attainment.
+- v2.5 · Registry-wide daily discovery and two issuer-specific extraction adapters.
 
 ## Upcoming milestones
 
 Dates are targets, contingent on evidence and testing.
 
-- Phase 2 · 25 December 2026 – 9 January 2027. Next comes multi-company automation.
+- Phase 2 · 25 December 2026 – 9 January 2027. Automated discovery covers all 20 registered issuers.
 - Phase 3 · 10 January – 3 February. Validate transcript analysis and track management commitments against subsequent disclosures.
 - Phase 4 · 4–16 February. Test whether forecasting reliability predicts risk-adjusted returns using point-in-time data and controls for bias. Report null findings.
 - Phase 5 · 17 February – 15 March. Research exports, watchlists, screening, alerts and an API.
 
-Each company needs comparable initial guidance and reported results before inclusion. The daily SEC job supports Uber extraction and Lyft detection only.
+Each company needs comparable initial guidance and reported results before inclusion. The daily SEC job extracts Uber and Lyft and flags other issuers for manual review.

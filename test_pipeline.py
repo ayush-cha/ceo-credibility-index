@@ -44,10 +44,10 @@ class PipelineTests(unittest.TestCase):
         return report(self.db, 'UBER')[0]
 
     def test_isolation(self):
-        self.add('LYFT', cik='0001759509')
+        self.add('AMD', cik='0000002488')
         self.add()
-        process(self.db, 'LYFT', lambda url: self.fail('unexpected download'))
-        self.assertEqual(report(self.db, 'LYFT')[0]['status'], 'review')
+        process(self.db, 'AMD', lambda url: self.fail('unexpected download'))
+        self.assertEqual(report(self.db, 'AMD')[0]['status'], 'review')
         self.assertEqual(report(self.db, 'UBER')[0]['status'], 'new')
         self.assertEqual(self.db.execute("SELECT COUNT(*) FROM observations WHERE ticker='UBER'").fetchone()[0], 22)
 
@@ -156,3 +156,27 @@ class PipelineTests(unittest.TestCase):
         process(self.db, 'UBER', fail)
         self.assertEqual(report(self.db, 'UBER')[0]['status'], 'retry')
         self.assertEqual(self.run_extract()['status'], 'pending')
+
+
+LYFT_RELEASE = b"""Lyft, Inc. Fourth Quarter 2026 Outlook
+Gross Bookings of approximately $5.74 billion to $5.94 billion,
+Financial and Operational Results Three Months Ended September 30, 2026
+June 30, 2026 September 30, 2025 (in millions, except for percentages)
+Active Riders 31.6 Rides 273.5 Gross Bookings $ 5,616.9 $ 5,504.2 $ 4,780.4"""
+
+
+class LyftTests(unittest.TestCase):
+    def test_annual_table(self):
+        from extract import extract_lyft
+        body = LYFT_RELEASE.replace(b'Fourth Quarter 2026', b"Q1'27").replace(
+            b'Ended September 30, 2026', b'Ended Year Ended December 31, Dec. 31, 2026')
+        guide, actual = extract_lyft(body)
+        self.assertEqual((guide[0], actual[0]), ('2027Q1','2026Q4'))
+        self.assertEqual(guide[3:5], (5740,5940))
+        self.assertEqual(actual[5],5616.9)
+
+    def test_reject_invalid_lyft(self):
+        from extract import extract_lyft
+        for word in [b'Lyft', b'September 30, 2026', b'in millions', b'5.74', b'billion']:
+            with self.assertRaises(ValueError):
+                extract_lyft(LYFT_RELEASE.replace(word, b'unknown'))

@@ -7,7 +7,7 @@ from pathlib import Path
 import sqlite3
 
 from edgar import discover, get
-from extract import exhibit_url, extract
+from extract import exhibit_url, ADAPTERS
 from storage import COMPANIES, connect, revalidate, assessment
 
 
@@ -19,12 +19,12 @@ def process(db, ticker, fetch=get):
     for acc, filed, form, url in queue:
         link = digest = None
         try:
-            if form != "8-K" or COMPANIES[ticker]["adapter"] != "uber":
+            if form != "8-K" or COMPANIES[ticker]["adapter"] not in ADAPTERS:
                 raise ValueError("Amendment or issuer without a reviewed parser")
             link = exhibit_url(url, fetch(url))
             body = fetch(link)
             digest = hashlib.sha256(body).hexdigest()
-            rows = extract(body)
+            rows = ADAPTERS[COMPANIES[ticker]["adapter"]](body)
             status, note = assessment(db, ticker, acc, filed, rows)
             with db:
                 db.executemany("INSERT INTO candidates VALUES (?,?,?,?,?,?,?,?,?,?)",

@@ -58,7 +58,7 @@ jobs:
           path: .local
           github-token: ${{ github.token }}
           run-id: ${{ steps.previous.outputs.run }}
-      - name: Discover filings and validate Uber
+      - name: Check all registered issuers and validate Uber and Lyft
         id: scan
         if: steps.config.outputs.enabled == 'true'
         env:
@@ -76,9 +76,7 @@ jobs:
           include-hidden-files: true
           path: |
             .local/study.sqlite
-            .local/daily.json
-            .local/UBER.json
-            .local/LYFT.json
+            .local/*.json
           retention-days: 30
           if-no-files-found: error
       - name: Flag workflow failures

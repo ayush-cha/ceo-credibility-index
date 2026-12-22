@@ -1,4 +1,4 @@
-"""Strict adapter for Uber's quarterly earnings Exhibit 99.1."""
+"""Strict adapters for Uber and Lyft quarterly earnings Exhibit 99.1."""
 from decimal import Decimal
 from html.parser import HTMLParser
 import re
@@ -83,3 +83,39 @@ def extract(body):
         rows.append((reported, metric, "actual", None, None,
                      int(a[2].replace(",", "")), "reported", a[0]))
     return rows
+
+
+def extract_lyft(body):
+    doc = Exhibit()
+    doc.feed(body.decode("utf8"))
+    text = " ".join(" ".join(doc.parts).split())
+    if not re.search(r"\bLyft,? Inc\b", text, re.I):
+        raise ValueError("Wrong release identity")
+    guide = one(r"\b(?:(First|Second|Third|Fourth) Quarter (20\d\d)|Q([1-4])['’](\d\d)) Outlook\b",
+                text, "Lyft outlook")
+    if guide[1]:
+        q = "first second third fourth".split().index(guide[1].lower()) + 1
+        year = int(guide[2])
+    else:
+        q, year = int(guide[3]), 2000 + int(guide[4])
+    prev = q-1 or 4
+    y = year - int(q == 1)
+    dates = ("March 31", "June 30", "September 30", r"Dec(?:ember|\.) 31")
+    header = one(r"Financial and Operational Results (?:through the Fourth Quarter of \d{4} )?"
+                 r"Three Months Ended (?:Year Ended December 31, )?"
+                 + dates[prev-1] + rf", {y} [^()]+ \(in millions, except for percentages\)",
+                 text, "Lyft current quarter first")
+    outlook = text[guide.end():header.start()]
+    m = one(r"Gross Bookings of (?:approximately )?\$ *(\d+(?:\.\d+)?) billion "
+            r"to \$ *(\d+(?:\.\d+)?) billion\b", outlook, "Lyft bookings outlook")
+    lo, hi = [Decimal(v)*1000 for v in m.groups()]
+    if not 0 < lo < hi < 10**12 or any(v != int(v) for v in (lo, hi)):
+        raise ValueError("Invalid USD million range")
+    table = text[header.end():header.end()+700]
+    actual = one(r"Gross Bookings \$ *([1-9]\d{0,2}(?:,\d{3})+\.\d) \$", table, "Lyft bookings")
+    return [(f"{year}Q{q}", "Gross Bookings", "guidance", int(lo), int(hi), None, "direct range", m[0]),
+            (f"{y}Q{prev}", "Gross Bookings", "actual", None, None,
+             float(actual[1].replace(",", "")), "reported", actual[0])]
+
+
+ADAPTERS = {"uber": extract, "lyft": extract_lyft}

@@ -4,7 +4,7 @@ How closely do quarterly results track the ranges companies originally gave inve
 
 [Company leaderboard](https://ayush-cha.github.io/ceo-credibility-index/compare.html) · [Uber vs Lyft](https://ayush-cha.github.io/ceo-credibility-index/compare.html#UBER-LYFT) · [Uber dashboard](https://ayush-cha.github.io/ceo-credibility-index/) · [Methodology](METHODOLOGY.md) · [Roadmap](ROADMAP.md)
 
-Version 2.4.0 covers 101 reviewed observations for 20 companies as of 16 December 2026. The comparison page uses four consecutive reported quarters per issuer and a single metric per company. Each record links the original outlook and its reported result. Use the group CSV for independent checks. Filter by sector or select a pair to see the current CEO term, dated sources and leadership changes between guidance and results.
+Version 2.5.0 covers 101 reviewed observations for 20 companies as of 16 December 2026. The comparison page uses four consecutive reported quarters per issuer and a single metric per company. Each record links the original outlook and its reported result. Use the group CSV for independent checks. Filter by sector or select a pair to see the current CEO term, dated sources and leadership changes between guidance and results.
 
 | Comparison | Companies | Scope |
 |---|---|---|
@@ -18,7 +18,7 @@ The default Uber study includes both Gross Bookings and Adjusted EBITDA over ele
 
 [Set up daily checks or run locally](PIPELINE.md) · [Verification snapshot](data/sec-checks.csv)
 
-Daily checks extract Uber releases and detect Lyft filings. The remaining 18 companies are reviewed manually. Select **Latest · Q3 2026** to see how Gross Bookings fell inside guidance while adjusted EBITDA exceeded the translated upper bound by $3 million.
+Daily SEC checks screen all 20 companies for Item 2.02 filings. Uber and Lyft have automatic extraction. The other 18 require manual extraction. Every score change requires review. Select **Latest · Q3 2026** to see how Gross Bookings fell inside guidance while adjusted EBITDA exceeded the translated upper bound by $3 million.
 
 ## 2026 update
 
