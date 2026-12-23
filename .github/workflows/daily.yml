@@ -58,7 +58,7 @@ jobs:
           path: .local
           github-token: ${{ github.token }}
           run-id: ${{ steps.previous.outputs.run }}
-      - name: Check all registered issuers and validate Uber and Lyft
+      - name: Check registered issuers and report discovery coverage
         id: scan
         if: steps.config.outputs.enabled == 'true'
         env:

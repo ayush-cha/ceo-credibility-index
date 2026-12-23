@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.5.1 · 2026-12-23
+
+Daily summaries preserve workspace failures and distinguish successful, failed and deferred filing checks.
+
 ## 2.5.0 · 2026-12-22
 
 Daily Item 2.02 checks cover all 20 companies. Lyft gross bookings extraction preserves tenths of a million and validates the first quarterly column. All candidates stay separate from published scores.

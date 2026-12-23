@@ -23,9 +23,9 @@ def save(folder, filename, data):
 
 
 def run(folder, fetch=get):
-    folder.mkdir(parents=True, exist_ok=True)
     audit = dict(started=datetime.now(timezone.utc).isoformat(), issuers={}, errors=[], changes=[])
     try:
+        folder.mkdir(parents=True, exist_ok=True)
         path = folder / "study.sqlite"
         before = {}
         if path.exists():
@@ -35,7 +35,7 @@ def run(folder, fetch=get):
         with closing(connect(path)) as db:
             for ticker, company in COMPANIES.items():
                 mode = "extract" if company["adapter"] else "detect"
-                result = dict(mode=mode, added=0, checked=False)
+                result = dict(mode=mode, added=0, checked=False, counts=None, latest=None)
                 audit["issuers"][ticker] = result
                 network_failure = False
                 try:
@@ -48,9 +48,9 @@ def run(folder, fetch=get):
                     # Avoid recording request headers or raw response bodies.
                     audit["errors"].append(f"{ticker} discovery failed ({type(exc).__name__})")
                 records = report(db, ticker)
-                save(folder, ticker + ".json", records)
                 result["counts"] = dict(Counter(f["status"] for f in records))
                 result["latest"] = records[0]["filed"] if records else None
+                save(folder, ticker + ".json", records)
                 for f in records:
                     if f["status"] in ("review", "retry") and mode == "extract":
                         audit["errors"].append(f"{ticker} {f['accession']} {f['status']} ({f['note']})")
@@ -61,7 +61,17 @@ def run(folder, fetch=get):
     except (sqlite3.Error, OSError, ValueError, KeyError) as exc:
         audit["errors"].append(f"Workspace failure ({type(exc).__name__})")
     audit["finished"] = datetime.now(timezone.utc).isoformat()
-    save(folder, "daily.json", audit)
+    attempted = audit["issuers"]
+    audit["coverage"] = dict(
+        total=len(COMPANIES),
+        checked=sum(r["checked"] for r in attempted.values()),
+        failed=[t for t, r in attempted.items() if not r["checked"]],
+        deferred=[t for t in COMPANIES if t not in attempted],
+    )
+    try:
+        save(folder, "daily.json", audit)
+    except OSError as exc:
+        audit["errors"].append(f"Could not save daily.json ({type(exc).__name__})")
     return audit
 
 
@@ -70,10 +80,17 @@ def main():
     if not agent.isascii() or not agent.isprintable() or not re.search(r"\S+@\S+\.\S+", agent):
         raise SystemExit("Configure SEC_USER_AGENT with an identifying contact email.")
     audit = run(Path(".local"))
-    lines = ["## Daily SEC review", ""]
+    coverage = audit["coverage"]
+    lines = ["## Daily SEC review", "",
+             f"Discovery checked {coverage['checked']}/{coverage['total']} issuers.",
+             "Failed checks — " + (", ".join(coverage["failed"]) or "none"),
+             "Deferred — " + (", ".join(coverage["deferred"]) or "none"), ""]
+
     for ticker, r in audit["issuers"].items():
         status = "checked" if r["checked"] else "check failed"
-        counts = ", ".join(f"{n} {s}" for s, n in r["counts"].items()) or "no filings"
+        counts = "counts unavailable"
+        if r["counts"] is not None:
+            counts = ", ".join(f"{n} {s}" for s, n in r["counts"].items()) or "no filings"
         lines.append(f"- {ticker} ({r['mode']}, {status}) — {r['added']} added, "
                      f"{counts}. Latest filing {r['latest'] or 'unavailable'}.")
     if audit["changes"]:
@@ -87,8 +104,12 @@ def main():
     lines.extend("- " + error for error in audit["errors"])
     print("\n".join(lines))
     if os.getenv("GITHUB_STEP_SUMMARY"):
-        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf8") as f:
-            print("\n".join(lines), file=f)
+        try:
+            with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf8") as f:
+                print("\n".join(lines), file=f)
+        except OSError as exc:
+            print(f"Could not write GitHub summary ({type(exc).__name__})")
+            return 2
     return 2 if audit["errors"] else 0
 
 

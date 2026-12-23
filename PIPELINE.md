@@ -80,3 +80,7 @@ For a local pass, set the same environment variable and run `python daily.py`. L
 Daily SEC review posts GitHub Actions notices for new filings and changed statuses. It compares the retained database before refreshing the reviewed ledger. The first scan or an expired workspace can show all discovered filings. Unchanged pending records generate no repeated notices. Unresolved exceptions keep the run red until resolved.
 
 Errors appear as Actions annotations and in the run summary. Failed steps also trigger a workflow error, including failures before the scan. To receive failure notifications outside the run page, enable GitHub Actions notifications in your own GitHub preferences. Delivery depends on your GitHub settings. No external messaging integration is configured.
+
+## Reading coverage
+
+The daily summary and daily.json count successful SEC feed checks. Failed checks name issuers whose discovery did not finish. Deferred issuers were never attempted. An issuer can pass discovery and still have an extraction or report write error. Check the errors section even when coverage is complete. If daily.json cannot be written, use the run log for the current attempt.

@@ -1,3 +1,5 @@
+import io
+import sqlite3
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -73,3 +75,46 @@ class DailyTests(unittest.TestCase):
         audit = run(self.folder, lambda url: b'bad' if url.endswith('release.htm') else self.fetch(url))
         self.assertIn('review', audit['errors'][0])
         self.assertTrue(audit['issuers']['LYFT']['checked'])
+
+    def summary(self, audit):
+        with patch.dict('os.environ', {'SEC_USER_AGENT': 'Test test@example.org'}, clear=True), \
+                patch('daily.run', return_value=audit), patch('sys.stdout', new_callable=io.StringIO) as output:
+            self.assertEqual(main(), 2 if audit['errors'] else 0)
+            return output.getvalue()
+
+    def test_failed_workspace_write(self):
+        (self.folder / 'UBER.json.tmp').mkdir()
+        audit = run(self.folder, self.fetch)
+        self.assertEqual(json.loads((self.folder/'daily.json').read_text()), audit)
+        summary = self.summary(audit)
+        self.assertIn('Workspace failure (IsADirectoryError)', summary)
+        self.assertIn('1 pending', summary)
+        self.assertIn('Deferred — LYFT', summary)
+
+    def test_db_and_audit_write_failure(self):
+        with patch('daily.report', side_effect=sqlite3.OperationalError('private')), \
+                patch('daily.save', side_effect=PermissionError('private')):
+            audit = run(self.folder, self.fetch)
+        summary = self.summary(audit)
+        self.assertIn('Workspace failure (OperationalError)', summary)
+        self.assertIn('Could not save daily.json (PermissionError)', summary)
+        self.assertIn('counts unavailable', summary)
+        self.assertNotIn('private', summary)
+
+    def test_partial_discovery(self):
+        def fail_second(url):
+            if '1759509' in url:
+                raise TimeoutError()
+            return self.fetch(url)
+        audit = run(self.folder, fail_second)
+        self.assertEqual(audit['coverage'], dict(total=len(COMPANIES), checked=1,
+                                                failed=['LYFT'], deferred=list(COMPANIES)[2:]))
+        summary = self.summary(audit)
+        self.assertIn(f'checked 1/{len(COMPANIES)} issuers', summary)
+        self.assertIn('Failed checks — LYFT', summary)
+        self.assertIn('Deferred — ' + ', '.join(list(COMPANIES)[2:]), summary)
+
+    def test_complete_discovery(self):
+        summary = self.summary(run(self.folder, self.fetch))
+        self.assertIn(f'checked {len(COMPANIES)}/{len(COMPANIES)} issuers', summary)
+        self.assertIn('Deferred — none', summary)
