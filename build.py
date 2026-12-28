@@ -30,7 +30,16 @@ def render():
     template = (ROOT / 'template.html').read_text(encoding='utf8')
     from layout import layout
     page = template.replace('__ROWS__', json.dumps(rows)).replace('__RESEARCH__', json.dumps(research(rows)))
-    return layout(page, 'index.html')
+    return layout(page, 'uber.html')
+
+
+def render_research():
+    from peers import profiles
+    records = profiles()
+    for record in records:
+        record['history'] = [r for r in load(record['ticker']) if r['metric'] == record['metric']]
+    payload = json.dumps(records, separators=(',', ':')).replace('<', r'\u003c')
+    return (ROOT/'research.html.in').read_text(encoding='utf8').replace('DATASET', payload)
 
 
 if __name__ == '__main__':
@@ -38,4 +47,5 @@ if __name__ == '__main__':
     from language import render_language
     (ROOT / "language.html").write_text(render_language(), encoding="utf8")
     (ROOT / "compare.html").write_text(render_peers(), encoding="utf8")
-    (ROOT / 'index.html').write_text(render(), encoding='utf8')
+    (ROOT / 'index.html').write_text(render_research(), encoding='utf8')
+    (ROOT / 'uber.html').write_text(render(), encoding='utf8')

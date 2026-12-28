@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.0.3 · 2026-12-28
+
+Use the original dark company research preview as the homepage. Retain the full Uber research dashboard, leaderboard and language pilot.
+
+
 ## 3.0.2 · 2026-12-28
 
 Restore the original Uber study as the homepage and apply a shared dark theme to research, comparisons and CEO language. Keep existing Uber links working. No changes to financial inputs, transcripts or scoring.

@@ -5,7 +5,7 @@ from build import ROOT, load
 
 def verify(page, width):
     page.set_viewport_size({'width': width, 'height': 900})
-    page.goto((ROOT / 'index.html').as_uri())
+    page.goto((ROOT / 'uber.html').as_uri())
     for metric in ('', 'Gross Bookings', 'Adjusted EBITDA'):
         for year in ('', '2024', '2025', '2026', '2026Q3'):
             page.select_option('#metric', metric)
@@ -110,6 +110,27 @@ def verify_language(page, width):
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
 
 
+def verify_research(page, width):
+    page.set_viewport_size({'width':width, 'height':975})
+    page.goto((ROOT/'index.html').as_uri())
+    assert page.locator('#list button').count() == 20
+    assert page.locator('#stats strong').first.inner_text() == '88.7'
+    assert page.locator('#graph circle').count() == 11
+    assert page.locator('#ledger a').count() == 22
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    page.select_option('#range','4')
+    assert page.locator('#ledger tr').count() == 4
+    if width > 800:
+        page.fill('#search','Micron')
+        page.locator('#list button').click()
+    else:
+        page.select_option('#mobile','MU')
+    assert page.locator('#stats strong').first.inner_text() == '63.4'
+    with page.expect_download() as download:
+        page.click('#download')
+    assert download.value.suggested_filename == 'MU-guidance.csv'
+
+
 if __name__ == '__main__':
     with sync_playwright() as p:
         browser = p.chromium.launch()
@@ -117,6 +138,7 @@ if __name__ == '__main__':
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
         for width in (1440, 1101, 768, 390, 320):
+            verify_research(page, width)
             verify(page, width)
             verify_peers(page, width)
             verify_language(page, width)

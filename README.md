@@ -2,11 +2,11 @@
 
 How closely do quarterly results track the ranges companies originally gave investors?
 
-[Company leaderboard](https://ayush-cha.github.io/ceo-credibility-index/compare.html) · [Uber vs Lyft](https://ayush-cha.github.io/ceo-credibility-index/compare.html#UBER-LYFT) · [Uber dashboard](https://ayush-cha.github.io/ceo-credibility-index/) · [Methodology](METHODOLOGY.md) · [Roadmap](ROADMAP.md)
+[Company leaderboard](https://ayush-cha.github.io/ceo-credibility-index/compare.html) · [Uber vs Lyft](https://ayush-cha.github.io/ceo-credibility-index/compare.html#UBER-LYFT) · [Company research](https://ayush-cha.github.io/ceo-credibility-index/) · [Uber dashboard](https://ayush-cha.github.io/ceo-credibility-index/uber.html) · [Methodology](METHODOLOGY.md) · [Roadmap](ROADMAP.md)
 [Management language pilot](https://ayush-cha.github.io/ceo-credibility-index/language.html) · [Method and limitations](LANGUAGE.md)
 
 
-Version 3.0.2 covers 103 reviewed observations for 20 companies as of 16 December 2026. The comparison page uses four consecutive reported quarters per issuer and a single metric per company. Each record links the original outlook and its reported result. Use the group CSV for independent checks. Filter by sector or select a pair to see the current CEO term, dated sources and leadership changes between guidance and results.
+Version 3.0.3 covers 103 reviewed observations for 20 companies as of 16 December 2026. The comparison page uses four consecutive reported quarters per issuer and a single metric per company. Each record links the original outlook and its reported result. Use the group CSV for independent checks. Filter by sector or select a pair to see the current CEO term, dated sources and leadership changes between guidance and results.
 
 | Comparison | Companies | Scope |
 |---|---|---|
@@ -68,7 +68,7 @@ The project measures company-level guidance during Dara Khosrowshahi's tenure. I
 - `data/uber.csv` contains the reviewed source observations.
 - `build.py` validates the fixed study window, dates, domains and numeric ranges, then calculates row-level outcomes.
 - `template.html` holds the responsive interface and JavaScript calculations for the selected rows.
-- `index.html` is the generated standalone site.
+- `index.html` uses the primary metric and last four reviewed quarters for scores. The chart period changes only the chart, table and export. Open `uber.html` for the full dual-metric Uber study.
 - `test_build.py` covers boundary cases, error signs, study totals, chart bounds, release continuity and build reproducibility.
 
 For a new company, document comparable metrics and the time window first. Adapt the validation rules, chart bounds, company labels and regression tests before rebuilding. This first version uses hand-checked release figures. It does not automatically extract claims from transcripts.

@@ -60,7 +60,7 @@ class GuidanceTest(unittest.TestCase):
         self.assertNotIn('Accuracy index', html)
 
     def test_static_build_matches_source(self):
-        self.assertEqual((ROOT / 'index.html').read_text(encoding='utf8'), render())
+        self.assertEqual((ROOT / 'uber.html').read_text(encoding='utf8'), render())
 
 
 if __name__ == '__main__':
@@ -70,9 +70,15 @@ if __name__ == '__main__':
 class ResearchNavigationTests(unittest.TestCase):
     def test_research_navigation(self):
         from layout import PAGES
+        from build import render_research
+        self.assertEqual((ROOT/'index.html').read_text(), render_research())
         for page, _ in PAGES:
             html = (ROOT/page).read_text()
             self.assertIn(f'href="{page}" aria-current="page"', html)
+            if page == 'index.html':
+                for href, _ in PAGES:
+                    self.assertIn(f'href="{href}"',html)
+                continue
             self.assertIn('color-scheme:dark', html)
             for href, label in PAGES:
                 self.assertIn(f'href="{href}"', html)

@@ -57,7 +57,7 @@ article+article .mini .bar{background:#2a4766;border-color:#8abafa}
 .flag{color:#ffd099;background:#392b1d;border-color:var(--gold)}
 .key,#chart .bar i{background:var(--sea)}.key.q,#chart .bar b{background:var(--gold)}
 #mode{letter-spacing:0;text-transform:none;font:14px Arial}
-@media(max-width:900px){
+@media(max-width:1080px){
   header .topline{gap:10px;padding-top:14px}
   .topline nav{order:3;width:100%;justify-content:flex-start;gap:22px}
   .topline nav a{height:42px}.topline small{display:none}
@@ -66,7 +66,7 @@ article+article .mini .bar{background:#2a4766;border-color:#8abafa}
 @media(max-width:560px){
   .topline .brand{font-size:14px;gap:6px}.brand svg{width:21px}
   .topline button{font:12px Arial;padding:6px 8px}
-  .topline nav{gap:15px}.topline nav a{font-size:12px}
+  .topline nav{gap:6px 18px;flex-wrap:wrap}.topline nav a{font-size:12px}
   .parts div{padding:8px}.analysis .rating{border-right:0}
   .stats b{font-size:22px}td,th{font-size:12px}
 }

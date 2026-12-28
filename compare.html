@@ -87,7 +87,7 @@ article+article .mini .bar{background:#2a4766;border-color:#8abafa}
 .flag{color:#ffd099;background:#392b1d;border-color:var(--gold)}
 .key,#chart .bar i{background:var(--sea)}.key.q,#chart .bar b{background:var(--gold)}
 #mode{letter-spacing:0;text-transform:none;font:14px Arial}
-@media(max-width:900px){
+@media(max-width:1080px){
   header .topline{gap:10px;padding-top:14px}
   .topline nav{order:3;width:100%;justify-content:flex-start;gap:22px}
   .topline nav a{height:42px}.topline small{display:none}
@@ -96,7 +96,7 @@ article+article .mini .bar{background:#2a4766;border-color:#8abafa}
 @media(max-width:560px){
   .topline .brand{font-size:14px;gap:6px}.brand svg{width:21px}
   .topline button{font:12px Arial;padding:6px 8px}
-  .topline nav{gap:15px}.topline nav a{font-size:12px}
+  .topline nav{gap:6px 18px;flex-wrap:wrap}.topline nav a{font-size:12px}
   .parts div{padding:8px}.analysis .rating{border-right:0}
   .stats b{font-size:22px}td,th{font-size:12px}
 }
@@ -109,7 +109,7 @@ a[target="_blank"]::after{content:"";display:inline-block;margin-left:5px;width:
 <header><div class="topline">
     <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true">
     <path stroke="#61e2bf" stroke-width="5" d="M4 27V17M14 27V11M24 27V4"/></svg>CEO Credibility Index</div>
-    <nav aria-label="Research"><a href="index.html">Uber research</a><a href="compare.html" aria-current="page">Leaderboard</a><a href="language.html">CEO language</a></nav><small>Research · v3.0.2</small></div></header>
+    <nav aria-label="Research"><a href="index.html">Company research</a><a href="uber.html">Uber research</a><a href="compare.html" aria-current="page">Leaderboard</a><a href="language.html">CEO language</a></nav><small>Research · v3.0.3</small></div></header>
 <main>
 <div class="cap">Guidance research &nbsp; / &nbsp; 16 Dec 2026</div>
 <h1>Company leaderboard</h1>
@@ -128,7 +128,7 @@ a[target="_blank"]::after{content:"";display:inline-block;margin-left:5px;width:
 <p>All distances are percentages of midpoint. Each component converts distance d to 100 × 5 / (5 + d). Delivery averages the credits for individual forecasts. Other components convert the sample statistic once. The weights and scale are research choices. A score needs two distinct quarters. The flag for repeated large beats requires two distinct quarters at least five percentage points of midpoint above the upper bound. It does not imply intent.</p>
 <p>The interval estimates how often results reach the guidance floor, assuming independent quarters with a stable success rate. Four reports give limited precision. Correlated results can widen uncertainty.</p>
 <p>CEO dates are a reviewed snapshot through 16 December 2026. The current term starts at appointment or reinstatement. Earlier terms count separately. Leadership dates preserve the precision of the source. A change identifies the officeholders on the two release dates. Forecasts belong to management collectively and remain in the company score.</p><p>Scores describe forecast ranges. They cannot establish CEO intent or predict returns. Four quarters provide limited evidence. Compare the source releases for acquisitions, currency effects and accounting changes. Peer gaps use the median quality score of other companies in the same sector and measure. One peer gives a direct comparison. Sector labels are research groupings. Equal ranking values share a place. <a href="https://github.com/ayush-cha/ceo-credibility-index/blob/main/METHODOLOGY.md">Full methodology</a></p></details>
-<footer>v3.0.2 · Daily SEC filing checks for 20 companies. Automated extraction for Uber and Lyft. All additions require review.</footer>
+<footer>v3.0.3 · Daily SEC filing checks for 20 companies. Automated extraction for Uber and Lyft. All additions require review.</footer>
 </main>
 <script>
 function breakdown(x){
