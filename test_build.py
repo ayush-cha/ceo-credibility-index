@@ -60,7 +60,11 @@ class GuidanceTest(unittest.TestCase):
         self.assertNotIn('Accuracy index', html)
 
     def test_static_build_matches_source(self):
-        self.assertEqual((ROOT / 'index.html').read_text(encoding='utf8'), render())
+        self.assertEqual((ROOT / 'uber.html').read_text(encoding='utf8'), render())
+
+    def test_explorer_snapshot(self):
+        from build import render_explorer
+        self.assertEqual((ROOT / 'index.html').read_text(encoding='utf8'), render_explorer())
 
 
 if __name__ == '__main__':

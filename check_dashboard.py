@@ -5,7 +5,7 @@ from build import ROOT, load
 
 def verify(page, width):
     page.set_viewport_size({'width': width, 'height': 900})
-    page.goto((ROOT / 'index.html').as_uri())
+    page.goto((ROOT / 'uber.html').as_uri())
     for metric in ('', 'Gross Bookings', 'Adjusted EBITDA'):
         for year in ('', '2024', '2025', '2026', '2026Q3'):
             page.select_option('#metric', metric)
@@ -110,6 +110,31 @@ def verify_language(page, width):
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
 
 
+def verify_explorer(page, width):
+    page.set_viewport_size({'width':width,'height':900})
+    page.goto((ROOT / 'index.html').as_uri())
+    assert 'Uber Technologies' in page.inner_text('h1')
+    page.click('.solid')
+    assert 'LYFT' in page.inner_text('#pair')
+    page.keyboard.press('Escape')
+    page.click('.search')
+    page.fill('#find','micron')
+    page.keyboard.press('Enter')
+    assert '63.4' in page.inner_text('.summary')
+    page.click('.solid')
+    page.select_option('#peer','NVDA')
+    assert 'NVDA' in page.inner_text('#pair')
+    page.keyboard.press('Escape')
+    page.click('.buttons button')
+    with page.expect_download() as download:
+        page.click('#modal .solid')
+    assert download.value.suggested_filename=='MU-guidance.csv'
+    page.keyboard.press('Escape')
+    page.evaluate("go('SNOW')")
+    assert 'No product revenue peer' in page.inner_text('.title')
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+
+
 if __name__ == '__main__':
     with sync_playwright() as p:
         browser = p.chromium.launch()
@@ -117,6 +142,7 @@ if __name__ == '__main__':
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
         for width in (1440, 1101, 768, 390, 320):
+            verify_explorer(page, width)
             verify(page, width)
             verify_peers(page, width)
             verify_language(page, width)

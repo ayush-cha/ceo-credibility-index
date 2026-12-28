@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.0.1 · 2026-12-28
+
+Publish the searchable company explorer with peer comparisons, plain-language score explanations, linked disclosures and CSV downloads. Keep the original Uber dashboard at uber.html.
+
 ## 3.0.0 · 2026-12-28
 
 Add the management language dashboard with five linked calls (2.6), outlook classification (2.7), historical rates (2.8), and a two-call agreement check (2.9). Extend AMD and Meta by one quarter each. Keep language signals outside the guidance score.

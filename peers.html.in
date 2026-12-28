@@ -29,7 +29,7 @@ tr:last-child td{border:0}.highlight{background:#eef8f6}.track{display:inline-bl
 .trendline{display:grid;grid-template-columns:5em 1fr 3em;gap:8px;align-items:center;font-size:12px;margin:7px 0}
 .trendline i{background:#dbe6ec}.trendline em{display:block;height:8px;background:#107869}
 </style>
-<header><nav><span>CEO Credibility Index</span><a href="index.html">Uber research dashboard ↗</a></nav></header>
+<header><nav><span>CEO Credibility Index</span><a href="index.html">Company explorer ↗</a></nav></header>
 <main>
 <div class="cap">Guidance research &nbsp; / &nbsp; 16 Dec 2026</div>
 <h1>Company leaderboard</h1><a href="language.html">Explore CEO language →</a>
