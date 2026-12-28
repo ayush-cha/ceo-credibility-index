@@ -1,0 +1,76 @@
+/* Shared terminal palette and compact navigation across the three research views. */
+body{
+  color-scheme:dark;
+  --ink:#edf3fa;--sea:#61e2bf;--green:var(--sea);--gold:#ffbe73;
+  --line:#273342;--edge:var(--line);--muted:#a0b0c3;--surface:#111922;--raised:#17222f;
+  background:#0a1017;color:var(--ink);font:14px/1.5 Arial,sans-serif;font-variant-numeric:tabular-nums
+}
+header{background:#101720;border-bottom:1px solid var(--line)}
+header .topline,main{width:min(1240px,93%);padding:0;margin:auto}
+header .topline{display:flex;align-items:center;gap:38px;min-height:66px;flex-wrap:wrap}
+.topline .brand{display:flex;align-items:center;gap:12px;font:bold 17px Arial;letter-spacing:-.45px}
+.brand svg{width:27px;height:28px}
+.topline nav{width:auto;min-height:0;padding:0;display:flex;gap:25px;margin:0;align-self:stretch;flex-wrap:nowrap}
+.topline nav a{color:#b2c0d1;display:flex;align-items:center;font:14px Arial;text-decoration:none;border-bottom:2px solid transparent;padding-top:2px}
+.topline a[aria-current],.topline a:hover{border-color:var(--sea);color:var(--sea)}
+.topline button,.topline small{margin-left:auto;font:12px monospace}
+.topline small{letter-spacing:.6px;text-transform:uppercase}
+main{padding:28px 0}main:has(.intro){padding-top:0}
+.intro{padding:27px 0 21px}
+h1{font:600 clamp(29px,3vw,37px)/1.15 Arial;letter-spacing:-1.3px}
+h2{font-size:18px}h3{font-size:17px}
+.label,.cap,.eyebrow,label{color:var(--muted);font:bold 11px/1.5 Arial;letter-spacing:1.15px}
+.label,.cap{color:var(--gold)}
+a,.link,td button,.lead summary{color:var(--sea)}
+small,p,footer,.sub,.parts small,.stats small,.analysis small,.stats>div:first-child small{color:var(--muted)}
+button,select,dialog{color:var(--ink);border:1px solid #304052;background:var(--raised);border-radius:6px}
+button:hover,select:hover{border-color:#6885a4}
+button[aria-pressed=true]{color:var(--sea);background:#163532;border-color:#356b60}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+dialog::backdrop{background:#04070db5}
+.panel,.analysis,.stats,.box,article,details,main>section:not(.analysis),.grid section{
+  background:var(--surface);border-color:var(--line);border-radius:9px;box-shadow:none
+}
+.analysis .rating{background:#122329;border-right:1px solid #2c454d}
+.rating .eyebrow,.rating small{color:#bed3d6}
+#grade,.score,.Inside,.eyebrow span{color:var(--sea)}
+#classify,.Above,.handoff,.miss{color:var(--gold)}
+.Below{color:#ff958f}.period i{background:#456482}
+.period:last-child i,.period:hover i,.trendline em,.track i{background:var(--sea)}
+.parts div,.lead,.trend,.stats>div,.stats>div:first-child{background:var(--surface);color:var(--ink)}
+.parts div{border:1px solid var(--line);padding:10px 15px}
+.parts b{font-size:19px;letter-spacing:-.4px}
+.parts small{font-size:12px}
+.stats b{font-size:26px}.stats>div:first-child b{color:var(--sea)}
+.axis{border-color:#304052}.dot{border-color:var(--surface)}
+.col:hover,.col.chosen{background:#729cc516}.chart .bar{opacity:.31;border:0}
+.details{border-top:2px solid var(--sea)}.detailrow,td,th{border-color:var(--line)}
+.details b,td:not(:first-child){font-variant-numeric:tabular-nums}
+th,.lead,.trend{background:var(--raised);color:#b9c9db}
+td,th{font-size:13px}td button,.link{background:transparent}
+tr.active,.highlight,.hit,.note{background:#15332f}.hit{color:var(--sea)}
+tbody tr:hover{background:#1c2c3d}
+.trendline i,.track,#chart .bar{background:#29384a}
+.mini .bar{background:#23574f;border-color:var(--sea)}
+article+article .mini .bar{background:#2a4766;border-color:#8abafa}
+.mini .negative{background:#5d432c!important;border-color:var(--gold)!important}
+.flag{color:#ffd099;background:#392b1d;border-color:var(--gold)}
+.key,#chart .bar i{background:var(--sea)}.key.q,#chart .bar b{background:var(--gold)}
+#mode{letter-spacing:0;text-transform:none;font:14px Arial}
+@media(max-width:900px){
+  header .topline{gap:10px;padding-top:14px}
+  .topline nav{order:3;width:100%;justify-content:flex-start;gap:22px}
+  .topline nav a{height:42px}.topline small{display:none}
+  .intro{padding-top:20px}
+}
+@media(max-width:560px){
+  .topline .brand{font-size:14px;gap:6px}.brand svg{width:21px}
+  .topline button{font:12px Arial;padding:6px 8px}
+  .topline nav{gap:15px}.topline nav a{font-size:12px}
+  .parts div{padding:8px}.analysis .rating{border-right:0}
+  .stats b{font-size:22px}td,th{font-size:12px}
+}
+.box th,.box td{padding:11px 9px}
+.box .track{width:66px}
+.box th{font-size:12px}
+a[target="_blank"]::after{content:"";display:inline-block;margin-left:5px;width:9px;height:9px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 10L10 2M3 2H10V9' fill='none' stroke='%2361e2bf' stroke-width='1.5'/%3E%3C/svg%3E")}

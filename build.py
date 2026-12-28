@@ -28,16 +28,9 @@ def load(ticker="UBER"):
 def render():
     rows = load()
     template = (ROOT / 'template.html').read_text(encoding='utf8')
-    return template.replace('__ROWS__', json.dumps(rows)).replace('__RESEARCH__', json.dumps(research(rows)))
-
-
-def render_explorer():
-    from peers import profiles
-    companies = profiles()
-    for company in companies:
-        company['history'] = [r for r in load(company['ticker']) if r['metric'] == company['metric']]
-    data = json.dumps(companies, separators=(',', ':')).replace('<', r'\u003c')
-    return (ROOT / 'explorer.html.in').read_text(encoding='utf8').replace('DATASET', data)
+    from layout import layout
+    page = template.replace('__ROWS__', json.dumps(rows)).replace('__RESEARCH__', json.dumps(research(rows)))
+    return layout(page, 'index.html')
 
 
 if __name__ == '__main__':
@@ -45,5 +38,4 @@ if __name__ == '__main__':
     from language import render_language
     (ROOT / "language.html").write_text(render_language(), encoding="utf8")
     (ROOT / "compare.html").write_text(render_peers(), encoding="utf8")
-    (ROOT / 'index.html').write_text(render_explorer(), encoding='utf8')
-    (ROOT / 'uber.html').write_text(render(), encoding='utf8')
+    (ROOT / 'index.html').write_text(render(), encoding='utf8')

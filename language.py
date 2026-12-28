@@ -94,7 +94,9 @@ def analysis():
 
 def render_language():
     payload = json.dumps(analysis(),separators=(',',':')).replace('<',r'\u003c')
-    return (ROOT/'language.html.in').read_text().replace('__DATA__',payload)
+    from layout import layout
+    page = (ROOT/'language.html.in').read_text().replace('__DATA__',payload)
+    return layout(page, 'language.html')
 
 
 if __name__ == '__main__':

@@ -17,8 +17,88 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;p
 .scroll{overflow:auto}#audit{min-width:485px}#matrix td{text-align:center}#matrix th{text-align:center}#matrix th:first-child{text-align:left}
 .hit{background:#e5f4ef;color:#006654;font-weight:700}.miss{color:#975013;font-weight:650}
 @media(max-width:780px){.grid{grid-template-columns:1fr}td,th{padding:8px 3px}#matrix{font-size:13px}#matrix th{font-size:11px}}
+/* Shared terminal palette and compact navigation across the three research views. */
+body{
+  color-scheme:dark;
+  --ink:#edf3fa;--sea:#61e2bf;--green:var(--sea);--gold:#ffbe73;
+  --line:#273342;--edge:var(--line);--muted:#a0b0c3;--surface:#111922;--raised:#17222f;
+  background:#0a1017;color:var(--ink);font:14px/1.5 Arial,sans-serif;font-variant-numeric:tabular-nums
+}
+header{background:#101720;border-bottom:1px solid var(--line)}
+header .topline,main{width:min(1240px,93%);padding:0;margin:auto}
+header .topline{display:flex;align-items:center;gap:38px;min-height:66px;flex-wrap:wrap}
+.topline .brand{display:flex;align-items:center;gap:12px;font:bold 17px Arial;letter-spacing:-.45px}
+.brand svg{width:27px;height:28px}
+.topline nav{width:auto;min-height:0;padding:0;display:flex;gap:25px;margin:0;align-self:stretch;flex-wrap:nowrap}
+.topline nav a{color:#b2c0d1;display:flex;align-items:center;font:14px Arial;text-decoration:none;border-bottom:2px solid transparent;padding-top:2px}
+.topline a[aria-current],.topline a:hover{border-color:var(--sea);color:var(--sea)}
+.topline button,.topline small{margin-left:auto;font:12px monospace}
+.topline small{letter-spacing:.6px;text-transform:uppercase}
+main{padding:28px 0}main:has(.intro){padding-top:0}
+.intro{padding:27px 0 21px}
+h1{font:600 clamp(29px,3vw,37px)/1.15 Arial;letter-spacing:-1.3px}
+h2{font-size:18px}h3{font-size:17px}
+.label,.cap,.eyebrow,label{color:var(--muted);font:bold 11px/1.5 Arial;letter-spacing:1.15px}
+.label,.cap{color:var(--gold)}
+a,.link,td button,.lead summary{color:var(--sea)}
+small,p,footer,.sub,.parts small,.stats small,.analysis small,.stats>div:first-child small{color:var(--muted)}
+button,select,dialog{color:var(--ink);border:1px solid #304052;background:var(--raised);border-radius:6px}
+button:hover,select:hover{border-color:#6885a4}
+button[aria-pressed=true]{color:var(--sea);background:#163532;border-color:#356b60}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+dialog::backdrop{background:#04070db5}
+.panel,.analysis,.stats,.box,article,details,main>section:not(.analysis),.grid section{
+  background:var(--surface);border-color:var(--line);border-radius:9px;box-shadow:none
+}
+.analysis .rating{background:#122329;border-right:1px solid #2c454d}
+.rating .eyebrow,.rating small{color:#bed3d6}
+#grade,.score,.Inside,.eyebrow span{color:var(--sea)}
+#classify,.Above,.handoff,.miss{color:var(--gold)}
+.Below{color:#ff958f}.period i{background:#456482}
+.period:last-child i,.period:hover i,.trendline em,.track i{background:var(--sea)}
+.parts div,.lead,.trend,.stats>div,.stats>div:first-child{background:var(--surface);color:var(--ink)}
+.parts div{border:1px solid var(--line);padding:10px 15px}
+.parts b{font-size:19px;letter-spacing:-.4px}
+.parts small{font-size:12px}
+.stats b{font-size:26px}.stats>div:first-child b{color:var(--sea)}
+.axis{border-color:#304052}.dot{border-color:var(--surface)}
+.col:hover,.col.chosen{background:#729cc516}.chart .bar{opacity:.31;border:0}
+.details{border-top:2px solid var(--sea)}.detailrow,td,th{border-color:var(--line)}
+.details b,td:not(:first-child){font-variant-numeric:tabular-nums}
+th,.lead,.trend{background:var(--raised);color:#b9c9db}
+td,th{font-size:13px}td button,.link{background:transparent}
+tr.active,.highlight,.hit,.note{background:#15332f}.hit{color:var(--sea)}
+tbody tr:hover{background:#1c2c3d}
+.trendline i,.track,#chart .bar{background:#29384a}
+.mini .bar{background:#23574f;border-color:var(--sea)}
+article+article .mini .bar{background:#2a4766;border-color:#8abafa}
+.mini .negative{background:#5d432c!important;border-color:var(--gold)!important}
+.flag{color:#ffd099;background:#392b1d;border-color:var(--gold)}
+.key,#chart .bar i{background:var(--sea)}.key.q,#chart .bar b{background:var(--gold)}
+#mode{letter-spacing:0;text-transform:none;font:14px Arial}
+@media(max-width:900px){
+  header .topline{gap:10px;padding-top:14px}
+  .topline nav{order:3;width:100%;justify-content:flex-start;gap:22px}
+  .topline nav a{height:42px}.topline small{display:none}
+  .intro{padding-top:20px}
+}
+@media(max-width:560px){
+  .topline .brand{font-size:14px;gap:6px}.brand svg{width:21px}
+  .topline button{font:12px Arial;padding:6px 8px}
+  .topline nav{gap:15px}.topline nav a{font-size:12px}
+  .parts div{padding:8px}.analysis .rating{border-right:0}
+  .stats b{font-size:22px}td,th{font-size:12px}
+}
+.box th,.box td{padding:11px 9px}
+.box .track{width:66px}
+.box th{font-size:12px}
+a[target="_blank"]::after{content:"";display:inline-block;margin-left:5px;width:9px;height:9px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 10L10 2M3 2H10V9' fill='none' stroke='%2361e2bf' stroke-width='1.5'/%3E%3C/svg%3E")}
+
 </style>
-<header><nav><span>CEO Credibility Index</span><div><a href="index.html">Overview</a> &nbsp; <a href="compare.html">Leaderboard</a></div></nav></header>
+<header><div class="topline">
+    <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true">
+    <path stroke="#61e2bf" stroke-width="5" d="M4 27V17M14 27V11M24 27V4"/></svg>CEO Credibility Index</div>
+    <nav aria-label="Research"><a href="index.html">Uber research</a><a href="compare.html">Leaderboard</a><a href="language.html" aria-current="page">CEO language</a></nav><small>Research · v3.0.2</small></div></header>
 <main><div class="cap">Management research &nbsp; / &nbsp; Language pilot</div>
 <h1>How CEOs describe the future</h1>
 <p>Explore firm and qualified statements in five earnings calls. Only the CEO’s opening remarks are included. These signals have no effect on guidance scores.</p>
@@ -42,7 +122,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;p
 <details><summary>Method and limitations</summary><p>We screened CEO introductions for selected English words, then used AI to assign a contextual reference label to each match. Other includes historical descriptions, values and statements without a forecast. The chart divides each count by all sentences, including those outside the screen.</p>
 <p>The multinomial naive Bayes model learns from the cue words and reference labels in three earlier calls. It can miss context, negation, and forecasts without trigger words. Short remarks produce volatile rates. These figures cannot establish honesty, personal confidence or future returns.</p>
 <a href="https://github.com/ayush-cha/ceo-credibility-index/blob/main/LANGUAGE.md">Read the protocol</a></details>
-<small>CEO Credibility Index · v3.0.0 · Research snapshot · 28 December 2026</small></main>
+<small>CEO Credibility Index · v3.0.2 · Research snapshot · 28 December 2026</small></main>
 <script>
 const data={"calls":[{"ticker":"UBER","quarter":"2026Q1","url":"https://s23.q4cdn.com/407969754/files/doc_financials/2026/q1/Uber-Q1-26-Earnings-Call-Transcript.pdf","page":3,"words":381,"sentences":20,"cues":{"2":["strong"],"4":["strong"],"7":["strong"],"11":["strong"],"13":["strong"],"16":["believe","strong","will"],"20":["clear","momentum"]},"split":"train","labels":{"2":"other","4":"other","7":"other","11":"other","13":"other","16":"qualified","20":"other"},"date":"2026-05-06","predictions":{"2":"other","4":"other","7":"other","11":"other","13":"other","16":"qualified","20":"other"},"counts":{"other":6,"qualified":1},"previous":null},{"ticker":"UBER","quarter":"2026Q3","url":"https://s23.q4cdn.com/407969754/files/doc_events/2026/Nov/04/Uber-Q3-Earnings-Call-Transcript.pdf","page":3,"words":475,"sentences":27,"cues":{"2":["strong"],"5":["strong","negation"],"7":["strong"],"10":["approximately"],"14":["excited"],"15":["approximately","expect"],"17":["clear","momentum"]},"split":"test","labels":{"2":"other","5":"other","7":"other","10":"other","14":"other","15":"qualified","17":"other"},"date":"2026-11-04","predictions":{"2":"other","5":"other","7":"other","10":"other","14":"other","15":"qualified","17":"other"},"counts":{"other":6,"qualified":1},"previous":"2026Q1"},{"ticker":"META","quarter":"2026Q1","url":"https://s21.q4cdn.com/399680738/files/doc_financials/2026/q1/META-Q1-2026-Earnings-Call-Transcript.pdf","page":1,"words":1435,"sentences":62,"cues":{"2":["strong"],"4":["strong"],"6":["momentum","strong"],"15":["strong"],"16":["around"],"20":["think"],"21":["believe","will"],"22":["will","negation"],"24":["believe"],"27":["believe","will"],"28":["early"],"32":["will"],"34":["will"],"35":["will"],"36":["clear"],"37":["expect","will"],"40":["confidence"],"43":["expect","will"],"47":["think"],"49":["excited"],"50":["excited"],"53":["would"],"55":["around"],"57":["think","will"]},"split":"train","labels":{"2":"other","4":"other","6":"other","15":"other","16":"other","20":"qualified","21":"qualified","22":"firm","24":"qualified","27":"qualified","28":"other","32":"firm","34":"firm","35":"firm","36":"other","37":"qualified","40":"firm","43":"qualified","47":"qualified","49":"other","50":"other","53":"other","55":"other","57":"qualified"},"date":"2026-04-29","predictions":{"2":"other","4":"other","6":"other","15":"other","16":"other","20":"qualified","21":"qualified","22":"firm","24":"qualified","27":"qualified","28":"other","32":"firm","34":"firm","35":"firm","36":"other","37":"qualified","40":"firm","43":"qualified","47":"qualified","49":"other","50":"other","53":"other","55":"other","57":"qualified"},"counts":{"other":11,"qualified":8,"firm":5},"previous":null},{"ticker":"META","quarter":"2026Q2","url":"https://s21.q4cdn.com/399680738/files/doc_financials/2026/q2/META-Q2-2026-Earnings-Call-Transcript.pdf","page":1,"words":1932,"sentences":93,"cues":{"3":["strong"],"10":["will"],"11":["strong"],"12":["strong"],"16":["will"],"17":["potentially"],"19":["strong"],"20":["optimistic"],"23":["will"],"27":["around"],"36":["excited"],"39":["expect","will"],"40":["strong"],"43":["strong"],"45":["expect"],"46":["think"],"48":["will"],"51":["excited"],"52":["think"],"55":["strong"],"56":["excited"],"61":["will","negation"],"63":["expect","will"],"64":["will"],"67":["expect"],"68":["expect"],"70":["will"],"76":["early","strong"],"78":["optimistic"],"86":["think"],"87":["strong","think","will"],"90":["will"]},"split":"train","labels":{"3":"other","10":"firm","11":"other","12":"other","16":"firm","17":"qualified","19":"other","20":"other","23":"firm","27":"other","36":"other","39":"qualified","40":"other","43":"other","45":"qualified","46":"qualified","48":"firm","51":"other","52":"qualified","55":"other","56":"other","61":"firm","63":"qualified","64":"firm","67":"qualified","68":"qualified","70":"firm","76":"other","78":"other","86":"other","87":"qualified","90":"firm"},"date":"2026-07-29","predictions":{"3":"other","10":"firm","11":"other","12":"other","16":"firm","17":"qualified","19":"other","20":"other","23":"firm","27":"other","36":"other","39":"qualified","40":"other","43":"other","45":"qualified","46":"qualified","48":"firm","51":"other","52":"qualified","55":"other","56":"other","61":"firm","63":"qualified","64":"firm","67":"qualified","68":"qualified","70":"firm","76":"other","78":"other","86":"qualified","87":"qualified","90":"firm"},"counts":{"other":15,"firm":8,"qualified":9},"previous":"2026Q1"},{"ticker":"META","quarter":"2026Q3","url":"https://s21.q4cdn.com/399680738/files/content_files/META-Q3-2026-Earnings-Call-Transcript.pdf","page":1,"words":1982,"sentences":94,"cues":{"4":["strong"],"13":["strong"],"15":["strong"],"16":["strong"],"19":["believe"],"24":["will"],"25":["will"],"26":["clear"],"29":["expect"],"31":["believe"],"32":["believe"],"33":["believe"],"34":["think","will"],"35":["possible"],"36":["expect","will"],"37":["will"],"38":["should","will"],"39":["expect","will"],"41":["will"],"42":["will"],"46":["expect","will"],"47":["likely","think","will"],"49":["believe"],"50":["possible"],"54":["will"],"58":["expect"],"65":["plan","will"],"66":["will"],"68":["will"],"70":["will"],"71":["expect","will"],"74":["believe"],"76":["expect","will"],"78":["believe","will"],"79":["around","expect"],"86":["will"],"88":["believe"],"89":["think"],"92":["around"]},"split":"test","labels":{"4":"other","13":"other","15":"other","16":"other","19":"other","24":"firm","25":"qualified","26":"other","29":"qualified","31":"other","32":"other","33":"other","34":"qualified","35":"other","36":"qualified","37":"firm","38":"qualified","39":"qualified","41":"firm","42":"firm","46":"qualified","47":"qualified","49":"other","50":"other","54":"qualified","58":"qualified","65":"firm","66":"qualified","68":"firm","70":"firm","71":"qualified","74":"other","76":"qualified","78":"qualified","79":"qualified","86":"firm","88":"other","89":"other","92":"other"},"date":"2026-10-21","predictions":{"4":"other","13":"other","15":"other","16":"other","19":"qualified","24":"firm","25":"firm","26":"other","29":"qualified","31":"qualified","32":"qualified","33":"qualified","34":"qualified","35":"other","36":"qualified","37":"firm","38":"firm","39":"qualified","41":"firm","42":"firm","46":"qualified","47":"qualified","49":"qualified","50":"other","54":"firm","58":"qualified","65":"firm","66":"firm","68":"firm","70":"firm","71":"qualified","74":"qualified","76":"qualified","78":"qualified","79":"qualified","86":"firm","88":"qualified","89":"qualified","92":"other"},"counts":{"other":16,"firm":8,"qualified":15},"previous":"2026Q2"}],"matrix":{"firm":{"firm":8,"qualified":0,"other":0},"qualified":{"firm":4,"qualified":12,"other":0},"other":{"firm":0,"qualified":8,"other":14}}}, $=id=>document.getElementById(id), groups=['firm','qualified','other'];
 const notes={
@@ -55,7 +135,7 @@ const notes={
 let ticker=location.hash==='#META'?'META':'UBER';
 function show(){
  const r=data.calls.find(x=>x.ticker===ticker && x.quarter===$('call').value);
- $('source').innerHTML=`<a href="${r.url}#page=${r.page}" target="_blank" rel="noopener">Open transcript ↗</a> · ${r.date} · ${r.sentences} sentences · ${Object.keys(r.cues).length} screened in · ${r.split==='test'?'Test':'Training'} call`;
+ $('source').innerHTML=`<a href="${r.url}#page=${r.page}" target="_blank" rel="noopener">Open transcript</a> · ${r.date} · ${r.sentences} sentences · ${Object.keys(r.cues).length} screened in · ${r.split==='test'?'Test':'Training'} call`;
  $('context').textContent=notes[ticker+r.quarter];
  $('evidence').innerHTML=Object.entries(r.cues).map(([i,v])=>{
  const miss=r.labels[i]!==r.predictions[i];

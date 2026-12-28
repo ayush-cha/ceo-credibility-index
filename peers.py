@@ -50,13 +50,11 @@ def benchmark(records):
     return records
 
 
-def profiles():
-    from build import load
-    return benchmark([attach(sample(t, load(t))) for t in COMPANIES])
-
-
 def render_peers():
     import json
-    records = profiles()
+    from build import load
+    records = benchmark([attach(sample(t,load(t))) for t in COMPANIES])
     encoded = json.dumps(records, separators=(',', ':')).replace('<', r'\u003c')
-    return (ROOT/'peers.html.in').read_text(encoding='utf8').replace('__DATA__',encoded)
+    from layout import layout
+    page = (ROOT/'peers.html.in').read_text(encoding='utf8').replace('__DATA__',encoded)
+    return layout(page, 'compare.html')

@@ -17,8 +17,9 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;p
 .scroll{overflow:auto}#audit{min-width:485px}#matrix td{text-align:center}#matrix th{text-align:center}#matrix th:first-child{text-align:left}
 .hit{background:#e5f4ef;color:#006654;font-weight:700}.miss{color:#975013;font-weight:650}
 @media(max-width:780px){.grid{grid-template-columns:1fr}td,th{padding:8px 3px}#matrix{font-size:13px}#matrix th{font-size:11px}}
+__THEME__
 </style>
-<header><nav><span>CEO Credibility Index</span><div><a href="index.html">Overview</a> &nbsp; <a href="compare.html">Leaderboard</a></div></nav></header>
+__HEADER__
 <main><div class="cap">Management research &nbsp; / &nbsp; Language pilot</div>
 <h1>How CEOs describe the future</h1>
 <p>Explore firm and qualified statements in five earnings calls. Only the CEO’s opening remarks are included. These signals have no effect on guidance scores.</p>
@@ -42,7 +43,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;p
 <details><summary>Method and limitations</summary><p>We screened CEO introductions for selected English words, then used AI to assign a contextual reference label to each match. Other includes historical descriptions, values and statements without a forecast. The chart divides each count by all sentences, including those outside the screen.</p>
 <p>The multinomial naive Bayes model learns from the cue words and reference labels in three earlier calls. It can miss context, negation, and forecasts without trigger words. Short remarks produce volatile rates. These figures cannot establish honesty, personal confidence or future returns.</p>
 <a href="https://github.com/ayush-cha/ceo-credibility-index/blob/main/LANGUAGE.md">Read the protocol</a></details>
-<small>CEO Credibility Index · v3.0.0 · Research snapshot · 28 December 2026</small></main>
+<small>CEO Credibility Index · v3.0.2 · Research snapshot · 28 December 2026</small></main>
 <script>
 const data=__DATA__, $=id=>document.getElementById(id), groups=['firm','qualified','other'];
 const notes={
@@ -55,7 +56,7 @@ const notes={
 let ticker=location.hash==='#META'?'META':'UBER';
 function show(){
  const r=data.calls.find(x=>x.ticker===ticker && x.quarter===$('call').value);
- $('source').innerHTML=`<a href="${r.url}#page=${r.page}" target="_blank" rel="noopener">Open transcript ↗</a> · ${r.date} · ${r.sentences} sentences · ${Object.keys(r.cues).length} screened in · ${r.split==='test'?'Test':'Training'} call`;
+ $('source').innerHTML=`<a href="${r.url}#page=${r.page}" target="_blank" rel="noopener">Open transcript</a> · ${r.date} · ${r.sentences} sentences · ${Object.keys(r.cues).length} screened in · ${r.split==='test'?'Test':'Training'} call`;
  $('context').textContent=notes[ticker+r.quarter];
  $('evidence').innerHTML=Object.entries(r.cues).map(([i,v])=>{
  const miss=r.labels[i]!==r.predictions[i];

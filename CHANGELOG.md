@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.0.2 · 2026-12-28
+
+Restore the original Uber study as the homepage and apply a shared dark theme to research, comparisons and CEO language. Keep existing Uber links working. No changes to financial inputs, transcripts or scoring.
+
 ## 3.0.1 · 2026-12-28
 
 Publish the searchable company explorer with peer comparisons, plain-language score explanations, linked disclosures and CSV downloads. Keep the original Uber dashboard at uber.html.
