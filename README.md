@@ -3,8 +3,10 @@
 How closely do quarterly results track the ranges companies originally gave investors?
 
 [Company leaderboard](https://ayush-cha.github.io/ceo-credibility-index/compare.html) · [Uber vs Lyft](https://ayush-cha.github.io/ceo-credibility-index/compare.html#UBER-LYFT) · [Uber dashboard](https://ayush-cha.github.io/ceo-credibility-index/) · [Methodology](METHODOLOGY.md) · [Roadmap](ROADMAP.md)
+[Management language pilot](https://ayush-cha.github.io/ceo-credibility-index/language.html) · [Method and limitations](LANGUAGE.md)
 
-Version 2.5.0 covers 101 reviewed observations for 20 companies as of 16 December 2026. The comparison page uses four consecutive reported quarters per issuer and a single metric per company. Each record links the original outlook and its reported result. Use the group CSV for independent checks. Filter by sector or select a pair to see the current CEO term, dated sources and leadership changes between guidance and results.
+
+Version 3.0.0 covers 103 reviewed observations for 20 companies as of 16 December 2026. The comparison page uses four consecutive reported quarters per issuer and a single metric per company. Each record links the original outlook and its reported result. Use the group CSV for independent checks. Filter by sector or select a pair to see the current CEO term, dated sources and leadership changes between guidance and results.
 
 | Comparison | Companies | Scope |
 |---|---|---|

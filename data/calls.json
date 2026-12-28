@@ -1,0 +1,534 @@
+[
+  {
+    "ticker": "UBER",
+    "quarter": "2026Q1",
+    "url": "https://s23.q4cdn.com/407969754/files/doc_financials/2026/q1/Uber-Q1-26-Earnings-Call-Transcript.pdf",
+    "page": 3,
+    "words": 381,
+    "sentences": 20,
+    "cues": {
+      "2": [
+        "strong"
+      ],
+      "4": [
+        "strong"
+      ],
+      "7": [
+        "strong"
+      ],
+      "11": [
+        "strong"
+      ],
+      "13": [
+        "strong"
+      ],
+      "16": [
+        "believe",
+        "strong",
+        "will"
+      ],
+      "20": [
+        "clear",
+        "momentum"
+      ]
+    },
+    "split": "train",
+    "labels": {
+      "2": "other",
+      "4": "other",
+      "7": "other",
+      "11": "other",
+      "13": "other",
+      "16": "qualified",
+      "20": "other"
+    }
+  },
+  {
+    "ticker": "UBER",
+    "quarter": "2026Q3",
+    "url": "https://s23.q4cdn.com/407969754/files/doc_events/2026/Nov/04/Uber-Q3-Earnings-Call-Transcript.pdf",
+    "page": 3,
+    "words": 475,
+    "sentences": 27,
+    "cues": {
+      "2": [
+        "strong"
+      ],
+      "5": [
+        "strong",
+        "negation"
+      ],
+      "7": [
+        "strong"
+      ],
+      "10": [
+        "approximately"
+      ],
+      "14": [
+        "excited"
+      ],
+      "15": [
+        "approximately",
+        "expect"
+      ],
+      "17": [
+        "clear",
+        "momentum"
+      ]
+    },
+    "split": "test",
+    "labels": {
+      "2": "other",
+      "5": "other",
+      "7": "other",
+      "10": "other",
+      "14": "other",
+      "15": "qualified",
+      "17": "other"
+    }
+  },
+  {
+    "ticker": "META",
+    "quarter": "2026Q1",
+    "url": "https://s21.q4cdn.com/399680738/files/doc_financials/2026/q1/META-Q1-2026-Earnings-Call-Transcript.pdf",
+    "page": 1,
+    "words": 1435,
+    "sentences": 62,
+    "cues": {
+      "2": [
+        "strong"
+      ],
+      "4": [
+        "strong"
+      ],
+      "6": [
+        "momentum",
+        "strong"
+      ],
+      "15": [
+        "strong"
+      ],
+      "16": [
+        "around"
+      ],
+      "20": [
+        "think"
+      ],
+      "21": [
+        "believe",
+        "will"
+      ],
+      "22": [
+        "will",
+        "negation"
+      ],
+      "24": [
+        "believe"
+      ],
+      "27": [
+        "believe",
+        "will"
+      ],
+      "28": [
+        "early"
+      ],
+      "32": [
+        "will"
+      ],
+      "34": [
+        "will"
+      ],
+      "35": [
+        "will"
+      ],
+      "36": [
+        "clear"
+      ],
+      "37": [
+        "expect",
+        "will"
+      ],
+      "40": [
+        "confidence"
+      ],
+      "43": [
+        "expect",
+        "will"
+      ],
+      "47": [
+        "think"
+      ],
+      "49": [
+        "excited"
+      ],
+      "50": [
+        "excited"
+      ],
+      "53": [
+        "would"
+      ],
+      "55": [
+        "around"
+      ],
+      "57": [
+        "think",
+        "will"
+      ]
+    },
+    "split": "train",
+    "labels": {
+      "2": "other",
+      "4": "other",
+      "6": "other",
+      "15": "other",
+      "16": "other",
+      "20": "qualified",
+      "21": "qualified",
+      "22": "firm",
+      "24": "qualified",
+      "27": "qualified",
+      "28": "other",
+      "32": "firm",
+      "34": "firm",
+      "35": "firm",
+      "36": "other",
+      "37": "qualified",
+      "40": "firm",
+      "43": "qualified",
+      "47": "qualified",
+      "49": "other",
+      "50": "other",
+      "53": "other",
+      "55": "other",
+      "57": "qualified"
+    }
+  },
+  {
+    "ticker": "META",
+    "quarter": "2026Q2",
+    "url": "https://s21.q4cdn.com/399680738/files/doc_financials/2026/q2/META-Q2-2026-Earnings-Call-Transcript.pdf",
+    "page": 1,
+    "words": 1932,
+    "sentences": 93,
+    "cues": {
+      "3": [
+        "strong"
+      ],
+      "10": [
+        "will"
+      ],
+      "11": [
+        "strong"
+      ],
+      "12": [
+        "strong"
+      ],
+      "16": [
+        "will"
+      ],
+      "17": [
+        "potentially"
+      ],
+      "19": [
+        "strong"
+      ],
+      "20": [
+        "optimistic"
+      ],
+      "23": [
+        "will"
+      ],
+      "27": [
+        "around"
+      ],
+      "36": [
+        "excited"
+      ],
+      "39": [
+        "expect",
+        "will"
+      ],
+      "40": [
+        "strong"
+      ],
+      "43": [
+        "strong"
+      ],
+      "45": [
+        "expect"
+      ],
+      "46": [
+        "think"
+      ],
+      "48": [
+        "will"
+      ],
+      "51": [
+        "excited"
+      ],
+      "52": [
+        "think"
+      ],
+      "55": [
+        "strong"
+      ],
+      "56": [
+        "excited"
+      ],
+      "61": [
+        "will",
+        "negation"
+      ],
+      "63": [
+        "expect",
+        "will"
+      ],
+      "64": [
+        "will"
+      ],
+      "67": [
+        "expect"
+      ],
+      "68": [
+        "expect"
+      ],
+      "70": [
+        "will"
+      ],
+      "76": [
+        "early",
+        "strong"
+      ],
+      "78": [
+        "optimistic"
+      ],
+      "86": [
+        "think"
+      ],
+      "87": [
+        "strong",
+        "think",
+        "will"
+      ],
+      "90": [
+        "will"
+      ]
+    },
+    "split": "train",
+    "labels": {
+      "3": "other",
+      "10": "firm",
+      "11": "other",
+      "12": "other",
+      "16": "firm",
+      "17": "qualified",
+      "19": "other",
+      "20": "other",
+      "23": "firm",
+      "27": "other",
+      "36": "other",
+      "39": "qualified",
+      "40": "other",
+      "43": "other",
+      "45": "qualified",
+      "46": "qualified",
+      "48": "firm",
+      "51": "other",
+      "52": "qualified",
+      "55": "other",
+      "56": "other",
+      "61": "firm",
+      "63": "qualified",
+      "64": "firm",
+      "67": "qualified",
+      "68": "qualified",
+      "70": "firm",
+      "76": "other",
+      "78": "other",
+      "86": "other",
+      "87": "qualified",
+      "90": "firm"
+    }
+  },
+  {
+    "ticker": "META",
+    "quarter": "2026Q3",
+    "url": "https://s21.q4cdn.com/399680738/files/content_files/META-Q3-2026-Earnings-Call-Transcript.pdf",
+    "page": 1,
+    "words": 1982,
+    "sentences": 94,
+    "cues": {
+      "4": [
+        "strong"
+      ],
+      "13": [
+        "strong"
+      ],
+      "15": [
+        "strong"
+      ],
+      "16": [
+        "strong"
+      ],
+      "19": [
+        "believe"
+      ],
+      "24": [
+        "will"
+      ],
+      "25": [
+        "will"
+      ],
+      "26": [
+        "clear"
+      ],
+      "29": [
+        "expect"
+      ],
+      "31": [
+        "believe"
+      ],
+      "32": [
+        "believe"
+      ],
+      "33": [
+        "believe"
+      ],
+      "34": [
+        "think",
+        "will"
+      ],
+      "35": [
+        "possible"
+      ],
+      "36": [
+        "expect",
+        "will"
+      ],
+      "37": [
+        "will"
+      ],
+      "38": [
+        "should",
+        "will"
+      ],
+      "39": [
+        "expect",
+        "will"
+      ],
+      "41": [
+        "will"
+      ],
+      "42": [
+        "will"
+      ],
+      "46": [
+        "expect",
+        "will"
+      ],
+      "47": [
+        "likely",
+        "think",
+        "will"
+      ],
+      "49": [
+        "believe"
+      ],
+      "50": [
+        "possible"
+      ],
+      "54": [
+        "will"
+      ],
+      "58": [
+        "expect"
+      ],
+      "65": [
+        "plan",
+        "will"
+      ],
+      "66": [
+        "will"
+      ],
+      "68": [
+        "will"
+      ],
+      "70": [
+        "will"
+      ],
+      "71": [
+        "expect",
+        "will"
+      ],
+      "74": [
+        "believe"
+      ],
+      "76": [
+        "expect",
+        "will"
+      ],
+      "78": [
+        "believe",
+        "will"
+      ],
+      "79": [
+        "around",
+        "expect"
+      ],
+      "86": [
+        "will"
+      ],
+      "88": [
+        "believe"
+      ],
+      "89": [
+        "think"
+      ],
+      "92": [
+        "around"
+      ]
+    },
+    "split": "test",
+    "labels": {
+      "4": "other",
+      "13": "other",
+      "15": "other",
+      "16": "other",
+      "19": "other",
+      "24": "firm",
+      "25": "qualified",
+      "26": "other",
+      "29": "qualified",
+      "31": "other",
+      "32": "other",
+      "33": "other",
+      "34": "qualified",
+      "35": "other",
+      "36": "qualified",
+      "37": "firm",
+      "38": "qualified",
+      "39": "qualified",
+      "41": "firm",
+      "42": "firm",
+      "46": "qualified",
+      "47": "qualified",
+      "49": "other",
+      "50": "other",
+      "54": "qualified",
+      "58": "qualified",
+      "65": "firm",
+      "66": "qualified",
+      "68": "firm",
+      "70": "firm",
+      "71": "qualified",
+      "74": "other",
+      "76": "qualified",
+      "78": "qualified",
+      "79": "qualified",
+      "86": "firm",
+      "88": "other",
+      "89": "other",
+      "92": "other"
+    }
+  }
+]

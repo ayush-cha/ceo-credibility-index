@@ -9,6 +9,12 @@
 - v1.8 · Forecast direction, dispersion and minimum-history rules.
 - v1.9 · Responsive research dashboard and browser checks.
 
+## Phase 3 · pilot through v3.0
+
+- v2.6–v2.9 · Five sourced calls, CEO language classification, historical rates and internal evaluation.
+- v3.0 · Management language dashboard. See LANGUAGE.md for coverage and limitations.
+- Next · v3.1 commitment extraction.
+
 ## Phase 2 · completed through v2.5
 
 - v1.9.1 · Five reviewed company histories and decimal precision.

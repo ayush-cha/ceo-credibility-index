@@ -33,5 +33,7 @@ def render():
 
 if __name__ == '__main__':
     from peers import render_peers
+    from language import render_language
+    (ROOT / "language.html").write_text(render_language(), encoding="utf8")
     (ROOT / "compare.html").write_text(render_peers(), encoding="utf8")
     (ROOT / 'index.html').write_text(render(), encoding='utf8')

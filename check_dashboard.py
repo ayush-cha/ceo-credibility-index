@@ -93,6 +93,23 @@ def verify_peers(page,width):
         page.click('#csv')
     assert len(download.value.path().read_text().splitlines())==9
 
+def verify_language(page, width):
+    page.set_viewport_size({'width':width,'height':900})
+    page.goto((ROOT/'language.html').as_uri())
+    assert page.locator('.bar').count()==2
+    assert 'Q2 transcript unavailable' in page.inner_text('#change')
+    assert page.locator('#source a').get_attribute('href').endswith('.pdf#page=3')
+    page.click('#META')
+    assert page.locator('.bar').count()==3
+    assert page.locator('#evidence tr').count()==39
+    page.check('#diff')
+    assert 0 < page.locator('#evidence tr').count() < 39
+    page.select_option('#mode','predictions')
+    page.select_option('#call','2026Q1')
+    assert 'Training call' in page.inner_text('#source')
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+
+
 if __name__ == '__main__':
     with sync_playwright() as p:
         browser = p.chromium.launch()
@@ -102,5 +119,6 @@ if __name__ == '__main__':
         for width in (1440, 1101, 768, 390, 320):
             verify(page, width)
             verify_peers(page, width)
+            verify_language(page, width)
         assert not errors, errors
         browser.close()

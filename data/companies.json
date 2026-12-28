@@ -47,7 +47,7 @@
     "adapter": null,
     "ledger": "amd.csv",
     "ir_host": "ir.amd.com",
-    "first": "2025Q4",
+    "first": "2025Q3",
     "last": "2026Q3",
     "metrics": [
       "Revenue"
@@ -75,7 +75,7 @@
     "adapter": null,
     "ledger": "meta.csv",
     "ir_host": "investor.atmeta.com",
-    "first": "2025Q4",
+    "first": "2025Q3",
     "last": "2026Q3",
     "metrics": [
       "Revenue"
