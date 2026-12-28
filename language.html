@@ -93,12 +93,99 @@ article+article .mini .bar{background:#2a4766;border-color:#8abafa}
 .box .track{width:66px}
 .box th{font-size:12px}
 a[target="_blank"]::after{content:"";display:inline-block;margin-left:5px;width:9px;height:9px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 10L10 2M3 2H10V9' fill='none' stroke='%2361e2bf' stroke-width='1.5'/%3E%3C/svg%3E")}
+#site{display:flex;align-items:center;gap:14px;background:#101720;border-bottom:1px solid #25303c;padding:0 2%;height:68px;font:bold 17px Arial;letter-spacing:-.4px;color:#edf2f7}
+#site nav{display:flex;align-items:center;gap:26px;margin:0 0 0 4%;padding:0;height:100%;width:auto;min-height:0;flex-wrap:nowrap;line-height:normal}
+#site nav a{color:#98a8ba;text-decoration:none;letter-spacing:0;font:14px Arial;white-space:nowrap}
+#site nav a:hover{text-decoration:underline}
+#site nav a[aria-current]{color:#5de0bf;border-bottom:2px solid #5de0bf;line-height:66px}
+#site svg{flex-shrink:0;vertical-align:baseline}
+#site .push{color:#98a8ba;font:12px monospace;letter-spacing:0;margin-left:auto}
+@media(max-width:1100px){#site .push{display:none}}
+@media(max-width:800px){
+ #site{height:auto;flex-wrap:wrap;padding:15px 4% 0}
+ #site nav{margin:0;width:100%;height:auto;gap:12px;justify-content:flex-start}
+ #site nav a{font-size:12px}
+ #site nav a[aria-current]{line-height:34px}
+ html{-webkit-text-size-adjust:100%}
+ main{width:92%;padding:16px 0}
+ .wrap main{width:100%;padding:16px 4%}
+ main h1{font-size:24px;letter-spacing:-1px;line-height:1.2}
+ main h2{font-size:17px}
+ main p,main .sub,main select,main button{font-size:13px;line-height:1.45}
+ main select,main button:not(.col,.period){min-height:38px}
+ .chartscroll #graph{min-width:0}
+ .chartscroll{overflow:visible}
+ .head #company{width:100%}
+ .wrap main{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px}
+ .wrap main>*{grid-column:1/-1;min-width:0}
+ .wrap main>#mobile{grid-column:1;grid-row:1;width:100%;min-width:0}
+ .wrap main>.head{display:contents}
+ .wrap #download{grid-column:2;grid-row:1;margin-bottom:19px;padding:8px 10px}
+ .wrap #company{grid-column:1/-1;line-height:1.5}
+ .wrap #company h1{margin-bottom:5px}
+ .controls,#comparison .controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;align-items:end}
+ .controls label,.controls select,.controls button{width:100%;min-width:0}
+ .controls button,.controls select{padding:8px;font-size:13px;height:40px}
+ .grid>section,main>section:not(.table,.analysis),article{padding:14px}
+ .grid>section,.grid>aside,article{min-width:0}
+ #audit{min-width:0}
+ .box table{table-layout:fixed}
+ .box th,.box td{padding:8px 4px;white-space:normal;overflow-wrap:anywhere;font-size:12px}
+ .box th:first-child,.box td:first-child{width:38px;text-align:center}
+ .box th:nth-child(3),.box td:nth-child(3){width:62px}
+ .box th:nth-child(4),.box td:nth-child(4){width:75px}
+ .box th:nth-child(n+5),.box td:nth-child(n+5),.box .track{display:none}
+ .box td small{display:block;margin:0}
+ .box td button{min-height:26px!important}
+ .box .more{display:block;padding:0;border:0;background:none;min-height:26px!important;margin-left:auto;font-size:12px;color:#62e1c3}
+ .box .expanded{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0;padding:12px;background:#17222e}
+ .box .expanded span{display:block;color:#a0b0c3}
+ .compact,.compact tbody{display:block;width:100%;min-width:0}
+ .compact thead{position:absolute;clip-path:inset(100%);height:1px;width:1px;overflow:hidden}
+ .compact tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:9px 14px;border-top:1px solid #304052;padding:12px 0}
+ .compact tbody tr>*{display:block;text-align:left!important;white-space:normal;overflow-wrap:anywhere;border:0;padding:0;width:auto;font:13px/1.45 Arial;background:none}
+ .compact tbody tr>*::before{content:attr(data-title);display:block;color:#99aabf;font:11px/1.6 Arial;letter-spacing:.35px;text-transform:uppercase}
+ .compact tbody tr>:first-child{font-weight:700}
+ .compact tbody tr>:last-child:nth-child(odd){grid-column:1/-1}
+ .compact td a{white-space:nowrap}
+ .compact td button.link{min-height:0}
+ .compact td.hit{color:#5de0bf}
+ .compact td.miss{color:#ffbe73}
+ .table .scroll{padding:0 14px}
+ .table .flex{padding:14px}
+ #parts .parts{grid-template-columns:1fr 1fr}
+ .chart{margin-left:36px;margin-right:0}
+ .chart .axis span{left:-36px}
+ .chart .bar{width:8px}
+ .chart .dot{width:9px;height:9px}
+}
+@media(min-width:801px){.box .more,.box .expanded{display:none}}
+@media(max-width:380px){
+ #site nav{gap:8px}
+ #site nav a{font-size:11px}
+ .box th:nth-child(4),.box td:nth-child(4){width:62px}
+ #matrix td,#matrix th{font-size:10px}
+ .chart .bar{width:6px}.chart .dot{width:7px;border-width:1px}
+}
+#metrics{width:min(92vw,390px);padding:20px}
+#metrics::backdrop{background:#000a}
+#metrics dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0 0}
+#metrics dd{margin:0;text-align:right}
+#metrics dt{color:#a0b0c3}
+.more{display:none}
+@media(max-width:800px){
+ .controls .method{grid-column:1/-1;grid-row:2}
+ #site svg{display:inline}
+ #site nav a{font-weight:400}
+ #site nav{flex:0 0 100%}
+ #matrix{table-layout:fixed;width:100%}
+ #matrix th{overflow-wrap:anywhere}
+ #chart .row{gap:4px}
+ #site+main .cap{letter-spacing:1px}
+}
 
 </style>
-<header><div class="topline">
-    <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true">
-    <path stroke="#61e2bf" stroke-width="5" d="M4 27V17M14 27V11M24 27V4"/></svg>CEO Credibility Index</div>
-    <nav aria-label="Research"><a href="index.html">Company research</a><a href="uber.html">Uber research</a><a href="compare.html">Leaderboard</a><a href="language.html" aria-current="page">CEO language</a></nav><small>Research · v3.0.3</small></div></header>
+<header id="site"><svg style="width:30px" viewBox="0 0 32 32" aria-hidden="true"><path stroke="#5de0bf" stroke-width="5" d="M4 27V17M14 27V11M24 27V4"/></svg>CEO Credibility Index<nav><a href="index.html">Company research</a><a href="compare.html">Leaderboard <svg aria-hidden="true" style="display:inline;width:10px" viewBox="0 0 12 12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><a href="language.html" aria-current="page">Language lab <svg aria-hidden="true" style="display:inline;width:10px" viewBox="0 0 12 12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></nav><small class="push">DATA SNAPSHOT &nbsp; 16 DEC 2026</small></header>
 <main><div class="cap">Management research &nbsp; / &nbsp; Language pilot</div>
 <h1>How CEOs describe the future</h1>
 <p>Explore firm and qualified statements in five earnings calls. Only the CEO’s opening remarks are included. These signals have no effect on guidance scores.</p>
@@ -122,8 +209,19 @@ a[target="_blank"]::after{content:"";display:inline-block;margin-left:5px;width:
 <details><summary>Method and limitations</summary><p>We screened CEO introductions for selected English words, then used AI to assign a contextual reference label to each match. Other includes historical descriptions, values and statements without a forecast. The chart divides each count by all sentences, including those outside the screen.</p>
 <p>The multinomial naive Bayes model learns from the cue words and reference labels in three earlier calls. It can miss context, negation, and forecasts without trigger words. Short remarks produce volatile rates. These figures cannot establish honesty, personal confidence or future returns.</p>
 <a href="https://github.com/ayush-cha/ceo-credibility-index/blob/main/LANGUAGE.md">Read the protocol</a></details>
-<small>CEO Credibility Index · v3.0.3 · Research snapshot · 28 December 2026</small></main>
+<small>CEO Credibility Index · v3.0.4 · Research snapshot · 28 December 2026</small></main>
 <script>
+function fitTables(){
+  document.querySelectorAll('table:not([aria-label="Company rankings"],#matrix)').forEach(table=>{
+    const titles=Array.from(table.querySelectorAll('thead th'),h=>h.textContent);
+    if(!titles.length)return;
+    table.classList.add('compact');
+    table.querySelectorAll('tbody tr').forEach(row=>Array.from(row.cells).forEach((cell,i)=>{
+      cell.dataset.title=titles[i]||'';
+    }));
+  });
+}
+
 const data={"calls":[{"ticker":"UBER","quarter":"2026Q1","url":"https://s23.q4cdn.com/407969754/files/doc_financials/2026/q1/Uber-Q1-26-Earnings-Call-Transcript.pdf","page":3,"words":381,"sentences":20,"cues":{"2":["strong"],"4":["strong"],"7":["strong"],"11":["strong"],"13":["strong"],"16":["believe","strong","will"],"20":["clear","momentum"]},"split":"train","labels":{"2":"other","4":"other","7":"other","11":"other","13":"other","16":"qualified","20":"other"},"date":"2026-05-06","predictions":{"2":"other","4":"other","7":"other","11":"other","13":"other","16":"qualified","20":"other"},"counts":{"other":6,"qualified":1},"previous":null},{"ticker":"UBER","quarter":"2026Q3","url":"https://s23.q4cdn.com/407969754/files/doc_events/2026/Nov/04/Uber-Q3-Earnings-Call-Transcript.pdf","page":3,"words":475,"sentences":27,"cues":{"2":["strong"],"5":["strong","negation"],"7":["strong"],"10":["approximately"],"14":["excited"],"15":["approximately","expect"],"17":["clear","momentum"]},"split":"test","labels":{"2":"other","5":"other","7":"other","10":"other","14":"other","15":"qualified","17":"other"},"date":"2026-11-04","predictions":{"2":"other","5":"other","7":"other","10":"other","14":"other","15":"qualified","17":"other"},"counts":{"other":6,"qualified":1},"previous":"2026Q1"},{"ticker":"META","quarter":"2026Q1","url":"https://s21.q4cdn.com/399680738/files/doc_financials/2026/q1/META-Q1-2026-Earnings-Call-Transcript.pdf","page":1,"words":1435,"sentences":62,"cues":{"2":["strong"],"4":["strong"],"6":["momentum","strong"],"15":["strong"],"16":["around"],"20":["think"],"21":["believe","will"],"22":["will","negation"],"24":["believe"],"27":["believe","will"],"28":["early"],"32":["will"],"34":["will"],"35":["will"],"36":["clear"],"37":["expect","will"],"40":["confidence"],"43":["expect","will"],"47":["think"],"49":["excited"],"50":["excited"],"53":["would"],"55":["around"],"57":["think","will"]},"split":"train","labels":{"2":"other","4":"other","6":"other","15":"other","16":"other","20":"qualified","21":"qualified","22":"firm","24":"qualified","27":"qualified","28":"other","32":"firm","34":"firm","35":"firm","36":"other","37":"qualified","40":"firm","43":"qualified","47":"qualified","49":"other","50":"other","53":"other","55":"other","57":"qualified"},"date":"2026-04-29","predictions":{"2":"other","4":"other","6":"other","15":"other","16":"other","20":"qualified","21":"qualified","22":"firm","24":"qualified","27":"qualified","28":"other","32":"firm","34":"firm","35":"firm","36":"other","37":"qualified","40":"firm","43":"qualified","47":"qualified","49":"other","50":"other","53":"other","55":"other","57":"qualified"},"counts":{"other":11,"qualified":8,"firm":5},"previous":null},{"ticker":"META","quarter":"2026Q2","url":"https://s21.q4cdn.com/399680738/files/doc_financials/2026/q2/META-Q2-2026-Earnings-Call-Transcript.pdf","page":1,"words":1932,"sentences":93,"cues":{"3":["strong"],"10":["will"],"11":["strong"],"12":["strong"],"16":["will"],"17":["potentially"],"19":["strong"],"20":["optimistic"],"23":["will"],"27":["around"],"36":["excited"],"39":["expect","will"],"40":["strong"],"43":["strong"],"45":["expect"],"46":["think"],"48":["will"],"51":["excited"],"52":["think"],"55":["strong"],"56":["excited"],"61":["will","negation"],"63":["expect","will"],"64":["will"],"67":["expect"],"68":["expect"],"70":["will"],"76":["early","strong"],"78":["optimistic"],"86":["think"],"87":["strong","think","will"],"90":["will"]},"split":"train","labels":{"3":"other","10":"firm","11":"other","12":"other","16":"firm","17":"qualified","19":"other","20":"other","23":"firm","27":"other","36":"other","39":"qualified","40":"other","43":"other","45":"qualified","46":"qualified","48":"firm","51":"other","52":"qualified","55":"other","56":"other","61":"firm","63":"qualified","64":"firm","67":"qualified","68":"qualified","70":"firm","76":"other","78":"other","86":"other","87":"qualified","90":"firm"},"date":"2026-07-29","predictions":{"3":"other","10":"firm","11":"other","12":"other","16":"firm","17":"qualified","19":"other","20":"other","23":"firm","27":"other","36":"other","39":"qualified","40":"other","43":"other","45":"qualified","46":"qualified","48":"firm","51":"other","52":"qualified","55":"other","56":"other","61":"firm","63":"qualified","64":"firm","67":"qualified","68":"qualified","70":"firm","76":"other","78":"other","86":"qualified","87":"qualified","90":"firm"},"counts":{"other":15,"firm":8,"qualified":9},"previous":"2026Q1"},{"ticker":"META","quarter":"2026Q3","url":"https://s21.q4cdn.com/399680738/files/content_files/META-Q3-2026-Earnings-Call-Transcript.pdf","page":1,"words":1982,"sentences":94,"cues":{"4":["strong"],"13":["strong"],"15":["strong"],"16":["strong"],"19":["believe"],"24":["will"],"25":["will"],"26":["clear"],"29":["expect"],"31":["believe"],"32":["believe"],"33":["believe"],"34":["think","will"],"35":["possible"],"36":["expect","will"],"37":["will"],"38":["should","will"],"39":["expect","will"],"41":["will"],"42":["will"],"46":["expect","will"],"47":["likely","think","will"],"49":["believe"],"50":["possible"],"54":["will"],"58":["expect"],"65":["plan","will"],"66":["will"],"68":["will"],"70":["will"],"71":["expect","will"],"74":["believe"],"76":["expect","will"],"78":["believe","will"],"79":["around","expect"],"86":["will"],"88":["believe"],"89":["think"],"92":["around"]},"split":"test","labels":{"4":"other","13":"other","15":"other","16":"other","19":"other","24":"firm","25":"qualified","26":"other","29":"qualified","31":"other","32":"other","33":"other","34":"qualified","35":"other","36":"qualified","37":"firm","38":"qualified","39":"qualified","41":"firm","42":"firm","46":"qualified","47":"qualified","49":"other","50":"other","54":"qualified","58":"qualified","65":"firm","66":"qualified","68":"firm","70":"firm","71":"qualified","74":"other","76":"qualified","78":"qualified","79":"qualified","86":"firm","88":"other","89":"other","92":"other"},"date":"2026-10-21","predictions":{"4":"other","13":"other","15":"other","16":"other","19":"qualified","24":"firm","25":"firm","26":"other","29":"qualified","31":"qualified","32":"qualified","33":"qualified","34":"qualified","35":"other","36":"qualified","37":"firm","38":"firm","39":"qualified","41":"firm","42":"firm","46":"qualified","47":"qualified","49":"qualified","50":"other","54":"firm","58":"qualified","65":"firm","66":"firm","68":"firm","70":"firm","71":"qualified","74":"qualified","76":"qualified","78":"qualified","79":"qualified","86":"firm","88":"qualified","89":"qualified","92":"other"},"counts":{"other":16,"firm":8,"qualified":15},"previous":"2026Q2"}],"matrix":{"firm":{"firm":8,"qualified":0,"other":0},"qualified":{"firm":4,"qualified":12,"other":0},"other":{"firm":0,"qualified":8,"other":14}}}, $=id=>document.getElementById(id), groups=['firm','qualified','other'];
 const notes={
  UBER2026Q1:'Khosrowshahi described the role he expects a hybrid vehicle network to play.',
@@ -142,6 +240,7 @@ function show(){
  if(!miss && $('diff').checked)return '';
  return `<tr><td>${i}</td><td>${v.join(', ')}</td><td>${r.labels[i]}</td><td class="${miss?'miss':''}">${r.predictions[i]}</td></tr>`
  }).join('')||'<tr><td colspan="4">No disagreements for this call.</td></tr>';
+ fitTables();
 }
 function draw(){
  const rows=data.calls.filter(x=>x.ticker===ticker);

@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.0.4 · 2026-12-28
+
+- Use the same three tabs on every page. Keep the full Uber study accessible from the homepage footer.
+- Fit the guidance chart and history to narrow screens and provide per-company leaderboard details on mobile.
+
 ## 3.0.3 · 2026-12-28
 
 Use the original dark company research preview as the homepage. Retain the full Uber research dashboard, leaderboard and language pilot.

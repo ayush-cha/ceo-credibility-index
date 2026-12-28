@@ -6,7 +6,7 @@ How closely do quarterly results track the ranges companies originally gave inve
 [Management language pilot](https://ayush-cha.github.io/ceo-credibility-index/language.html) · [Method and limitations](LANGUAGE.md)
 
 
-Version 3.0.3 covers 103 reviewed observations for 20 companies as of 16 December 2026. The comparison page uses four consecutive reported quarters per issuer and a single metric per company. Each record links the original outlook and its reported result. Use the group CSV for independent checks. Filter by sector or select a pair to see the current CEO term, dated sources and leadership changes between guidance and results.
+Version 3.0.4 covers 103 reviewed observations for 20 companies as of 16 December 2026. The comparison page uses four consecutive reported quarters per issuer and a single metric per company. Each record links the original outlook and its reported result. Use the group CSV for independent checks. Filter by sector or select a pair to see the current CEO term, dated sources and leadership changes between guidance and results.
 
 | Comparison | Companies | Scope |
 |---|---|---|

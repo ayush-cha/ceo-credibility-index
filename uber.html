@@ -105,15 +105,102 @@ article+article .mini .bar{background:#2a4766;border-color:#8abafa}
 .box .track{width:66px}
 .box th{font-size:12px}
 a[target="_blank"]::after{content:"";display:inline-block;margin-left:5px;width:9px;height:9px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 10L10 2M3 2H10V9' fill='none' stroke='%2361e2bf' stroke-width='1.5'/%3E%3C/svg%3E")}
+#site{display:flex;align-items:center;gap:14px;background:#101720;border-bottom:1px solid #25303c;padding:0 2%;height:68px;font:bold 17px Arial;letter-spacing:-.4px;color:#edf2f7}
+#site nav{display:flex;align-items:center;gap:26px;margin:0 0 0 4%;padding:0;height:100%;width:auto;min-height:0;flex-wrap:nowrap;line-height:normal}
+#site nav a{color:#98a8ba;text-decoration:none;letter-spacing:0;font:14px Arial;white-space:nowrap}
+#site nav a:hover{text-decoration:underline}
+#site nav a[aria-current]{color:#5de0bf;border-bottom:2px solid #5de0bf;line-height:66px}
+#site svg{flex-shrink:0;vertical-align:baseline}
+#site .push{color:#98a8ba;font:12px monospace;letter-spacing:0;margin-left:auto}
+@media(max-width:1100px){#site .push{display:none}}
+@media(max-width:800px){
+ #site{height:auto;flex-wrap:wrap;padding:15px 4% 0}
+ #site nav{margin:0;width:100%;height:auto;gap:12px;justify-content:flex-start}
+ #site nav a{font-size:12px}
+ #site nav a[aria-current]{line-height:34px}
+ html{-webkit-text-size-adjust:100%}
+ main{width:92%;padding:16px 0}
+ .wrap main{width:100%;padding:16px 4%}
+ main h1{font-size:24px;letter-spacing:-1px;line-height:1.2}
+ main h2{font-size:17px}
+ main p,main .sub,main select,main button{font-size:13px;line-height:1.45}
+ main select,main button:not(.col,.period){min-height:38px}
+ .chartscroll #graph{min-width:0}
+ .chartscroll{overflow:visible}
+ .head #company{width:100%}
+ .wrap main{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px}
+ .wrap main>*{grid-column:1/-1;min-width:0}
+ .wrap main>#mobile{grid-column:1;grid-row:1;width:100%;min-width:0}
+ .wrap main>.head{display:contents}
+ .wrap #download{grid-column:2;grid-row:1;margin-bottom:19px;padding:8px 10px}
+ .wrap #company{grid-column:1/-1;line-height:1.5}
+ .wrap #company h1{margin-bottom:5px}
+ .controls,#comparison .controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;align-items:end}
+ .controls label,.controls select,.controls button{width:100%;min-width:0}
+ .controls button,.controls select{padding:8px;font-size:13px;height:40px}
+ .grid>section,main>section:not(.table,.analysis),article{padding:14px}
+ .grid>section,.grid>aside,article{min-width:0}
+ #audit{min-width:0}
+ .box table{table-layout:fixed}
+ .box th,.box td{padding:8px 4px;white-space:normal;overflow-wrap:anywhere;font-size:12px}
+ .box th:first-child,.box td:first-child{width:38px;text-align:center}
+ .box th:nth-child(3),.box td:nth-child(3){width:62px}
+ .box th:nth-child(4),.box td:nth-child(4){width:75px}
+ .box th:nth-child(n+5),.box td:nth-child(n+5),.box .track{display:none}
+ .box td small{display:block;margin:0}
+ .box td button{min-height:26px!important}
+ .box .more{display:block;padding:0;border:0;background:none;min-height:26px!important;margin-left:auto;font-size:12px;color:#62e1c3}
+ .box .expanded{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0;padding:12px;background:#17222e}
+ .box .expanded span{display:block;color:#a0b0c3}
+ .compact,.compact tbody{display:block;width:100%;min-width:0}
+ .compact thead{position:absolute;clip-path:inset(100%);height:1px;width:1px;overflow:hidden}
+ .compact tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:9px 14px;border-top:1px solid #304052;padding:12px 0}
+ .compact tbody tr>*{display:block;text-align:left!important;white-space:normal;overflow-wrap:anywhere;border:0;padding:0;width:auto;font:13px/1.45 Arial;background:none}
+ .compact tbody tr>*::before{content:attr(data-title);display:block;color:#99aabf;font:11px/1.6 Arial;letter-spacing:.35px;text-transform:uppercase}
+ .compact tbody tr>:first-child{font-weight:700}
+ .compact tbody tr>:last-child:nth-child(odd){grid-column:1/-1}
+ .compact td a{white-space:nowrap}
+ .compact td button.link{min-height:0}
+ .compact td.hit{color:#5de0bf}
+ .compact td.miss{color:#ffbe73}
+ .table .scroll{padding:0 14px}
+ .table .flex{padding:14px}
+ #parts .parts{grid-template-columns:1fr 1fr}
+ .chart{margin-left:36px;margin-right:0}
+ .chart .axis span{left:-36px}
+ .chart .bar{width:8px}
+ .chart .dot{width:9px;height:9px}
+}
+@media(min-width:801px){.box .more,.box .expanded{display:none}}
+@media(max-width:380px){
+ #site nav{gap:8px}
+ #site nav a{font-size:11px}
+ .box th:nth-child(4),.box td:nth-child(4){width:62px}
+ #matrix td,#matrix th{font-size:10px}
+ .chart .bar{width:6px}.chart .dot{width:7px;border-width:1px}
+}
+#metrics{width:min(92vw,390px);padding:20px}
+#metrics::backdrop{background:#000a}
+#metrics dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0 0}
+#metrics dd{margin:0;text-align:right}
+#metrics dt{color:#a0b0c3}
+.more{display:none}
+@media(max-width:800px){
+ .controls .method{grid-column:1/-1;grid-row:2}
+ #site svg{display:inline}
+ #site nav a{font-weight:400}
+ #site nav{flex:0 0 100%}
+ #matrix{table-layout:fixed;width:100%}
+ #matrix th{overflow-wrap:anywhere}
+ #chart .row{gap:4px}
+ #site+main .cap{letter-spacing:1px}
+}
 
 </style>
-<header><div class="topline">
-    <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true">
-    <path stroke="#61e2bf" stroke-width="5" d="M4 27V17M14 27V11M24 27V4"/></svg>CEO Credibility Index</div>
-    <nav aria-label="Research"><a href="index.html">Company research</a><a href="uber.html" aria-current="page">Uber research</a><a href="compare.html">Leaderboard</a><a href="language.html">CEO language</a></nav><button onclick="document.querySelector('dialog').showModal()">Methodology</button></div></header>
+<header id="site"><svg style="width:30px" viewBox="0 0 32 32" aria-hidden="true"><path stroke="#5de0bf" stroke-width="5" d="M4 27V17M14 27V11M24 27V4"/></svg>CEO Credibility Index<nav><a href="index.html" aria-current="page">Company research</a><a href="compare.html">Leaderboard <svg aria-hidden="true" style="display:inline;width:10px" viewBox="0 0 12 12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><a href="language.html">Language lab <svg aria-hidden="true" style="display:inline;width:10px" viewBox="0 0 12 12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></nav><small class="push">DATA SNAPSHOT &nbsp; 16 DEC 2026</small></header>
 <main>
-<div class="flex intro"><div><div class="label">NYSE · UBER &nbsp; / &nbsp; 2024–Q3 2026</div><h1>Uber Technologies</h1><p class="sub">Dara Khosrowshahi &nbsp; / &nbsp; Quarterly guidance review</p></div>
-<div class="controls end"><select id="metric" aria-label="Metric"><option value="">Both metrics</option><option>Gross Bookings</option><option>Adjusted EBITDA</option></select><select id="year" aria-label="Period"><option value="">All quarters</option><option value="2026Q3">Latest · Q3 2026</option><option>2024</option><option>2025</option><option value="2026">2026 (Q1–Q3)</option></select></div></div>
+<div class="flex intro"><div><div class="label">NYSE · UBER &nbsp; / &nbsp; 2024–Q3 2026</div><h1>Uber Technologies</h1><p class="sub">Dara Khosrowshahi &nbsp; / &nbsp; Detailed study · Score uses the selected metrics and period</p></div>
+<div class="controls end"><button class="method" onclick="document.querySelector('dialog').showModal()">Methodology</button><select id="metric" aria-label="Metric"><option value="">Both metrics</option><option>Gross Bookings</option><option>Adjusted EBITDA</option></select><select id="year" aria-label="Period"><option value="">All quarters</option><option value="2026Q3">Latest · Q3 2026</option><option>2024</option><option>2025</option><option value="2026">2026 (Q1–Q3)</option></select></div></div>
 <section class="analysis">
 <div class="rating"><div class="eyebrow">Guidance score <span id="sample"></span></div><div id="grade"></div><small>Full delivery credit at or above the low end. Two quarters required for a score.</small></div>
 <div class="bias"><div class="eyebrow">Forecast pattern</div><h2 id="classify"></h2><p id="evidence"></p><small id="scatter"></small></div>
@@ -134,7 +221,7 @@ a[target="_blank"]::after{content:"";display:inline-block;margin-left:5px;width:
 <small>Issued 4 November 2026 · <a target="_blank" rel="noopener" href="https://www.sec.gov/Archives/edgar/data/1543151/000154315126000039/uberq326earningspressrelea.htm">SEC Exhibit 99.1</a></small>
 </section></div>
 <section class="panel table"><div class="flex"><div><h2>Guidance record</h2><small>USD millions · Original outlook and reported results · 2026 EBITDA ranges are Uber’s outlook translations; Q4 has no reported actual and is excluded.</small></div><button class="end" id="export">↓ Export CSV</button></div><div class="scroll"><table><thead><tr><th>Quarter</th><th>Metric</th><th>Guidance</th><th>Width (% of midpoint)</th><th>Actual</th><th>vs. midpoint</th><th>Outcome</th><th>Sources</th></tr></thead><tbody id="ledger"></tbody></table></div></section>
-<footer>v3.0.3 · Historical study · Last result published 4 November 2026 · Source: Uber Investor Relations. The hit rate measures how often company results landed inside guidance. It cannot establish a CEO’s intent or personal integrity.</footer>
+<footer>v3.0.4 · Historical study · Last result published 4 November 2026 · Source: Uber Investor Relations. The hit rate measures how often company results landed inside guidance. It cannot establish a CEO’s intent or personal integrity.</footer>
 </main>
 <dialog><div class="flex"><h2>How the index works</h2><button class="end" onclick="this.closest('dialog').close()">Close</button></div>
 <p><b>Guidance score · 0–100</b> Delivery (40%) gives full credit at or above the low end. Only shortfalls reduce delivery credit. Accuracy (25%) measures mean absolute distance from midpoint. Consistency (20%) measures dispersion of signed midpoint errors. Precision (15%) rewards smaller average half-widths.</p>
@@ -147,6 +234,17 @@ a[target="_blank"]::after{content:"";display:inline-block;margin-left:5px;width:
 <p><b>Mean range width</b> averages 100 × (high − low) / midpoint over the selected forecasts. Each metric in each quarter counts once. For Q4 2025 Gross Bookings, the $1,500m span divided by the $53,000m midpoint gives 2.83%. Width describes the original forecast, not the error.</p>
 <p>Wider ranges can increase the hit rate. The two metrics in a quarter can move together. Eleven quarters provide limited evidence for future performance. No personal statements, later revisions or analyst targets enter the calculation.</p></dialog>
 <script>
+function fitTables(){
+  document.querySelectorAll('table:not([aria-label="Company rankings"],#matrix)').forEach(table=>{
+    const titles=Array.from(table.querySelectorAll('thead th'),h=>h.textContent);
+    if(!titles.length)return;
+    table.classList.add('compact');
+    table.querySelectorAll('tbody tr').forEach(row=>Array.from(row.cells).forEach((cell,i)=>{
+      cell.dataset.title=titles[i]||'';
+    }));
+  });
+}
+
 function breakdown(x){
  const names={delivery:'Delivery',accuracy:'Accuracy',consistency:'Consistency',precision:'Precision'};
  const weights={delivery:40,accuracy:25,consistency:20,precision:15};
@@ -208,6 +306,7 @@ function display(){
     const mean=f=>list.reduce((sum,r)=>sum+f(r),0)/list.length;
     return '<tr><th scope="row">'+y+'</th><td>'+list.length+'</td><td>'+pct(100*mean(r=>r.result==='Inside')).replace('+','')+'</td><td>'+pct(100*mean(r=>r.result!=='Below')).replace('+','')+'</td><td>'+mean(r=>Math.abs(r.error)).toFixed(2)+'%</td><td>'+mean(r=>r.width).toFixed(2)+'%</td><td>'+pct(mean(r=>r.error))+'</td></tr>';
   }).join('');
+  fitTables();
   inspect(n-1)
 }
 function inspect(i){

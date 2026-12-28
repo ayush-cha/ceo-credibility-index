@@ -33,8 +33,8 @@ __THEME__
 </style>
 __HEADER__
 <main>
-<div class="flex intro"><div><div class="label">NYSE · UBER &nbsp; / &nbsp; 2024–Q3 2026</div><h1>Uber Technologies</h1><p class="sub">Dara Khosrowshahi &nbsp; / &nbsp; Quarterly guidance review</p></div>
-<div class="controls end"><select id="metric" aria-label="Metric"><option value="">Both metrics</option><option>Gross Bookings</option><option>Adjusted EBITDA</option></select><select id="year" aria-label="Period"><option value="">All quarters</option><option value="2026Q3">Latest · Q3 2026</option><option>2024</option><option>2025</option><option value="2026">2026 (Q1–Q3)</option></select></div></div>
+<div class="flex intro"><div><div class="label">NYSE · UBER &nbsp; / &nbsp; 2024–Q3 2026</div><h1>Uber Technologies</h1><p class="sub">Dara Khosrowshahi &nbsp; / &nbsp; Detailed study · Score uses the selected metrics and period</p></div>
+<div class="controls end"><button class="method" onclick="document.querySelector('dialog').showModal()">Methodology</button><select id="metric" aria-label="Metric"><option value="">Both metrics</option><option>Gross Bookings</option><option>Adjusted EBITDA</option></select><select id="year" aria-label="Period"><option value="">All quarters</option><option value="2026Q3">Latest · Q3 2026</option><option>2024</option><option>2025</option><option value="2026">2026 (Q1–Q3)</option></select></div></div>
 <section class="analysis">
 <div class="rating"><div class="eyebrow">Guidance score <span id="sample"></span></div><div id="grade"></div><small>Full delivery credit at or above the low end. Two quarters required for a score.</small></div>
 <div class="bias"><div class="eyebrow">Forecast pattern</div><h2 id="classify"></h2><p id="evidence"></p><small id="scatter"></small></div>
@@ -55,7 +55,7 @@ __HEADER__
 <small>Issued 4 November 2026 · <a target="_blank" rel="noopener" href="https://www.sec.gov/Archives/edgar/data/1543151/000154315126000039/uberq326earningspressrelea.htm">SEC Exhibit 99.1</a></small>
 </section></div>
 <section class="panel table"><div class="flex"><div><h2>Guidance record</h2><small>USD millions · Original outlook and reported results · 2026 EBITDA ranges are Uber’s outlook translations; Q4 has no reported actual and is excluded.</small></div><button class="end" id="export">↓ Export CSV</button></div><div class="scroll"><table><thead><tr><th>Quarter</th><th>Metric</th><th>Guidance</th><th>Width (% of midpoint)</th><th>Actual</th><th>vs. midpoint</th><th>Outcome</th><th>Sources</th></tr></thead><tbody id="ledger"></tbody></table></div></section>
-<footer>v3.0.3 · Historical study · Last result published 4 November 2026 · Source: Uber Investor Relations. The hit rate measures how often company results landed inside guidance. It cannot establish a CEO’s intent or personal integrity.</footer>
+<footer>v3.0.4 · Historical study · Last result published 4 November 2026 · Source: Uber Investor Relations. The hit rate measures how often company results landed inside guidance. It cannot establish a CEO’s intent or personal integrity.</footer>
 </main>
 <dialog><div class="flex"><h2>How the index works</h2><button class="end" onclick="this.closest('dialog').close()">Close</button></div>
 <p><b>Guidance score · 0–100</b> Delivery (40%) gives full credit at or above the low end. Only shortfalls reduce delivery credit. Accuracy (25%) measures mean absolute distance from midpoint. Consistency (20%) measures dispersion of signed midpoint errors. Precision (15%) rewards smaller average half-widths.</p>
@@ -129,6 +129,7 @@ function display(){
     const mean=f=>list.reduce((sum,r)=>sum+f(r),0)/list.length;
     return '<tr><th scope="row">'+y+'</th><td>'+list.length+'</td><td>'+pct(100*mean(r=>r.result==='Inside')).replace('+','')+'</td><td>'+pct(100*mean(r=>r.result!=='Below')).replace('+','')+'</td><td>'+mean(r=>Math.abs(r.error)).toFixed(2)+'%</td><td>'+mean(r=>r.width).toFixed(2)+'%</td><td>'+pct(mean(r=>r.error))+'</td></tr>';
   }).join('');
+  fitTables();
   inspect(n-1)
 }
 function inspect(i){

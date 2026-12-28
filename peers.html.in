@@ -39,6 +39,7 @@ __HEADER__
 <label>Sector<select id="sector"></select></label>
 <label>Rank by<select id="sort"><option value="score">Guidance score</option><option value="delivery">Delivery score</option><option value="hits">Hit rate</option><option value="mae">Lowest absolute error</option><option value="bias">Lowest absolute bias</option></select></label>
 <button class="end" id="csv">Export group CSV ↓</button></div>
+<dialog id="metrics"><form method="dialog"><button style="float:right">Close</button></form><h3></h3><dl></dl></dialog>
 <div class="box scroll"><table aria-label="Company rankings"><thead><tr><th>Rank</th><th>Company</th><th>Score / 100</th><th>vs. peers</th><th>Delivery / 100</th><th>In range</th><th>Mean width</th><th>Abs. error</th><th>Bias</th><th>CEO</th><th>Term start</th><th>Last report</th></tr></thead><tbody id="board"></tbody></table></div>
 <p id="note" style="margin-top:10px"></p>
 <section id="comparison"><h2 id="heading">Compare companies</h2><div class="controls"><label>Company<select id="first"></select></label><label id="other">Compare with<select id="second"></select></label></div></section>
@@ -49,7 +50,7 @@ __HEADER__
 <p>All distances are percentages of midpoint. Each component converts distance d to 100 × 5 / (5 + d). Delivery averages the credits for individual forecasts. Other components convert the sample statistic once. The weights and scale are research choices. A score needs two distinct quarters. The flag for repeated large beats requires two distinct quarters at least five percentage points of midpoint above the upper bound. It does not imply intent.</p>
 <p>The interval estimates how often results reach the guidance floor, assuming independent quarters with a stable success rate. Four reports give limited precision. Correlated results can widen uncertainty.</p>
 <p>CEO dates are a reviewed snapshot through 16 December 2026. The current term starts at appointment or reinstatement. Earlier terms count separately. Leadership dates preserve the precision of the source. A change identifies the officeholders on the two release dates. Forecasts belong to management collectively and remain in the company score.</p><p>Scores describe forecast ranges. They cannot establish CEO intent or predict returns. Four quarters provide limited evidence. Compare the source releases for acquisitions, currency effects and accounting changes. Peer gaps use the median quality score of other companies in the same sector and measure. One peer gives a direct comparison. Sector labels are research groupings. Equal ranking values share a place. <a href="https://github.com/ayush-cha/ceo-credibility-index/blob/main/METHODOLOGY.md">Full methodology</a></p></details>
-<footer>v3.0.3 · Daily SEC filing checks for 20 companies. Automated extraction for Uber and Lyft. All additions require review.</footer>
+<footer>v3.0.4 · Daily SEC filing checks for 20 companies. Automated extraction for Uber and Lyft. All additions require review.</footer>
 </main>
 <script>
 function breakdown(x){
@@ -108,6 +109,19 @@ function render(){
  const pos=members.length===1?'—':members.findIndex(y=>rank(y)===rank(x))+1;
  return '<tr class="'+(selected.includes(x.ticker)?'highlight':'')+'"><td>'+pos+'</td><td><button data-id="'+x.ticker+'">'+x.ticker+'</button><small>'+x.name+'</small></td><td><span class="track"><i style="width:'+x.score+'%"></i></span><b>'+x.score.toFixed(1)+'</b></td><td>'+spread(x)+'</td><td>'+x.components.delivery.toFixed(1)+'</td><td>'+25*x.hits+'%</td><td>'+x.width.toFixed(2)+'%</td><td>'+x.mae.toFixed(2)+'%</td><td>'+pct(x.bias)+'</td><td>'+x.current.name+'</td><td>'+x.current.since+'</td><td>'+x.latest+'</td></tr>'
  }).join('');
+ const labels=Array.from(document.querySelectorAll('.box th'),h=>h.textContent);
+ for(const row of el('board').rows){
+   const cells=Array.from(row.cells), name=cells[1].querySelector('button').textContent;
+   const more=document.createElement('button');
+   more.className='more';more.textContent='Details';more.setAttribute('aria-label',name+' details');
+   more.onclick=()=>{
+     const dialog=el('metrics');
+     dialog.querySelector('h3').textContent=name;
+     dialog.querySelector('dl').innerHTML=cells.slice(4).map((cell,i)=>`<dt>${labels[i+4]}</dt><dd>${cell.innerHTML}</dd>`).join('');
+     dialog.showModal();
+   };
+   cells[3].append(more);
+ }
  document.querySelectorAll('[data-id]').forEach(btn=>btn.onclick=()=>{const old=first.value;first.value=btn.dataset.id;selectPeer(second.value===first.value?old:second.value);el('comparison').scrollIntoView()});
  const pair=selected.map(t=>members.find(x=>x.ticker===t));
  const max=Math.max(1,...pair.flatMap(x=>x.rows.map(r=>Math.abs(r.error))));
@@ -122,6 +136,7 @@ function render(){
  <div class="mini">${x.rows.map(r=>`<div class="bar ${r.error<0?'negative':''}" style="height:${Math.abs(r.error)*74/max}%"><b>${pct(r.error)}</b><span>Q${r.quarter.slice(-1)} FY${r.quarter.slice(2,4)}</span></div>`).join('')}</div>
  <small>USD millions · ${x.rows[0].guidance_basis}</small>
  <div class="scroll"><table><thead><tr><th>Reported</th><th>Range</th><th>Actual</th><th>Evidence</th></tr></thead><tbody>${x.rows.map(r=>`<tr><td>${r.reported}</td><td>${num(r.low)}–${num(r.high)}</td><td>${num(r.actual)}</td><td><a href="${r.guidance_url}" target="_blank" rel="noopener">Guide</a> · <a href="${r.results_url}" target="_blank" rel="noopener">Result</a></td></tr>`).join('')}</tbody></table></div></article>`).join('');
+ fitTables();
  history.replaceState(null,'','#'+selected.join('-')+(sector.value?'~sector':'')+'~'+sort.value)
 }
 group.onchange=()=>setSectors();sector.onchange=sort.onchange=draw;first.onchange=()=>selectPeer(second.value);second.onchange=render;

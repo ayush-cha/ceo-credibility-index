@@ -1,6 +1,6 @@
 # Resume at v3.1
 
-v3.0.3 covers 20 issuers, 103 observations and 80 comparison rows as of 16 December 2026. The dashboard is index.html and the leaderboard is compare.html. Open compare.html#NXPI-NVDA~sector~score to inspect two leadership changes.
+v3.0.4 covers 20 issuers, 103 observations and 80 comparison rows as of 16 December 2026. The dashboard is index.html and the leaderboard is compare.html. Open compare.html#NXPI-NVDA~sector~score to inspect two leadership changes.
 
 - Check the latest main commit and Validate study run. Run python build.py and python -m unittest. GitHub Actions runs check_dashboard.py across five viewport widths.
 - Daily SEC discovery covers all 20 issuers. Inspect the latest sec-audit before extending extraction beyond Uber and Lyft. All score changes require reviewed data. Next milestone is v3.1 commitment extraction. Review LANGUAGE.md and independently label unseen calls before expanding the pilot.

@@ -3,9 +3,16 @@ from statistics import mean
 from playwright.sync_api import sync_playwright
 from build import ROOT, load
 
+def verify_navigation(page):
+    assert [a.strip() for a in page.locator('#site nav a').all_text_contents()] == [
+        'Company research', 'Leaderboard', 'Language lab']
+    assert page.locator('#site nav [aria-current]').count() == 1
+
+
 def verify(page, width):
     page.set_viewport_size({'width': width, 'height': 900})
     page.goto((ROOT / 'uber.html').as_uri())
+    verify_navigation(page)
     for metric in ('', 'Gross Bookings', 'Adjusted EBITDA'):
         for year in ('', '2024', '2025', '2026', '2026Q3'):
             page.select_option('#metric', metric)
@@ -43,8 +50,13 @@ def verify(page, width):
 def verify_peers(page,width):
     page.set_viewport_size({'width':width,'height':900})
     page.goto((ROOT/'compare.html').as_uri()+'#UBER-LYFT')
+    verify_navigation(page)
     assert page.input_value('#first')=='UBER'
     assert page.input_value('#second')=='LYFT'
+    if width <= 800:
+        page.locator('#board .more').first.click()
+        assert page.locator('#metrics dl dd').count() > 0
+        page.click('#metrics button')
     assert page.locator('#board tr').count()==2
     assert page.locator('.trendline').count()==12
     page.locator('.trend summary').first.click()
@@ -63,7 +75,7 @@ def verify_peers(page,width):
             for key in ['delivery','hits','mae','bias','score']:
                 page.select_option('#sort',key)
                 assert page.locator('#board td').first.inner_text()=='1'
-            page.locator('#board button').last.click()
+            page.locator('#board [data-id]').last.click()
             assert page.input_value('#first')!=page.input_value('#second')
             if count>2:
                 page.select_option('#first','MU')
@@ -96,6 +108,7 @@ def verify_peers(page,width):
 def verify_language(page, width):
     page.set_viewport_size({'width':width,'height':900})
     page.goto((ROOT/'language.html').as_uri())
+    verify_navigation(page)
     assert page.locator('.bar').count()==2
     assert 'Q2 transcript unavailable' in page.inner_text('#change')
     assert page.locator('#source a').get_attribute('href').endswith('.pdf#page=3')
@@ -113,9 +126,12 @@ def verify_language(page, width):
 def verify_research(page, width):
     page.set_viewport_size({'width':width, 'height':975})
     page.goto((ROOT/'index.html').as_uri())
+    verify_navigation(page)
     assert page.locator('#list button').count() == 20
     assert page.locator('#stats strong').first.inner_text() == '88.7'
     assert page.locator('#graph circle').count() == 11
+    assert page.locator('#graph circle').last.evaluate(
+        "e => e.getBoundingClientRect().right <= innerWidth")
     assert page.locator('#ledger a').count() == 22
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.select_option('#range','4')
@@ -137,7 +153,7 @@ if __name__ == '__main__':
         page = browser.new_page()
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
-        for width in (1440, 1101, 768, 390, 320):
+        for width in (1440, 1101, 768, 430, 390, 320):
             verify_research(page, width)
             verify(page, width)
             verify_peers(page, width)
