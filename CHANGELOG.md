@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.2.0 · 2026-12-29
+
+- v3.1 screens CEO openings for dated AV and efficiency targets.
+- v3.2 reconciles reviewed issuer disclosures and adds a filterable tracker to Language lab. No score changes.
+
 ## 3.0.4 · 2026-12-28
 
 - Use the same three tabs on every page. Keep the full Uber study accessible from the homepage footer.

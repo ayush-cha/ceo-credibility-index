@@ -93,7 +93,10 @@ def analysis():
 
 
 def render_language():
-    payload = json.dumps(analysis(),separators=(',',':')).replace('<',r'\u003c')
+    from commitments import load_tracker
+    data = analysis()
+    data["tracker"] = load_tracker(data["calls"])
+    payload = json.dumps(data,separators=(',',':')).replace('<',r'\u003c')
     from layout import layout
     page = (ROOT/'language.html.in').read_text().replace('__DATA__',payload)
     return layout(page, 'language.html')

@@ -109,10 +109,16 @@ def verify_language(page, width):
     page.set_viewport_size({'width':width,'height':900})
     page.goto((ROOT/'language.html').as_uri())
     verify_navigation(page)
+    assert page.locator('#targets article').count()==4
+    page.select_option('#filter','Met')
+    assert '16 Nov 2026' in page.inner_text('#targets')
+    assert page.locator('#targets article').count()==1
     assert page.locator('.bar').count()==2
     assert 'Q2 transcript unavailable' in page.inner_text('#change')
     assert page.locator('#source a').get_attribute('href').endswith('.pdf#page=3')
     page.click('#META')
+    assert 'Muse' in page.inner_text('#targets')
+    assert page.locator('#targets article').count()==1
     assert page.locator('.bar').count()==3
     assert page.locator('#evidence tr').count()==39
     page.check('#diff')

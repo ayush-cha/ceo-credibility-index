@@ -18,13 +18,35 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;p
 .hit{background:#e5f4ef;color:#006654;font-weight:700}.miss{color:#975013;font-weight:650}
 @media(max-width:780px){.grid{grid-template-columns:1fr}td,th{padding:8px 3px}#matrix{font-size:13px}#matrix th{font-size:11px}}
 __THEME__
+#targets article{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;margin:0;padding:13px 0;display:grid;grid-template-columns:2fr 1fr 1.1fr;gap:6px 18px;align-items:start}
+#targets small{display:block;margin-top:4px;line-height:1.4}
+#targets .confirmed{color:var(--sea)}
+#targets a{color:var(--sea)}
+#targets .hint{grid-column:1/-1}
+#tracker h2{margin:0}
+#tracking{margin:8px 0 15px}
+#tracker summary{font-size:13px;color:var(--sea)}
+#tracker details{padding:0;border:0;margin:6px 0 0}
+@media(max-width:680px){
+ #targets article{grid-template-columns:1fr 1fr;gap:8px}
+ #targets article>div:first-child{grid-column:1/-1}
+ #targets article>div:nth-child(3){text-align:right}
+}
 </style>
 __HEADER__
 <main><div class="cap">Management research &nbsp; / &nbsp; Language pilot</div>
-<h1>How CEOs describe the future</h1>
-<p>Explore firm and qualified statements in five earnings calls. Only the CEO’s opening remarks are included. These signals have no effect on guidance scores.</p>
+<h1>Management commitments and outlook</h1>
+<p>Five earnings calls · CEO opening remarks only · Separate from guidance scores</p>
 <section><div class="row"><div><button id="UBER">Uber</button> <button id="META">Meta</button></div>
 <label>Labels &nbsp;<select id="mode"><option value="labels">AI reference</option><option value="predictions">Model predictions</option></select></label></div></section>
+<section id="tracker">
+<div class="row"><h2>Commitment tracker</h2><select id="filter" aria-label="Commitment status"><option value="">All statuses</option><option>Pending</option><option>Met</option><option>Missed</option><option>Needs evidence</option><option>Review</option></select></div>
+<p id="tracking"></p><div id="targets" aria-live="polite"></div>
+<details><summary>How we check commitments</summary>
+<p>We screen selected CEO remarks for dated targets and review matches against the transcript. A linked company disclosure must confirm the outcome. A deadline passing without evidence leaves the target unresolved.</p>
+<p>Approximate goals, ceilings and unclear benchmarks need further review. The language classifier does not decide outcomes. Coverage is selective and updates require manual review.</p>
+<a href="https://github.com/ayush-cha/ceo-credibility-index/blob/main/LANGUAGE.md">Read the research method</a></details>
+</section>
 <div class="grid"><section><div class="cap" id="speaker"></div><h2>Outlook language by quarter</h2>
 <p>Share of all opening sentences, on a 0–100% scale</p>
 <small><i class="key"></i>Firm &nbsp; &nbsp; <i class="key q"></i>Qualified &nbsp; &nbsp; Gray includes unscreened sentences</small>
@@ -43,7 +65,7 @@ __HEADER__
 <details><summary>Method and limitations</summary><p>We screened CEO introductions for selected English words, then used AI to assign a contextual reference label to each match. Other includes historical descriptions, values and statements without a forecast. The chart divides each count by all sentences, including those outside the screen.</p>
 <p>The multinomial naive Bayes model learns from the cue words and reference labels in three earlier calls. It can miss context, negation, and forecasts without trigger words. Short remarks produce volatile rates. These figures cannot establish honesty, personal confidence or future returns.</p>
 <a href="https://github.com/ayush-cha/ceo-credibility-index/blob/main/LANGUAGE.md">Read the protocol</a></details>
-<small>CEO Credibility Index · v3.0.4 · Research snapshot · 28 December 2026</small></main>
+<small>CEO Credibility Index · v3.2.0 · Research snapshot · 29 December 2026</small></main>
 <script>
 const data=__DATA__, $=id=>document.getElementById(id), groups=['firm','qualified','other'];
 const notes={
@@ -65,7 +87,31 @@ function show(){
  }).join('')||'<tr><td colspan="4">No disagreements for this call.</td></tr>';
  fitTables();
 }
+const dates=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const fmt=d=>dates.format(new Date(d));
+const hints={
+ cities:'“Up to” sets a ceiling. It gives no minimum city count.',
+ muse:'We interpret “in the next year” as 12 months from the call. Meta did not specify a baseline in this passage.',
+ zoox:'This tracks ride availability only. It says nothing about trip volume or profitability.'
+};
+function promises(){
+ const rows=data.tracker.rows.filter(r=>r.ticker===ticker);
+ const total=status=>rows.filter(r=>r.status===status).length;
+ $('tracking').textContent=[rows[0].ceo,...['Met','Pending','Missed','Needs evidence','Review'].filter(total).map(k=>total(k)+' '+k.toLowerCase()),'As of '+fmt(data.tracker.asOf)].join(' · ');
+ $('targets').innerHTML=rows.filter(r=>!$('filter').value||r.status===$('filter').value).map(r=>{
+   const ev=r.evidence;
+   const target=r.op==='event'?'Launch':r.op+' '+r.amount.toLocaleString('en-US')+(r.unit==='×'?'×':' '+r.unit);
+   const hint=hints[r.metric]||(r.op==='≈'?'Approximate target. Management gave no tolerance.':'');
+   const observed=ev?(r.op==='event'?(ev.actual?'Launched':'Unavailable'):ev.actual.toLocaleString('en-US')+' '+r.unit)+' · '+fmt(ev.observed):'';
+   return `<article><div><strong>${r.title}</strong><small><a href="${r.source}" target="_blank" rel="noopener">Call · ${fmt(r.issued)}</a> · p. ${r.page}</small></div>
+   <div><strong>${target}</strong><small>By ${fmt(r.due)}</small></div>
+   <div><strong class="${r.status==='Met'?'confirmed':''}">${r.status}</strong><small>${ev?observed+'<br><a href="'+ev.url+'" target="_blank" rel="noopener">Disclosure · '+fmt(ev.published)+'</a>':'Awaiting evidence'}</small></div>
+   ${hint?'<small class="hint">'+hint+'</small>':''}</article>`
+ }).join('')||'<p>No commitments match this status.</p>';
+}
+$('filter').onchange=promises;
 function draw(){
+ promises();
  const rows=data.calls.filter(x=>x.ticker===ticker);
  for(const t of ['UBER','META'])$(t).setAttribute('aria-pressed',String(ticker===t));
  $('speaker').textContent=ticker==='UBER'?'Uber · Dara Khosrowshahi':'Meta · Mark Zuckerberg';
@@ -83,6 +129,6 @@ const m=data.matrix, totals=groups.map(c=>Object.values(m[c]).reduce((a,b)=>a+b)
 $('accuracy').textContent=correct+' of '+n+' labels agreed';
 $('baseline').textContent='Always choosing the most frequent test label would match '+Math.max(...totals)+' of '+n+'.';
 $('matrix').innerHTML='<tr><th>Reference ↓</th><th>Firm</th><th>Qualified</th><th>Other</th></tr>'+groups.map(c=>'<tr><th>'+c+'</th>'+groups.map(k=>'<td class="'+(k===c?'hit':'')+'">'+m[c][k]+'</td>').join('')+'</tr>').join('');
-for(const t of ['UBER','META'])$(t).onclick=()=>{ticker=t;history.replaceState(null,'','#'+t);draw()};
+for(const t of ['UBER','META'])$(t).onclick=()=>{ticker=t;$('filter').value="";history.replaceState(null,'','#'+t);draw()};
 $('call').onchange=$('diff').onchange=show;$('mode').onchange=draw;draw()
 </script></html>
