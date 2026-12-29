@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.3.1 · 2026-12-29
+
+- Added Zoom and Okta quarterly revenue extraction and January fiscal year validation. Published observations and scores are unchanged.
+
 ## 3.3.0 · 2026-12-29
 
 - v3.2.1 adds calendar deadlines, duplicate suppression and offline Uber outcome suggestions.

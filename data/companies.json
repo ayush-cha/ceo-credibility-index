@@ -338,7 +338,8 @@
   "ZM": {
     "name": "Zoom",
     "cik": "0001585521",
-    "adapter": null,
+    "adapter": "zoom",
+    "fiscal_year_end_month": 1,
     "ledger": "zm.csv",
     "ir_host": "www.sec.gov",
     "first": "2026Q3",
@@ -366,7 +367,8 @@
   "OKTA": {
     "name": "Okta",
     "cik": "0001660134",
-    "adapter": null,
+    "adapter": "okta",
+    "fiscal_year_end_month": 1,
     "ledger": "okta.csv",
     "ir_host": "www.sec.gov",
     "first": "2026Q3",

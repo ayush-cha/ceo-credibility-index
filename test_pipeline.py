@@ -180,3 +180,47 @@ class LyftTests(unittest.TestCase):
         for word in [b'Lyft', b'September 30, 2026', b'in millions', b'5.74', b'billion']:
             with self.assertRaises(ValueError):
                 extract_lyft(LYFT_RELEASE.replace(word, b'unknown'))
+
+
+ZOOM_RELEASE = b"""Zoom Communications Reports Financial Results for the Third Quarter of Fiscal Year 2027
+Fourth Quarter Fiscal Year 2027: Total revenue is expected to be between $1.293 billion and $1.298 billion
+Statements of Operations (Unaudited, in thousands, except share and per share amounts)
+Three Months Ended October 31, Nine Months Ended October 31, 2026 2025 2026 2025
+Revenue $ 1,290,638 $ 1,229,835"""
+OKTA_RELEASE = b"""Okta Announces Third Quarter Fiscal Year 2027 Financial Results
+For the fourth quarter of fiscal 2027, the Company expects: Total revenue of $837 million to $841 million
+Statements of Operations (dollars in millions, shares in thousands, except per share data) (unaudited)
+Three Months Ended October 31, Nine Months Ended October 31, 2026 2025 2026 2025
+Revenue: Subscription $ 820 $ 720 Professional services and other 14 22 Total revenue 834 742"""
+
+
+class FiscalRevenueTests(unittest.TestCase):
+    def test_january_year_end(self):
+        from extract import ADAPTERS
+        from storage import assessment
+        db = connect(':memory:')
+        self.addCleanup(db.close)
+        for ticker, adapter, body, filed, bounds, value in [
+            ('ZM', 'zoom', ZOOM_RELEASE, '2026-11-23', (1293,1298), 1290.638),
+            ('OKTA', 'okta', OKTA_RELEASE, '2026-12-01', (837,841), 834)
+        ]:
+            rows = ADAPTERS[adapter](body)
+            self.assertEqual(rows[0][:5], ('2027Q4','Revenue','guidance',*bounds))
+            self.assertEqual(rows[1][5], value)
+            self.assertEqual(assessment(db,ticker,ACC,filed,rows)[0], 'pending')
+            with self.assertRaises(ValueError):
+                assessment(db,ticker,ACC,filed,[('2028Q4',*rows[0][1:]),rows[1]])
+
+    def test_rollover(self):
+        from extract import ADAPTERS
+        body = OKTA_RELEASE.replace(b'Third Quarter Fiscal Year 2027',b'Fourth Quarter and Fiscal Year 2026')
+        body = body.replace(b'fourth quarter',b'first quarter').replace(b'October',b'January').replace(b'Nine',b'Twelve')
+        self.assertEqual([r[0] for r in ADAPTERS['okta'](body)], ['2027Q1','2026Q4'])
+
+    def test_reject_bad_evidence(self):
+        from extract import ADAPTERS
+        for body in [OKTA_RELEASE, ZOOM_RELEASE * 2] + [
+            ZOOM_RELEASE.replace(token,b'unknown') for token in
+            (b'thousands', b'billion', b'October 31', b'Fourth Quarter', b'2026 2025')]:
+            with self.assertRaises(ValueError):
+                ADAPTERS['zoom'](body)

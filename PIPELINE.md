@@ -53,7 +53,7 @@ an amendment as a new independent forecast. Before adding a completed quarter,
 verify both releases, definitions and dates, append both observations to the CSV,
 extend registry coverage, check the dashboard's fixed period labels, outlook card,
 year comparisons and chart bounds, regenerate with python build.py and run tests.
-Daily checks flag filings for review. They scan the registry and extract Uber and Lyft results.
+Daily checks flag filings for review. They scan the registry and extract Uber, Lyft, Zoom and Okta results.
 The workflow does not publish scores or backfill historical filings. All companies’
 published scores use the reviewed CSVs.
 
@@ -71,7 +71,7 @@ The digest covers raw Exhibit 99.1 bytes and may change if a server reformats HT
 2. Open [Daily SEC review](https://github.com/ayush-cha/ceo-credibility-index/actions/workflows/daily.yml) and select **Run workflow** on main, or wait for the daily schedule at 00:37 UTC (06:07 India time). A missing secret pauses the scan and writes a warning in the run summary.
 3. Read the summary and download the `sec-audit` artifact for details. Treat artifacts as public. They contain the SQLite workspace and JSON reports, never the contact configuration. Each upload lasts up to 30 days. The next run restores the latest retained workspace, including failed scans with retry entries. If no artifact survives, discovery restarts from the SEC recent feed with a 1 November 2025 lower bound. Archive separately for permanent history.
 
-The other 29 companies stay at discovery. Use the added count for arrivals and review .local/<ticker>.json for source links. An Uber or Lyft review or retry, feed error or workspace failure returns a nonzero exit. Network failures defer remaining requests. Pending guidance is expected. Review the original sources before editing the CSV. The job cannot change dashboard scores.
+The other 27 companies stay at discovery. Use the added count for arrivals and review .local/<ticker>.json for source links. A parser review or retry, feed error or workspace failure returns a nonzero exit. Network failures defer remaining requests. Pending guidance is expected. Review the original sources before editing the CSV. The job cannot change dashboard scores.
 
 For a local pass, set the same environment variable and run `python daily.py`. Local state stays in `.local/` independently of Actions.
 
@@ -84,3 +84,9 @@ Errors appear as Actions annotations and in the run summary. Failed steps also t
 ## Reading coverage
 
 The daily summary and daily.json count successful SEC feed checks. Failed checks name issuers whose discovery did not finish. Deferred issuers were never attempted. An issuer can pass discovery and still have an extraction or report write error. Check the errors section even when coverage is complete. If daily.json cannot be written, use the run log for the current attempt.
+
+### January fiscal year ends
+
+Zoom and Okta report Q1 through April and Q4 through January. The fiscal year takes its label from January. The parser checks the title, quarter-end date, column order and next-quarter outlook. It converts Zoom's statement from thousands and guidance from billions to USD millions. Okta reports both in millions. An unrecognised layout requires review.
+
+To replay from a fresh workspace, run `python pipeline.py ZM --since 2025-11-01` and repeat for OKTA. Through 29 December 2026, each issuer had four matched filings and one pending filing. The two pending Q4 FY2027 outlooks have no reviewed outcomes yet.

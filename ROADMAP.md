@@ -13,7 +13,7 @@
 
 - v2.6–v2.9 · Five sourced calls, CEO language classification, historical rates and internal evaluation.
 - v3.0 · Management language dashboard. See LANGUAGE.md for coverage and limitations.
-- Next · v3.1 commitment extraction.
+- v3.1–3.3.1 · Commitment extraction, 31 scored companies and four financial parsers.
 
 ## Phase 2 · completed through v2.5
 
@@ -35,4 +35,4 @@ Dates are targets, contingent on evidence and testing.
 - Phase 4 · 4–16 February. Test whether forecasting reliability predicts risk-adjusted returns using point-in-time data and controls for bias. Report null findings.
 - Phase 5 · 17 February – 15 March. Research exports, watchlists, screening, alerts and an API.
 
-Each company needs comparable initial guidance and reported results before inclusion. The daily SEC job extracts Uber and Lyft and flags other issuers for manual review.
+Each company needs comparable initial guidance and reported results before inclusion. The daily SEC job extracts Uber, Lyft, Zoom and Okta and flags other issuers for manual review.

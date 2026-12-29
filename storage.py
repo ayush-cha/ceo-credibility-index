@@ -70,7 +70,9 @@ def validate(db, ticker, accession, filed, rows):
             matched += 1
         else:
             d = date.fromisoformat(filed)
-            offset = quarter_id(quarter) - (d.year * 4 + (d.month-1)//3)
+            end_month = COMPANIES[ticker].get("fiscal_year_end_month", 12)
+            fiscal_period = d.year * 4 + (d.month - 1 + 12 - end_month) // 3
+            offset = quarter_id(quarter) - fiscal_period
             if offset != (0 if kind == "guidance" else -1):
                 raise ValueError("Check release date against quarter")
     return matched

@@ -7,7 +7,7 @@ import unittest
 
 from unittest.mock import patch
 from daily import main, run
-from test_pipeline import feed, PRIMARY, RELEASE, LYFT_RELEASE
+from test_pipeline import feed, PRIMARY, RELEASE, LYFT_RELEASE, ZOOM_RELEASE, OKTA_RELEASE
 from storage import COMPANIES
 
 
@@ -21,7 +21,11 @@ class DailyTests(unittest.TestCase):
     def fetch(self, url):
         self.calls.append(url)
         if 'submissions' in url:
-            return feed(cik=url.split('CIK')[1][:10])(url).replace('2026-11-04', '2026-11-05' if '1759509' in url else '2026-11-04')
+            return feed(cik=url.split('CIK')[1][:10])(url).replace('2026-11-04', '2026-11-05' if '1759509' in url else
+                '2026-11-23' if '1585521' in url else '2026-12-01' if '1660134' in url else '2026-11-04')
+        for cik, body in [('1585521', ZOOM_RELEASE), ('1660134', OKTA_RELEASE)]:
+            if f'/{cik}/' in url:
+                return PRIMARY if url.endswith('report.htm') else body
         if '/1759509/' in url:
             return PRIMARY if url.endswith('report.htm') else LYFT_RELEASE
         self.assertIn('/1543151/', url)
@@ -40,7 +44,7 @@ class DailyTests(unittest.TestCase):
         self.assertEqual(first['issuers']['UBER']['counts'], {'pending': 1})
         self.assertEqual(first['issuers']['LYFT']['counts'], {'pending': 1})
         self.assertEqual(first['issuers']['AMD']['counts'], {'new': 1})
-        self.assertEqual(len(self.calls), len(COMPANIES)+4)
+        self.assertEqual(len(self.calls), len(COMPANIES)+8)
         self.calls.clear()
         second = run(self.folder, self.fetch)
         self.assertEqual(second['changes'], [])

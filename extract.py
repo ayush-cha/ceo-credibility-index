@@ -1,4 +1,4 @@
-"""Strict adapters for Uber and Lyft quarterly earnings Exhibit 99.1."""
+"""Strict adapters for quarterly earnings Exhibit 99.1."""
 from decimal import Decimal
 from html.parser import HTMLParser
 import re
@@ -118,4 +118,52 @@ def extract_lyft(body):
              float(actual[1].replace(",", "")), "reported", actual[0])]
 
 
-ADAPTERS = {"uber": extract, "lyft": extract_lyft}
+ORDINALS = ("first", "second", "third", "fourth")
+QUARTER = r"(first|second|third|fourth) quarter"
+
+
+def january_revenue(body, ticker):
+    """Match fiscal outlook to the first GAAP quarterly column for January year ends."""
+    doc = Exhibit()
+    doc.feed(body.decode("utf8"))
+    text = " ".join(" ".join(doc.parts).split())
+    if ticker == "ZM":
+        title = r"Zoom Communications Reports (?:Financial Results for the )?"
+        outlook = (QUARTER + r" Fiscal Year (20\d\d): Total revenue is expected to be between "
+                   r"\$(\d+\.\d{3}) billion and \$(\d+\.\d{3}) billion")
+        units = r"\(Unaudited, in thousands, except share and per share amounts\)"
+        revenue = r"Revenue \$ (\d{1,3}(?:,\d{3})+) \$"
+        scale = 1000
+    elif ticker == "OKTA":
+        title = r"Okta Announces "
+        outlook = (r"For the " + QUARTER + r" of fiscal (20\d\d), the Company expects: "
+                   r"(?:• )?Total revenue of \$([0-9]\d{0,2}(?:,\d{3})*) million to \$([0-9]\d{0,2}(?:,\d{3})*) million")
+        units = r"\(dollars in millions, shares in thousands, except per share data\) \(unaudited\)"
+        revenue = r"Revenue: Subscription .{1,150}?Professional services and other [\d, ]+Total revenue ([0-9]\d{0,2}(?:,\d{3})*) "
+        scale = 1
+    else:
+        raise ValueError("Unsupported issuer")
+    headline = one(title + QUARTER + r" (?:of |and )?Fiscal Year (20\d\d)", text, "Fiscal results")
+    q = ORDINALS.index(headline[1].lower()) + 1
+    year = int(headline[2])
+    guide = one(outlook, text, "Revenue guidance")
+    if (guide[1].lower(), int(guide[2])) != (ORDINALS[q % 4], year + (q == 4)):
+        raise ValueError("Outlook is not for the following fiscal quarter")
+    end = ("April 30", "July 31", "October 31", "January 31")[q-1]
+    calendar = year - (q != 4)
+    columns = f"{calendar} {calendar-1}"
+    extra = ("", "Six Months", "Nine Months", "(?:Year|Twelve Months)")[q-1]
+    dates = f"{end}, {extra} Ended {end}, {columns} {columns}" if extra else f"{end}, {columns}"
+    result = one(r"Statements of Operations " + units + " Three Months Ended " +
+                 dates + " " + revenue, text, "Quarterly revenue")
+    low, high = (int(Decimal(v.replace(",", "")) * scale) for v in guide.groups()[2:])
+    actual = int(result[1].replace(",", "")) / scale
+    if not 0 < low < high or actual <= 0:
+        raise ValueError("Invalid revenue values")
+    return [(f"{guide[2]}Q{q%4+1}", "Revenue", "guidance", low, high, None, "direct range", guide[0]),
+            (f"{year}Q{q}", "Revenue", "actual", None, None, actual, "reported", result[0])]
+
+
+ADAPTERS = {"uber": extract, "lyft": extract_lyft,
+            "zoom": lambda body: january_revenue(body, "ZM"),
+            "okta": lambda body: january_revenue(body, "OKTA")}
