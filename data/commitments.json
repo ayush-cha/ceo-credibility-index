@@ -1,12 +1,63 @@
 {
   "targets": [
-    {"quarter":"2026Q1","page":3,"metric":"cities","op":"up to","amount":15,"due":"2026-12-31"},
-    {"quarter":"2026Q3","page":4,"metric":"zoox","op":"event","amount":1,"due":"2026-11-30"},
-    {"quarter":"2026Q3","page":4,"metric":"fleet","op":"≈","amount":700,"due":"2026-12-31"},
-    {"quarter":"2026Q3","page":4,"metric":"fleet","op":">","amount":2000,"due":"2027-12-31"},
-    {"quarter":"2026Q3","page":3,"metric":"muse","op":">","amount":10,"due":"2027-10-21"}
+    {
+      "quarter": "2026Q1",
+      "page": 3,
+      "metric": "cities",
+      "op": "up to",
+      "amount": 15,
+      "due": "2026-12-31"
+    },
+    {
+      "quarter": "2026Q3",
+      "page": 4,
+      "metric": "zoox",
+      "op": "event",
+      "amount": 1,
+      "due": "2026-11-30"
+    },
+    {
+      "quarter": "2026Q3",
+      "page": 4,
+      "metric": "fleet",
+      "op": "\u2248",
+      "amount": 700,
+      "due": "2026-12-31"
+    },
+    {
+      "quarter": "2026Q3",
+      "page": 4,
+      "metric": "fleet",
+      "op": ">",
+      "amount": 2000,
+      "due": "2027-12-31"
+    },
+    {
+      "quarter": "2026Q3",
+      "page": 3,
+      "metric": "muse",
+      "op": ">",
+      "amount": 10,
+      "due": "2027-10-21"
+    },
+    {
+      "quarter": "2026Q4",
+      "page": null,
+      "metric": "cobalt",
+      "op": ">",
+      "amount": 25,
+      "due": "2026-07-31"
+    }
   ],
   "disclosures": [
-    {"metric":"zoox","issued":"2026-11-04","due":"2026-11-30","observed":"2026-11-16","published":"2026-11-16","actual":1,"url":"https://www.uber.com/us/en/newsroom/zoox-on-uber/"}
+    {
+      "metric": "zoox",
+      "issued": "2026-11-04",
+      "due": "2026-11-30",
+      "observed": "2026-11-16",
+      "published": "2026-11-16",
+      "actual": 1,
+      "url": "https://www.uber.com/us/en/newsroom/zoox-on-uber/"
+    }
   ]
 }

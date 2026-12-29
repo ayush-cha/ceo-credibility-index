@@ -1,6 +1,6 @@
 # Management language pilot
 
-The [dashboard](https://ayush-cha.github.io/ceo-credibility-index/language.html) compares opening remarks by Dara Khosrowshahi and Mark Zuckerberg. The five PDF links, page numbers, cue sets, and AI annotations are in data/calls.json. Each call links to a reviewed reporting date in the financial ledger. The collection covers Uber Q1 and Q3 2026 and Meta Q1 through Q3 2026. Uber Q2 is missing. Compare only the periods displayed.
+The [dashboard](https://ayush-cha.github.io/ceo-credibility-index/language.html) compares opening remarks by Dara Khosrowshahi and Mark Zuckerberg. The original five PDF links, page numbers, cue sets, and AI annotations are in data/calls.json. Each call links to a reviewed reporting date in the financial ledger. The original collection covers Uber Q1 and Q3 2026 and Meta Q1 through Q3 2026. Uber Q2 is missing. Compare only the periods displayed.
 
 ## Reproducing the screen
 
@@ -22,3 +22,9 @@ Run `python commitments.py UBER 2026-11-04 < opening.txt` with the CEO opening p
 Review subsequent issuer releases manually. Add an observation keyed by metric, issue date and deadline. Record the observation date separately from the publication date, the actual in the original units, and a first-party link. For a launch, 1 means service started on the observation date and 0 requires explicit evidence that it had not started by the deadline. A later announcement alone does not prove a late launch. Snapshot counts must be measured on the target date. Advance AS_OF in commitments.py after review, then rebuild and run the tests. This workflow is separate from daily SEC discovery.
 
 A target stays pending until its deadline, then needs evidence until a matching disclosure is reviewed. Strict thresholds exclude equality. Approximate targets and ceilings require judgement even with data. For Muse, the anniversary is a research convention and the efficiency baseline is unspecified, so the result requires review. The classifier and numerical scores are unchanged. No fulfilment rate is inferred from this sample.
+
+## v3.2.1–3.3 additions
+
+Microsoft contributes two language-only calls. We processed Satya Nadella’s first full turn before Amy Hood in the [July 2026](https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q4) and [October 2026](https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1) transcripts. Their labels never enter model training. On these calls the model agreed with 17 of 22 provisional AI references, compared with 13 for always guessing other. The two calls share a speaker. This checks agreement on one unseen issuer, not human-validated accuracy. Microsoft has no financial rank. Its Cobalt deployment goal needs evidence specific to July 31.
+
+The rules now recognise calendar quarter ends for Uber fleet targets and month-end language for Microsoft Cobalt. Review fiscal versus calendar meaning manually. To suggest evidence for unresolved Uber fleet or launch targets from a dated issuer statement, run `python commitments.py UBER YYYY-MM-DD --disclosure-url URL < release.txt`. The date is the release date. The tool reads supplied text offline, accepts only narrow sentence patterns and writes candidates to stdout. It does not fetch the URL, confirm the text’s authenticity or publish changes. Check the original document, resolve conflicts and review the ledger before rebuilding.

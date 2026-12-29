@@ -71,7 +71,7 @@ The digest covers raw Exhibit 99.1 bytes and may change if a server reformats HT
 2. Open [Daily SEC review](https://github.com/ayush-cha/ceo-credibility-index/actions/workflows/daily.yml) and select **Run workflow** on main, or wait for the daily schedule at 00:37 UTC (06:07 India time). A missing secret pauses the scan and writes a warning in the run summary.
 3. Read the summary and download the `sec-audit` artifact for details. Treat artifacts as public. They contain the SQLite workspace and JSON reports, never the contact configuration. Each upload lasts up to 30 days. The next run restores the latest retained workspace, including failed scans with retry entries. If no artifact survives, discovery restarts from the SEC recent feed with a 1 November 2025 lower bound. Archive separately for permanent history.
 
-The other 18 companies stay at discovery. Use the added count for arrivals and review .local/<ticker>.json for source links. An Uber or Lyft review or retry, feed error or workspace failure returns a nonzero exit. Network failures defer remaining requests. Pending guidance is expected. Review the original sources before editing the CSV. The job cannot change dashboard scores.
+The other 29 companies stay at discovery. Use the added count for arrivals and review .local/<ticker>.json for source links. An Uber or Lyft review or retry, feed error or workspace failure returns a nonzero exit. Network failures defer remaining requests. Pending guidance is expected. Review the original sources before editing the CSV. The job cannot change dashboard scores.
 
 For a local pass, set the same environment variable and run `python daily.py`. Local state stays in `.local/` independently of Actions.
 

@@ -30,7 +30,7 @@
 
 Dates are targets, contingent on evidence and testing.
 
-- Phase 2 · 25 December 2026 – 9 January 2027. Automated discovery covers all 20 registered issuers.
+- Phase 2 · 25 December 2026 – 9 January 2027. Automated discovery covers all 31 registered issuers.
 - Phase 3 · 10 January – 3 February. Validate transcript analysis and track management commitments against subsequent disclosures.
 - Phase 4 · 4–16 February. Test whether forecasting reliability predicts risk-adjusted returns using point-in-time data and controls for bias. Report null findings.
 - Phase 5 · 17 February – 15 March. Research exports, watchlists, screening, alerts and an API.

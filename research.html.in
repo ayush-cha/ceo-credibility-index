@@ -9,21 +9,79 @@
 }
 @media(max-width:380px){nav{gap:8px}nav a{font-size:11px}}
 __THEME__
+#list [aria-selected=true]{box-shadow:inset 3px 0 var(--teal);background:#1a3436}
+@media(max-width:800px){
+ .wrap aside{display:block;position:relative;padding:0;margin:16px 4% 0;background:none;border:0;height:auto;width:auto;z-index:3}
+ .wrap aside .cap{display:none}
+ .wrap #search{font-size:16px;margin:0;height:42px;padding:0 12px}
+ .wrap #list{display:none;position:absolute;top:44px;width:100%;max-height:min(43vh,340px);background:var(--box);border:1px solid var(--line);border-radius:6px;padding:5px;box-shadow:0 14px 32px #0008}
+ .wrap #list.open{display:block}
+ .wrap #list button{min-height:48px}
+ .wrap main{padding-top:12px}
+ .wrap #company{grid-row:1;grid-column:1/-1}
+ .wrap #download{grid-column:1/-1;grid-row:2;justify-self:start;margin:0 0 12px}
+}
 </style>
 __HEADER__
-<div class=wrap><aside><div class=cap>Coverage &nbsp; / &nbsp; 20</div><input id=search placeholder="Search company or ticker" aria-label="Search"><div id=list></div></aside>
-<main><select id=mobile aria-label=Company></select><div class=head><div id=company></div><button id=download>Export CSV</button></div><div class=stat id=stats></div>
+<div class=wrap><aside><div class=cap>Coverage &nbsp; / &nbsp; __COUNT__</div><input id=search role=combobox aria-controls=list aria-autocomplete=list autocomplete=off spellcheck=false placeholder="Search company or ticker" aria-label="Search"><div id=list role=listbox aria-label="Company results"></div></aside>
+<main><div class=head><div id=company></div><button id=download>Export CSV</button></div><div class=stat id=stats></div>
 <div class=grid><section><div class=head><h2>Results vs guidance</h2><select id=range aria-label="History length"><option value=99>All quarters</option><option value=4>Last 4 quarters</option></select></div><p id=sub></p><div class=keys><span><i class=dot></i>Actual vs midpoint</span><span><i class=block></i>Guidance range</span></div><div class=chartscroll><div id=graph></div></div><p id=hover></p></section><section><h2>Score breakdown</h2><p>Component scores and weights</p><div class=break id=parts></div><hr><p id=note></p></section></div>
-<section><div class=head><h2>Guidance history</h2><small>USD MILLIONS &nbsp; / &nbsp; FISCAL QUARTERS</small></div><div class=scroll><table><thead><tr><th>Quarter</th><th>Guidance range</th><th>Reported</th><th>vs midpoint</th><th>Outcome</th><th>Sources</th></tr></thead><tbody id=ledger></tbody></table></div></section><footer><a href="uber.html">Full Uber study</a> · v3.2.0 · Scores use the latest four reviewed quarters. Company list is alphabetical after the selected issuer. Source links open original disclosures.</footer></main></div>
+<section><div class=head><h2>Guidance history</h2><small>USD MILLIONS &nbsp; / &nbsp; FISCAL QUARTERS</small></div><div class=scroll><table><thead><tr><th>Quarter</th><th>Guidance range</th><th>Reported</th><th>vs midpoint</th><th>Outcome</th><th>Sources</th></tr></thead><tbody id=ledger></tbody></table></div></section><footer><a href="uber.html">Full Uber study</a> · v3.3.0 · Scores use the latest four reviewed quarters. Company list is alphabetical after the selected issuer. Source links open original disclosures.</footer></main></div>
 <script>
 const data=DATASET,$=id=>document.getElementById(id),fmt=v=>v.toLocaleString('en-US'),pct=v=>(v>0?'+':'')+v.toFixed(2)+'%',q=r=>'Q'+r.quarter[5]+' FY'+r.quarter.slice(2,4);
 let current='UBER',visible=[];
 data.sort((a,b)=>a.ticker.localeCompare(b.ticker));
-$('mobile').innerHTML=data.map(x=>'<option value="'+x.ticker+'">'+x.ticker+' · '+x.name+'</option>').join('');
+const field=$('search'), menu=$('list');
+let active=-1;
+function highlight(i){
+ const options=menu.querySelectorAll('button');
+ if(!options.length)return;
+ active=(i+options.length)%options.length;
+ options.forEach((b,j)=>b.setAttribute('aria-selected',String(j===active)));
+ field.setAttribute('aria-activedescendant',options[active].id);
+ options[active].scrollIntoView({block:'nearest'});
+}
 function list(){
-const items=data.filter(x=>(x.ticker+' '+x.name).toLowerCase().includes($('search').value.toLowerCase())).sort((a,b)=>(b.ticker===current)-(a.ticker===current));
-$('list').innerHTML=items.map(x=>`<button class="${current===x.ticker?'on':''}" onclick="pick('${x.ticker}')"><span><b>${x.ticker}</b><span class=mut>${x.name}</span></span><span class="push num">${x.score.toFixed(1)}</span></button>`).join('')||'<p>No matches</p>'}
-function pick(t){current=t;$('range').value=99;$('mobile').value=t;list();$('list').scrollTop=0;draw()}
+ const query=field.value.trim().toLowerCase();
+ const rank=x=>!query?Number(x.ticker!==current):x.ticker.toLowerCase()===query?0:x.ticker.toLowerCase().startsWith(query)?1:x.name.toLowerCase().startsWith(query)?2:3;
+ const items=data.filter(x=>(x.ticker+' '+x.name).toLowerCase().includes(query)).sort((a,b)=>rank(a)-rank(b));
+ active=-1;
+ field.removeAttribute('aria-activedescendant');
+ menu.innerHTML=items.map(x=>`<button id="opt-${x.ticker}" role="option" tabindex="-1" class="${current===x.ticker?'on':''}" onclick="pick('${x.ticker}')"><span><b>${x.ticker}</b><span class=mut>${x.name}</span></span><span class="push num">${x.score.toFixed(1)}</span></button>`).join('')||'<p role="status">No matches</p>';
+ menu.scrollTop=0;
+ if(query)highlight(0);
+}
+function openList(){
+ field.setAttribute('aria-expanded','true');
+ menu.classList.add('open');
+ list();
+}
+function closeList(){
+ menu.classList.remove('open');
+ field.setAttribute('aria-expanded',String(!matchMedia('(max-width:800px)').matches));
+ field.value='';
+ list();
+}
+function pick(t){
+ current=t;
+ $('range').value=99;
+ field.placeholder=matchMedia('(max-width:800px)').matches?t+' · Search companies':'Search company or ticker';
+ field.blur();
+ closeList();
+ draw();
+}
+field.onfocus=field.oninput=field.onclick=openList;
+field.onkeydown=e=>{
+ if(e.isComposing)return;
+ if(e.key==='Escape'){field.blur();closeList();return}
+ if(!['ArrowDown','ArrowUp','Enter'].includes(e.key))return;
+ e.preventDefault();
+ if(e.key==='Enter')menu.querySelector('[aria-selected=true]')?.click();
+ else highlight(active===-1 && e.key==='ArrowUp'?-1:active+(e.key==='ArrowDown'?1:-1));
+};
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('aside')&&menu.classList.contains('open'))closeList()});
+field.addEventListener('keydown',e=>{if(e.key==='Tab')closeList()});
+matchMedia('(max-width:800px)').addEventListener('change',closeList);
 function draw(){
 const x=data.find(x=>x.ticker===current),rows=visible=x.history.slice(-Number($('range').value)),last=rows.at(-1);
 $('company').innerHTML=`<h1>${x.name} <span class=tag>${x.ticker}</span></h1><span class=mut>${x.current.name} &nbsp; · &nbsp; ${x.sector} &nbsp; · &nbsp; ${x.metric}</span>`;
@@ -31,19 +89,19 @@ $('stats').innerHTML=[['Guidance score',x.score.toFixed(1),matchMedia('(max-widt
 $('parts').innerHTML=Object.entries(x.components).map(([k,v],i)=>`<div><div class=pair>${k[0].toUpperCase()+k.slice(1)} <small>${[40,25,20,15][i]}%</small><b class="num push">${v.toFixed(1)}</b></div><div class=track><div style="width:${v}%"></div></div></div>`).join('');
 $('note').innerHTML='<b style="color:#dae5ef">'+x.label+'</b><br>'+ (x.gap==null?'No comparable sector peer.':Math.abs(x.gap).toFixed(1)+' points '+(x.gap<0?'below':'above')+' the sector peer median of '+x.peer_score.toFixed(1)+' ('+x.peer_count+' peer'+(x.peer_count>1?'s':'')+').');
 $('sub').textContent=x.metric+' · '+rows.length+' fiscal quarters';
-const width=Math.min(650,Math.max(245,$('graph').clientWidth)),compact=width<520;
+const width=Math.min(650,Math.max(245,$('graph').clientWidth));
 const step=Math.max(.5,Math.ceil(Math.max(...rows.map(r=>Math.max(Math.abs(r.error),r.width/2)))/2*2)/2),X=i=>56+i*(width-108)/(rows.length-1),Y=v=>106-v*43/step;
 let svg='<svg viewBox="0 0 '+width+' 228" role="img" aria-label="Guidance ranges and results in percent of midpoint">';
 for(let i=-2;i<=2;i++)svg+=`<path stroke="${i?'#273341':'#738ba4'}" stroke-dasharray="${i?'0':'4 4'}" d="M49 ${Y(i*step)}H${width-38}"/><text fill="#a4b7c8" font-size="12" x="40" text-anchor="end" y="${Y(i*step)+4}">${i*step}%</text>`;
 const coords=f=>rows.map((r,i)=>X(i)+','+Y(f(r)));
 svg+='<polygon fill="#304966" fill-opacity=".75" stroke="#52759a" points="'+coords(r=>r.width/2).concat(coords(r=>-r.width/2).reverse()).join(' ')+'"/><polyline fill="none" stroke="#61e2bf" stroke-width="2.8" points="'+coords(r=>r.error).join(' ')+'"/>';
-rows.forEach((r,i)=>svg+=`<g tabindex="0" onfocus="readout(${i})" onmouseenter="readout(${i})" onclick="readout(${i})"><rect fill="transparent" x="${X(i)-Math.min(24,(width-108)/(rows.length-1)/2)}" width="${Math.min(48,(width-108)/(rows.length-1))}" height="208"/><circle cx="${X(i)}" cy="${Y(r.error)}" r="4.4" fill="#61e2bf" stroke="#101821" stroke-width="1.8"/><text font-size="11" fill="#9fb1c4" x="${X(i)}" y="219" text-anchor="middle">${!compact||rows.length<=4||i===rows.length-1||(i%Math.ceil(55*(rows.length-1)/(width-108))===0&&X(rows.length-1)-X(i)>49)?'Q'+r.quarter[5]+' ’'+r.quarter.slice(2,4):''}</text></g>`);
+rows.forEach((r,i)=>svg+=`<g tabindex="0" onfocus="readout(${i})" onmouseenter="readout(${i})" onclick="readout(${i})"><rect fill="transparent" x="${X(i)-Math.min(24,(width-108)/(rows.length-1)/2)}" width="${Math.min(48,(width-108)/(rows.length-1))}" height="208"/><circle cx="${X(i)}" cy="${Y(r.error)}" r="4.4" fill="#61e2bf" stroke="#101821" stroke-width="1.8"/><text font-size="11" fill="#9fb1c4" x="${X(i)}" y="219" text-anchor="middle">${(width-108)/(rows.length-1)>=46||rows.length<=4||i===rows.length-1||(i%Math.ceil(55*(rows.length-1)/(width-108))===0&&X(rows.length-1)-X(i)>49)?'Q'+r.quarter[5]+' ’'+r.quarter.slice(2,4):''}</text></g>`);
 $('graph').innerHTML=svg+'</svg>';readout(rows.length-1);
 $('ledger').innerHTML=rows.slice().reverse().map(r=>`<tr><td>${q(r)}</td><td>${fmt(r.low)} – ${fmt(r.high)}</td><td>${fmt(r.actual)}</td><td>${pct(r.error)}</td><td class="${r.result=='Above'?'mint':r.result=='Below'?'red':'mut'}">${r.result}</td><td><a href="${r.guidance_url}">Guide <svg aria-hidden="true" style="display:inline;width:10px" viewBox="0 0 12 12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a> &nbsp; <a href="${r.results_url}">Result <svg aria-hidden="true" style="display:inline;width:10px" viewBox="0 0 12 12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></td></tr>`).join('')
 fitTables();
 }
 function readout(i){const r=visible[i];$('hover').innerHTML=`<b style="color:white">${q(r)}</b> &nbsp; <b class=mint>${pct(r.error)}</b> &nbsp; · &nbsp; $${fmt(r.actual)}m reported &nbsp; · &nbsp; ${r.result} range`}
-$('search').oninput=list;$('mobile').onchange=e=>pick(e.target.value);$('range').onchange=draw;$('download').onclick=()=>{let a=document.createElement('a');a.download=current+'-guidance.csv';a.href=URL.createObjectURL(new Blob(['quarter,low_usdm,high_usdm,actual_usdm,error_pct\n'+visible.map(r=>[r.quarter,r.low,r.high,r.actual,r.error].join(',')).join('\n')]));a.click()};pick('UBER')
+$('range').onchange=draw;$('download').onclick=()=>{let a=document.createElement('a');a.download=current+'-guidance.csv';a.href=URL.createObjectURL(new Blob(['quarter,low_usdm,high_usdm,actual_usdm,error_pct\n'+visible.map(r=>[r.quarter,r.low,r.high,r.actual,r.error].join(',')).join('\n')]));a.click()};pick('UBER')
 let lastWidth=$('graph').clientWidth;
 new ResizeObserver(()=>{if(lastWidth!==$('graph').clientWidth){lastWidth=$('graph').clientWidth;draw()}}).observe($('graph'));
 </script>

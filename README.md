@@ -6,12 +6,14 @@ How closely do quarterly results track the ranges companies originally gave inve
 [Commitment tracker and language pilot](https://ayush-cha.github.io/ceo-credibility-index/language.html) · [Method and limitations](LANGUAGE.md)
 
 
-Version 3.2.0 covers 103 reviewed observations for 20 companies as of 16 December 2026. The comparison page uses four consecutive reported quarters per issuer and a single metric per company. Each record links the original outlook and its reported result. Use the group CSV for independent checks. Filter by sector or select a pair to see the current CEO term, dated sources and leadership changes between guidance and results.
+The five-year history applies to Meta only. Lyft has 12 quarters. The Language lab also covers Microsoft separately from the 31 scored issuers. New financial issuers use the original quarterly revenue range in USD millions. Each SEC link leads to the issuer’s earnings exhibit. MongoDB’s September leadership change falls between guidance and reporting.
+
+Version 3.3.0 covers 176 reviewed observations for 31 companies as of 16 December 2026. The comparison page uses four consecutive reported quarters per issuer and a single metric per company. Each record links the original outlook and its reported result. Use the group CSV for independent checks. Filter by sector or select a pair to see the current CEO term, dated sources and leadership changes between guidance and results.
 
 | Comparison | Companies | Scope |
 |---|---|---|
 | Gross bookings | Uber, Lyft | Company-wide bookings with different business mixes |
-| Total revenue | AMD, Amazon, Analog Devices, Cloudflare, CrowdStrike, Datadog, Intel, Marvell, Meta, Micron, NVIDIA, NXP, Pinterest, Qualcomm, Reddit, Salesforce, Texas Instruments | Amazon reports net sales. The group spans different industries. |
+| Total revenue | AMD, Amazon, Analog Devices, Cloudflare, CrowdStrike, Datadog, Intel, Marvell, Meta, Micron, NVIDIA, NXP, Pinterest, Qualcomm, Reddit, Salesforce, Texas Instruments, AppLovin, Docusign, Elastic, HubSpot, MongoDB, Okta, Palantir, Palo Alto Networks, Twilio, Zoom, Zscaler | Amazon reports net sales. The group spans different industries. |
 | Product revenue | Snowflake | Standalone profile until another comparable issuer is available |
 
 The default Uber study includes both Gross Bookings and Adjusted EBITDA over eleven quarters. Its score and period differ from the bookings-only leaderboard. The score combines delivery (40%), midpoint accuracy (25%), consistency (20%) and range precision (15%). It cannot establish management honesty or predict security returns.
@@ -20,7 +22,7 @@ The default Uber study includes both Gross Bookings and Adjusted EBITDA over ele
 
 [Set up daily checks or run locally](PIPELINE.md) · [Verification snapshot](data/sec-checks.csv)
 
-Daily SEC checks screen all 20 companies for Item 2.02 filings. Uber and Lyft have automatic extraction. The other 18 require manual extraction. Every score change requires review. Select **Latest · Q3 2026** to see how Gross Bookings fell inside guidance while adjusted EBITDA exceeded the translated upper bound by $3 million.
+Daily SEC checks screen all 31 companies for Item 2.02 filings. Uber and Lyft have automatic extraction. The other 29 require manual extraction. Every score change requires review. Select **Latest · Q3 2026** to see how Gross Bookings fell inside guidance while adjusted EBITDA exceeded the translated upper bound by $3 million.
 
 ## 2026 update
 

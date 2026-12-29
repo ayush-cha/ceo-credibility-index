@@ -58,11 +58,11 @@ def verify_peers(page,width):
         assert page.locator('#metrics dl dd').count() > 0
         page.click('#metrics button')
     assert page.locator('#board tr').count()==2
-    assert page.locator('.trendline').count()==12
+    assert page.locator('.trendline').count()==17
     page.locator('.trend summary').first.click()
     assert page.locator('.trendline').first.is_visible()
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-    for group,count in [('Total revenue',17),('Product revenue',1),('Gross bookings',2)]:
+    for group,count in [('Total revenue',28),('Product revenue',1),('Gross bookings',2)]:
         page.select_option('#group',label=group)
         assert page.locator('#board tr').count()==count
         assert page.locator('article').count()==min(2,count)
@@ -126,6 +126,9 @@ def verify_language(page, width):
     page.select_option('#mode','predictions')
     page.select_option('#call','2026Q1')
     assert 'Training call' in page.inner_text('#source')
+    page.click('#MSFT')
+    assert '17 of 22' in page.inner_text('#accuracy')
+    assert 'Needs evidence' in page.inner_text('#targets')
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
 
 
@@ -133,20 +136,33 @@ def verify_research(page, width):
     page.set_viewport_size({'width':width, 'height':975})
     page.goto((ROOT/'index.html').as_uri())
     verify_navigation(page)
-    assert page.locator('#list button').count() == 20
+    assert page.locator('#list button').count() == 31
     assert page.locator('#stats strong').first.inner_text() == '88.7'
     assert page.locator('#graph circle').count() == 11
     assert page.locator('#graph circle').last.evaluate(
         "e => e.getBoundingClientRect().right <= innerWidth")
     assert page.locator('#ledger a').count() == 22
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    page.fill('#search','no such issuer')
+    assert 'No matches' in page.inner_text('#list')
+    page.fill('#search','m')
+    page.press('#search','ArrowDown')
+    page.press('#search','Enter')
+    assert 'Meta Platforms' in page.inner_text('#company')
+    assert page.locator('#graph circle').count()==20
+    page.fill('#search','LYF')
+    page.press('#search','Enter')
+    assert 'Lyft' in page.inner_text('#company')
+    page.fill('#search','uber')
+    page.press('#search','Enter')
     page.select_option('#range','4')
     assert page.locator('#ledger tr').count() == 4
     if width > 800:
         page.fill('#search','Micron')
         page.locator('#list button').click()
     else:
-        page.select_option('#mobile','MU')
+        page.fill('#search','micr')
+        page.locator('#opt-MU').click()
     assert page.locator('#stats strong').first.inner_text() == '63.4'
     with page.expect_download() as download:
         page.click('#download')

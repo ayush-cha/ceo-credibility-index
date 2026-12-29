@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.3.0 · 2026-12-29
+
+- v3.2.1 adds calendar deadlines, duplicate suppression and offline Uber outcome suggestions.
+- v3.2.2 adds two Microsoft transcripts as a separate issuer validation set.
+- v3.3 adds eleven financial issuers, extends Meta to 20 quarters and Lyft to 12, and adds ticker and company autocomplete for phones and desktops. The leaderboard still uses the latest four quarters.
+
 ## 3.2.0 · 2026-12-29
 
 - v3.1 screens CEO openings for dated AV and efficiency targets.

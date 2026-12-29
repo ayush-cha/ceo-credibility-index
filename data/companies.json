@@ -19,7 +19,7 @@
     "adapter": "lyft",
     "ledger": "lyft.csv",
     "ir_host": "investor.lyft.com",
-    "first": "2025Q1",
+    "first": "2023Q4",
     "last": "2026Q3",
     "metrics": [
       "Gross Bookings"
@@ -75,7 +75,7 @@
     "adapter": null,
     "ledger": "meta.csv",
     "ir_host": "investor.atmeta.com",
-    "first": "2025Q3",
+    "first": "2021Q4",
     "last": "2026Q3",
     "metrics": [
       "Revenue"
@@ -278,5 +278,159 @@
     ],
     "basis": "direct range",
     "sector": "Digital advertising"
+  },
+  "PLTR": {
+    "name": "Palantir",
+    "cik": "0001321655",
+    "adapter": null,
+    "ledger": "pltr.csv",
+    "ir_host": "www.sec.gov",
+    "first": "2025Q3",
+    "last": "2026Q3",
+    "metrics": [
+      "Revenue"
+    ],
+    "basis": "direct range",
+    "sector": "Software"
+  },
+  "HUBS": {
+    "name": "HubSpot",
+    "cik": "0001404655",
+    "adapter": null,
+    "ledger": "hubs.csv",
+    "ir_host": "www.sec.gov",
+    "first": "2025Q4",
+    "last": "2026Q3",
+    "metrics": [
+      "Revenue"
+    ],
+    "basis": "direct range",
+    "sector": "Software"
+  },
+  "TWLO": {
+    "name": "Twilio",
+    "cik": "0001447669",
+    "adapter": null,
+    "ledger": "twlo.csv",
+    "ir_host": "www.sec.gov",
+    "first": "2025Q3",
+    "last": "2026Q3",
+    "metrics": [
+      "Revenue"
+    ],
+    "basis": "direct range",
+    "sector": "Software"
+  },
+  "APP": {
+    "name": "AppLovin",
+    "cik": "0001751008",
+    "adapter": null,
+    "ledger": "app.csv",
+    "ir_host": "www.sec.gov",
+    "first": "2025Q3",
+    "last": "2026Q3",
+    "metrics": [
+      "Revenue"
+    ],
+    "basis": "direct range",
+    "sector": "Digital advertising"
+  },
+  "ZM": {
+    "name": "Zoom",
+    "cik": "0001585521",
+    "adapter": null,
+    "ledger": "zm.csv",
+    "ir_host": "www.sec.gov",
+    "first": "2026Q3",
+    "last": "2027Q3",
+    "metrics": [
+      "Revenue"
+    ],
+    "basis": "direct range",
+    "sector": "Software"
+  },
+  "DOCU": {
+    "name": "Docusign",
+    "cik": "0001261333",
+    "adapter": null,
+    "ledger": "docu.csv",
+    "ir_host": "www.sec.gov",
+    "first": "2026Q3",
+    "last": "2027Q3",
+    "metrics": [
+      "Revenue"
+    ],
+    "basis": "direct range",
+    "sector": "Software"
+  },
+  "OKTA": {
+    "name": "Okta",
+    "cik": "0001660134",
+    "adapter": null,
+    "ledger": "okta.csv",
+    "ir_host": "www.sec.gov",
+    "first": "2026Q3",
+    "last": "2027Q3",
+    "metrics": [
+      "Revenue"
+    ],
+    "basis": "direct range",
+    "sector": "Software"
+  },
+  "ZS": {
+    "name": "Zscaler",
+    "cik": "0001713683",
+    "adapter": null,
+    "ledger": "zs.csv",
+    "ir_host": "www.sec.gov",
+    "first": "2026Q1",
+    "last": "2027Q1",
+    "metrics": [
+      "Revenue"
+    ],
+    "basis": "direct range",
+    "sector": "Software"
+  },
+  "MDB": {
+    "name": "MongoDB",
+    "cik": "0001441816",
+    "adapter": null,
+    "ledger": "mdb.csv",
+    "ir_host": "www.sec.gov",
+    "first": "2026Q4",
+    "last": "2027Q3",
+    "metrics": [
+      "Revenue"
+    ],
+    "basis": "direct range",
+    "sector": "Software"
+  },
+  "PANW": {
+    "name": "Palo Alto Networks",
+    "cik": "0001327567",
+    "adapter": null,
+    "ledger": "panw.csv",
+    "ir_host": "www.sec.gov",
+    "first": "2026Q1",
+    "last": "2027Q1",
+    "metrics": [
+      "Revenue"
+    ],
+    "basis": "direct range",
+    "sector": "Software"
+  },
+  "ESTC": {
+    "name": "Elastic",
+    "cik": "0001707753",
+    "adapter": null,
+    "ledger": "estc.csv",
+    "ir_host": "www.sec.gov",
+    "first": "2026Q2",
+    "last": "2027Q2",
+    "metrics": [
+      "Revenue"
+    ],
+    "basis": "direct range",
+    "sector": "Software"
   }
 }

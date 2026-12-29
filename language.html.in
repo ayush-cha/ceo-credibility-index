@@ -36,8 +36,8 @@ __THEME__
 __HEADER__
 <main><div class="cap">Management research &nbsp; / &nbsp; Language pilot</div>
 <h1>Management commitments and outlook</h1>
-<p>Five earnings calls · CEO opening remarks only · Separate from guidance scores</p>
-<section><div class="row"><div><button id="UBER">Uber</button> <button id="META">Meta</button></div>
+<p>Seven earnings calls · CEO opening remarks only · Separate from guidance scores</p>
+<section><div class="row"><div><button id="UBER">Uber</button> <button id="META">Meta</button> <button id="MSFT">Microsoft</button></div>
 <label>Labels &nbsp;<select id="mode"><option value="labels">AI reference</option><option value="predictions">Model predictions</option></select></label></div></section>
 <section id="tracker">
 <div class="row"><h2>Commitment tracker</h2><select id="filter" aria-label="Commitment status"><option value="">All statuses</option><option>Pending</option><option>Met</option><option>Missed</option><option>Needs evidence</option><option>Review</option></select></div>
@@ -53,10 +53,10 @@ __HEADER__
 <div id="chart"></div><div class="note" id="change"></div>
 <small>Firm statements express a definite future outcome. Qualified statements include expectations, estimates or conditions. A change in topic can move both rates.</small>
 </section>
-<section><div class="cap">Model check &nbsp; / &nbsp; Q3 2026</div><h2 id="accuracy"></h2>
-<p>Across both CEOs, rows show AI reference labels and columns show model predictions.</p>
+<section><div class="cap" id="sample"></div><h2 id="accuracy"></h2>
+<p>Rows show AI reference labels and columns show model predictions.</p>
 <div class="scroll"><table id="matrix"></table></div>
-<p id="baseline"></p><small>The model saw Q1 and Q2 examples during training. Q3 labels came from the same AI-assisted review process. This small test excludes sentences without cues and lacks independent human review.</small>
+<p id="baseline"></p><small>Only Uber and Meta examples were used for training. This small test excludes sentences without cues and lacks independent human review.</small>
 </section></div>
 <section><div class="row"><h2>Inspect the evidence</h2><select aria-label="Call" id="call"></select></div>
 <div id="source"></div><p id="context" class="note"></p>
@@ -65,20 +65,22 @@ __HEADER__
 <details><summary>Method and limitations</summary><p>We screened CEO introductions for selected English words, then used AI to assign a contextual reference label to each match. Other includes historical descriptions, values and statements without a forecast. The chart divides each count by all sentences, including those outside the screen.</p>
 <p>The multinomial naive Bayes model learns from the cue words and reference labels in three earlier calls. It can miss context, negation, and forecasts without trigger words. Short remarks produce volatile rates. These figures cannot establish honesty, personal confidence or future returns.</p>
 <a href="https://github.com/ayush-cha/ceo-credibility-index/blob/main/LANGUAGE.md">Read the protocol</a></details>
-<small>CEO Credibility Index · v3.2.0 · Research snapshot · 29 December 2026</small></main>
+<small>CEO Credibility Index · v3.3.0 · Research snapshot · 29 December 2026</small></main>
 <script>
 const data=__DATA__, $=id=>document.getElementById(id), groups=['firm','qualified','other'];
 const notes={
+ MSFT2026Q4:'Nadella described a month-end deployment target for Cobalt 200 racks.',
+ MSFT2027Q1:'Nadella discussed how the new base model would be used across upcoming AI models.',
  UBER2026Q1:'Khosrowshahi described the role he expects a hybrid vehicle network to play.',
  UBER2026Q3:'Khosrowshahi gave an approximate year-end target for fully driverless vehicles. A target still needs to be checked against deployment.',
  META2026Q1:'Zuckerberg discussed how AI could change recommendations and content creation.',
  META2026Q2:'Zuckerberg outlined potential business uses for agents and how Meta might charge for them.',
  META2026Q3:'Zuckerberg discussed adoption and monetisation of Muse, acknowledging the difficulty of forecasting growth.'
 };
-let ticker=location.hash==='#META'?'META':'UBER';
+let ticker=['#META','#MSFT'].includes(location.hash)?location.hash.slice(1):'UBER';
 function show(){
  const r=data.calls.find(x=>x.ticker===ticker && x.quarter===$('call').value);
- $('source').innerHTML=`<a href="${r.url}#page=${r.page}" target="_blank" rel="noopener">Open transcript</a> · ${r.date} · ${r.sentences} sentences · ${Object.keys(r.cues).length} screened in · ${r.split==='test'?'Test':'Training'} call`;
+ $('source').innerHTML=`<a href="${r.url}${r.page?'#page='+r.page:''}" target="_blank" rel="noopener">Open transcript</a> · ${r.date} · ${r.sentences} sentences · ${Object.keys(r.cues).length} screened in · ${r.split==='external'?'Held-out issuer':r.split==='test'?'Test':'Training'} call`;
  $('context').textContent=notes[ticker+r.quarter];
  $('evidence').innerHTML=Object.entries(r.cues).map(([i,v])=>{
  const miss=r.labels[i]!==r.predictions[i];
@@ -97,13 +99,13 @@ const hints={
 function promises(){
  const rows=data.tracker.rows.filter(r=>r.ticker===ticker);
  const total=status=>rows.filter(r=>r.status===status).length;
- $('tracking').textContent=[rows[0].ceo,...['Met','Pending','Missed','Needs evidence','Review'].filter(total).map(k=>total(k)+' '+k.toLowerCase()),'As of '+fmt(data.tracker.asOf)].join(' · ');
+ $('tracking').textContent=[rows[0].ceo,...['Met','Pending','Missed','Needs evidence','Review'].filter(total).map(k=>k+' '+total(k)),'As of '+fmt(data.tracker.asOf)].join(' · ');
  $('targets').innerHTML=rows.filter(r=>!$('filter').value||r.status===$('filter').value).map(r=>{
    const ev=r.evidence;
    const target=r.op==='event'?'Launch':r.op+' '+r.amount.toLocaleString('en-US')+(r.unit==='×'?'×':' '+r.unit);
    const hint=hints[r.metric]||(r.op==='≈'?'Approximate target. Management gave no tolerance.':'');
    const observed=ev?(r.op==='event'?(ev.actual?'Launched':'Unavailable'):ev.actual.toLocaleString('en-US')+' '+r.unit)+' · '+fmt(ev.observed):'';
-   return `<article><div><strong>${r.title}</strong><small><a href="${r.source}" target="_blank" rel="noopener">Call · ${fmt(r.issued)}</a> · p. ${r.page}</small></div>
+   return `<article><div><strong>${r.title}</strong><small><a href="${r.source}" target="_blank" rel="noopener">Call · ${fmt(r.issued)}</a>${r.page?' · p. '+r.page:' · CEO opening'}</small></div>
    <div><strong>${target}</strong><small>By ${fmt(r.due)}</small></div>
    <div><strong class="${r.status==='Met'?'confirmed':''}">${r.status}</strong><small>${ev?observed+'<br><a href="'+ev.url+'" target="_blank" rel="noopener">Disclosure · '+fmt(ev.published)+'</a>':'Awaiting evidence'}</small></div>
    ${hint?'<small class="hint">'+hint+'</small>':''}</article>`
@@ -111,24 +113,28 @@ function promises(){
 }
 $('filter').onchange=promises;
 function draw(){
+ validateModel();
  promises();
  const rows=data.calls.filter(x=>x.ticker===ticker);
- for(const t of ['UBER','META'])$(t).setAttribute('aria-pressed',String(ticker===t));
- $('speaker').textContent=ticker==='UBER'?'Uber · Dara Khosrowshahi':'Meta · Mark Zuckerberg';
+ for(const t of ['UBER','META','MSFT'])$(t).setAttribute('aria-pressed',String(ticker===t));
+ $('speaker').textContent=ticker==='MSFT'?'Microsoft · Satya Nadella':ticker==='UBER'?'Uber · Dara Khosrowshahi':'Meta · Mark Zuckerberg';
  const rates=rows.map(r=>groups.map(g=>Object.values(r[$('mode').value]).filter(c=>c===g).length*100/r.sentences));
  $('chart').innerHTML=rows.map((r,i)=>{
  const [a,b]=rates[i];
  return `<div class="row"><strong>${r.quarter}</strong><small>${a.toFixed(1)}% firm · ${b.toFixed(1)}% qualified</small></div><div class="bar"><i style="width:${a}%"></i><b style="width:${b}%"></b></div>`
  }).join('');
  const d=rates.at(-1)[1]-rates.at(-2)[1];
- $('change').textContent='Q3 vs '+rows.at(-2).quarter+' · Qualified share '+(d>0?'+':'')+d.toFixed(1)+' percentage points.'+(ticker==='UBER'?' Q2 transcript unavailable in this sample.':'');
+ $('change').textContent=rows.at(-1).quarter+' vs '+rows.at(-2).quarter+' · Qualified share '+(d>0?'+':'')+d.toFixed(1)+' percentage points.'+(ticker==='UBER'?' Q2 transcript unavailable in this sample.':'');
  $('call').innerHTML=rows.reverse().map(r=>'<option>'+r.quarter+'</option>').join('');
  show()
 }
-const m=data.matrix, totals=groups.map(c=>Object.values(m[c]).reduce((a,b)=>a+b)), n=totals.reduce((a,b)=>a+b), correct=groups.reduce((s,c)=>s+m[c][c],0);
+function validateModel(){
+ $('sample').textContent=ticker==='MSFT'?'Unseen issuer / Microsoft':'Model check / Uber + Meta Q3 2026';
+ const m=ticker==='MSFT'?data.external:data.matrix, totals=groups.map(c=>Object.values(m[c]).reduce((a,b)=>a+b)), n=totals.reduce((a,b)=>a+b), correct=groups.reduce((s,c)=>s+m[c][c],0);
 $('accuracy').textContent=correct+' of '+n+' labels agreed';
 $('baseline').textContent='Always choosing the most frequent test label would match '+Math.max(...totals)+' of '+n+'.';
 $('matrix').innerHTML='<tr><th>Reference ↓</th><th>Firm</th><th>Qualified</th><th>Other</th></tr>'+groups.map(c=>'<tr><th>'+c+'</th>'+groups.map(k=>'<td class="'+(k===c?'hit':'')+'">'+m[c][k]+'</td>').join('')+'</tr>').join('');
-for(const t of ['UBER','META'])$(t).onclick=()=>{ticker=t;$('filter').value="";history.replaceState(null,'','#'+t);draw()};
+}
+for(const t of ['UBER','META','MSFT'])$(t).onclick=()=>{ticker=t;$('filter').value="";history.replaceState(null,'','#'+t);draw()};
 $('call').onchange=$('diff').onchange=show;$('mode').onchange=draw;draw()
 </script></html>

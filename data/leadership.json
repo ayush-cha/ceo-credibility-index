@@ -154,5 +154,88 @@
       "since": "2015-07",
       "source": "https://www.sec.gov/Archives/edgar/data/1713445/000162828024010137/reddit-sx1a1.htm"
     }
+  ],
+  "PLTR": [
+    {
+      "name": "Alex Karp",
+      "since": "2005",
+      "source": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000019/pltr-20260423.htm"
+    }
+  ],
+  "HUBS": [
+    {
+      "name": "Yamini Rangan",
+      "since": "2021-09-07",
+      "source": "https://www.sec.gov/Archives/edgar/data/1404655/000095017021000794/hubs-20210804ex99_2.htm"
+    }
+  ],
+  "TWLO": [
+    {
+      "name": "Khozema Shipchandler",
+      "since": "2024-01-08",
+      "source": "https://www.sec.gov/Archives/edgar/data/1447669/000119312524004000/d551551dex991.htm"
+    }
+  ],
+  "APP": [
+    {
+      "name": "Adam Foroughi",
+      "since": "2011-12",
+      "source": "https://www.sec.gov/Archives/edgar/data/1751008/000175100826000030/applovinfinalcombobook-2026a.pdf#page=11"
+    }
+  ],
+  "ZM": [
+    {
+      "name": "Eric Yuan",
+      "since": "2011-06",
+      "source": "https://www.sec.gov/Archives/edgar/data/1585521/000158552121000100/a2021proxy-zoomvideocommun.htm"
+    }
+  ],
+  "DOCU": [
+    {
+      "name": "Allan Thygesen",
+      "since": "2022-10-10",
+      "source": "https://www.sec.gov/Archives/edgar/data/1261333/000126133322000168/exhibit991pressreleaseceoa.htm"
+    }
+  ],
+  "OKTA": [
+    {
+      "name": "Todd McKinnon",
+      "since": "2009",
+      "source": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000039/oktainc-2026ars.pdf#page=15"
+    }
+  ],
+  "ZS": [
+    {
+      "name": "Jay Chaudhry",
+      "since": "2007-09",
+      "source": "https://www.sec.gov/Archives/edgar/data/1713683/000162828023039884/zs-20231122.htm"
+    }
+  ],
+  "MDB": [
+    {
+      "name": "CJ Desai",
+      "since": "2025-11-09",
+      "source": "https://www.sec.gov/Archives/edgar/data/1441816/000162828025047941/a2025-11x03xpressrelease.htm"
+    },
+    {
+      "name": "Dev Ittycheria",
+      "since": "2026-09-28",
+      "source": "https://www.sec.gov/Archives/edgar/data/1441816/000162828026063657/pressreleasedatedseptemb.htm",
+      "interim": true
+    }
+  ],
+  "PANW": [
+    {
+      "name": "Nikesh Arora",
+      "since": "2018-06",
+      "source": "https://www.sec.gov/Archives/edgar/data/1327567/000130817926000432/panw-20261027.htm"
+    }
+  ],
+  "ESTC": [
+    {
+      "name": "Ash Kulkarni",
+      "since": "2022-01",
+      "source": "https://www.sec.gov/Archives/edgar/data/1707753/000119312522007747/d283435dex991.htm"
+    }
   ]
 }

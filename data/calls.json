@@ -530,5 +530,127 @@
       "89": "other",
       "92": "other"
     }
+  },
+  {
+    "ticker": "MSFT",
+    "quarter": "2026Q4",
+    "date": "2026-07-29",
+    "url": "https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q4",
+    "page": null,
+    "split": "external",
+    "labels": {
+      "2": "other",
+      "13": "qualified",
+      "21": "firm",
+      "24": "qualified",
+      "70": "firm",
+      "78": "other",
+      "83": "other",
+      "103": "qualified",
+      "107": "other",
+      "112": "firm",
+      "118": "qualified",
+      "122": "other",
+      "126": "other"
+    },
+    "words": 2464,
+    "sentences": 127,
+    "cues": {
+      "2": [
+        "strong"
+      ],
+      "13": [
+        "roughly"
+      ],
+      "21": [
+        "will"
+      ],
+      "24": [
+        "around",
+        "expect"
+      ],
+      "70": [
+        "will"
+      ],
+      "78": [
+        "think"
+      ],
+      "83": [
+        "committed"
+      ],
+      "103": [
+        "expect"
+      ],
+      "107": [
+        "early"
+      ],
+      "112": [
+        "will"
+      ],
+      "118": [
+        "around",
+        "believe",
+        "expect"
+      ],
+      "122": [
+        "strong"
+      ],
+      "126": [
+        "confident",
+        "negation"
+      ]
+    }
+  },
+  {
+    "ticker": "MSFT",
+    "quarter": "2027Q1",
+    "date": "2026-10-28",
+    "url": "https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1",
+    "page": null,
+    "split": "external",
+    "labels": {
+      "10": "other",
+      "18": "other",
+      "19": "other",
+      "60": "firm",
+      "78": "other",
+      "90": "other",
+      "92": "firm",
+      "94": "other",
+      "110": "other"
+    },
+    "words": 2146,
+    "sentences": 111,
+    "cues": {
+      "10": [
+        "think"
+      ],
+      "18": [
+        "plans"
+      ],
+      "19": [
+        "momentum",
+        "strong"
+      ],
+      "60": [
+        "will"
+      ],
+      "78": [
+        "risk"
+      ],
+      "90": [
+        "excited"
+      ],
+      "92": [
+        "will"
+      ],
+      "94": [
+        "strong"
+      ],
+      "110": [
+        "confident",
+        "negation"
+      ]
+    }
   }
 ]

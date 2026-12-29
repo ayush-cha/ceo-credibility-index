@@ -65,31 +65,39 @@ def analysis():
     seen = set()
     for r in records:
         t, q = r['ticker'], r['quarter']
-        if (t,q) in seen or r['split'] != ('test' if q=='2026Q3' else 'train'):
+        if (t,q) in seen or r['split'] != ('external' if t=='MSFT' else 'test' if q=='2026Q3' else 'train'):
             raise ValueError('Invalid split or duplicate call')
         seen.add((t,q))
-        host = {'UBER':'s23.q4cdn.com/407969754','META':'s21.q4cdn.com/399680738'}[t]
-        if not r['url'].startswith('https://'+host+'/files/') or not r['url'].endswith('.pdf'):
-            raise ValueError('Unexpected transcript origin')
+        if t == 'MSFT':
+            expected = f'https://www.microsoft.com/en-us/investor/events/fy-{q[:4]}/earnings-fy-{q[:4]}-q{q[-1]}'
+            if r['url'] != expected or r['date'] != {'2026Q4':'2026-07-29','2027Q1':'2026-10-28'}[q]:
+                raise ValueError('Unexpected Microsoft source')
+        else:
+            host = {'UBER':'s23.q4cdn.com/407969754','META':'s21.q4cdn.com/399680738'}[t]
+            if not r['url'].startswith('https://'+host+'/files/') or not r['url'].endswith('.pdf'):
+                raise ValueError('Unexpected transcript origin')
         if set(r['labels']) != set(r['cues']) or not set(r['labels'].values()) <= set(LABELS):
             raise ValueError('Invalid annotation')
         for i,tokens in r['cues'].items():
             if not 1 <= int(i) <= r['sentences'] or not tokens or set(tokens)-VOCAB-{'negation'}:
                 raise ValueError('Invalid cue record')
-        r['date'] = next(row['reported'] for row in load(t) if row['quarter']==q)
+        if t != 'MSFT':
+            r['date'] = next(row['reported'] for row in load(t) if row['quarter']==q)
     predict = train(records)
     matrix = {c:dict.fromkeys(LABELS,0) for c in LABELS}
+    external = {c:dict.fromkeys(LABELS,0) for c in LABELS}
     previous = {}
     for r in sorted(records,key=lambda a:a['date']):
         predictions = {i:predict(ts) for i,ts in r['cues'].items()}
-        if r['split']=='test':
+        if r['split']!='train':
+            check = external if r['split']=='external' else matrix
             for i,v in predictions.items():
-                matrix[r['labels'][i]][v] += 1
+                check[r['labels'][i]][v] += 1
         r['predictions'] = predictions
         r['counts'] = dict(Counter(r['labels'].values()))
         r['previous'] = previous.get(r['ticker'])
         previous[r['ticker']] = r['quarter']
-    return dict(calls=records,matrix=matrix)
+    return dict(calls=records,matrix=matrix,external=external)
 
 
 def render_language():

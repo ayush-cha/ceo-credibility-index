@@ -30,7 +30,7 @@ class PeerTests(unittest.TestCase):
         from collections import Counter
         entries = [sample(t, load(t)) for t in COMPANIES]
         self.assertEqual(Counter(x['group'] for x in entries),
-                         {'Gross bookings':2,'Total revenue':17,'Product revenue':1})
+                         {'Gross bookings':2,'Total revenue':28,'Product revenue':1})
         self.assertTrue(all(x['n'] == 4 for x in entries))
         self.assertEqual(sample('UBER',load())['hits'],1)
         self.assertEqual(sample('LYFT',load('LYFT'))['hits'],3)
@@ -55,10 +55,10 @@ class PeerTests(unittest.TestCase):
         by_ticker = {r['ticker']:r for r in records}
         self.assertEqual(by_ticker['UBER']['peer_score'],by_ticker['LYFT']['score'])
         self.assertEqual(by_ticker['NVDA']['peer_count'],8)
-        self.assertEqual(by_ticker['CRM']['peer_count'],3)
+        self.assertEqual(by_ticker['CRM']['peer_count'],13)
         for t in ['SNOW','AMZN']:
             self.assertIsNone(by_ticker[t]['gap'])
-        self.assertEqual(by_ticker['META']['peer_count'],2)
+        self.assertEqual(by_ticker['META']['peer_count'],3)
 
 
 class TrendTests(unittest.TestCase):
@@ -74,7 +74,7 @@ class TrendTests(unittest.TestCase):
 
     def test_rolling(self):
         from peers import sample
-        for t,n in [('UBER',8),('LYFT',4),('MU',1)]:
+        for t,n in [('UBER',8),('LYFT',9),('MU',1)]:
             item = sample(t,load(t))
             self.assertEqual(len(item['trend']),n)
             self.assertEqual(item['trend'][-1]['score'],item['score'])

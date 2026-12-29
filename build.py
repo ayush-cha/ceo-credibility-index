@@ -40,7 +40,7 @@ def render_research():
         record['history'] = [r for r in load(record['ticker']) if r['metric'] == record['metric']]
     payload = json.dumps(records, separators=(',', ':')).replace('<', r'\u003c')
     from layout import layout
-    page = (ROOT/'research.html.in').read_text(encoding='utf8').replace('DATASET', payload)
+    page = (ROOT/'research.html.in').read_text(encoding='utf8').replace('DATASET', payload).replace('__COUNT__',str(len(records)))
     return layout(page, 'index.html')
 
 
